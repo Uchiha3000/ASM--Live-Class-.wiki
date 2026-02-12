@@ -108,3 +108,20 @@ code: `useradd -u 54331 -g oinstall -G dba,asmdba,asmoper,asmadmin,racdba grid`
 [**-g oinstall** indicates primary group and **-G dba,asmdba,asmoper,asmadmin,racdba** indicates secondary group and **grid** will be the user.]
 
 <img width="1061" height="62" alt="image" src="https://github.com/user-attachments/assets/e94ae4c1-cd8f-4ef3-83f6-7d0fac8702c0" />
+
+## Set password for Oracle and Grid user
+
+Now we have two users oracle and grid
+
+### Setting oracle user password:-
+
+code: `passwd oracle`
+Password: oracle
+
+### Setting grid user password:-
+
+code: `passwd grid`
+Password: oracle
+
+<img width="611" height="258" alt="image" src="https://github.com/user-attachments/assets/a1c0388a-7cd3-4614-be1d-8c1ddcd3154e" />
+
