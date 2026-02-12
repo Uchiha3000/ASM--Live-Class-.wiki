@@ -78,3 +78,33 @@ This will install the oracle ASM support and many libs function. This will also 
 ### 3. Installation of Kmod function
 
 code: `yum -y install kmod-oracleasm*`
+
+<img width="1621" height="723" alt="image" src="https://github.com/user-attachments/assets/07f09cb6-d197-4682-be9e-93c97ce306db" />
+
+## Creation of necessary users and group for ASM
+
+Open a new tab and make these groups for ASM
+
+code: `groupadd -g 54327 asmdba`
+
+code: `groupadd -g 54328 asmoper`
+
+code: `groupadd -g 54327 asmadmin`
+
+<img width="597" height="82" alt="image" src="https://github.com/user-attachments/assets/62b5f87b-b81a-4522-8f21-fb3fcb5bdf6e" />
+
+## Add  asmdba as secondary group to Oracle user
+
+code: `usermod -a -G asmdba oracle`
+
+This command adds the user oracle to the ASM DBA group so that the Oracle database user can access ASM disk groups.
+
+<img width="571" height="104" alt="image" src="https://github.com/user-attachments/assets/aebd5ecb-6169-4d93-9e6d-73931c40dcca" />
+
+## Creation of GRID user
+
+code: `useradd -u 54331 -g oinstall -G dba,asmdba,asmoper,asmadmin,racdba grid`
+
+[**-g oinstall** indicates primary group and **-G dba,asmdba,asmoper,asmadmin,racdba** indicates secondary group and **grid** will be the user.]
+
+<img width="1061" height="62" alt="image" src="https://github.com/user-attachments/assets/e94ae4c1-cd8f-4ef3-83f6-7d0fac8702c0" />
