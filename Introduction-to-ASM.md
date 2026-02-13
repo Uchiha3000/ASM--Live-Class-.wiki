@@ -146,3 +146,18 @@ code: `mkdir -p /u01/app/grid/product/19.0.0/grid`
 code: `chown -R grid:oinstall /u01/app/grid`
 
 <img width="747" height="103" alt="image" src="https://github.com/user-attachments/assets/3289e1cf-5e97-4505-84ec-7a59d5a61658" />
+
+Now check the owner of the directories.
+
+code: cd /u01
+
+code: ll
+
+code: cd /app
+
+code: ll
+
+<img width="777" height="372" alt="image" src="https://github.com/user-attachments/assets/715c3a25-de9b-4513-955f-e3f0c2d4fe22" />
+
+## Creating Disk
+
