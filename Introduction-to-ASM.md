@@ -125,3 +125,24 @@ Password: oracle
 
 <img width="611" height="258" alt="image" src="https://github.com/user-attachments/assets/a1c0388a-7cd3-4614-be1d-8c1ddcd3154e" />
 
+## Creating directories
+
+We need to create two directories because we have both oracle software and grid software. Grid infrastructure is a software needed for the installation of ASM, plus the database software is needed to create databases. That is why we need two directories to store these two software.
+
+### Create the Directories for Oracle Database installation and changing the ownership
+
+code: `mkdir -p /u01/app/oracle`
+
+code: `mkdir -p /u01/app/oracle/product/19.0.0/dbhome_1`
+
+code: `chown -R oracle:oinstall /u01`
+
+<img width="778" height="135" alt="image" src="https://github.com/user-attachments/assets/347057f4-1f8b-45fa-9c98-7c11dc4df30c" />
+
+### Create the Directories for Oracle Grid installation and changing the ownership
+
+code: `mkdir -p /u01/app/grid/product/19.0.0/grid`
+
+code: `chown -R grid:oinstall /u01/app/grid`
+
+<img width="747" height="103" alt="image" src="https://github.com/user-attachments/assets/3289e1cf-5e97-4505-84ec-7a59d5a61658" />
