@@ -145,7 +145,12 @@ code: `mkdir -p /u01/app/grid/product/19.0.0/grid`
 
 code: `chown -R grid:oinstall /u01/app/grid`
 
+code: `chmod -R 755 /u01`
+
 <img width="747" height="103" alt="image" src="https://github.com/user-attachments/assets/3289e1cf-5e97-4505-84ec-7a59d5a61658" />
+
+<img width="460" height="53" alt="image" src="https://github.com/user-attachments/assets/f6af04f6-86c5-47a6-bb70-6f50c3e6cc57" />
+
 
 Now check the owner of the directories.
 
@@ -161,3 +166,4 @@ code: ll
 
 ## Creating Disk
 
+To create database we restart the VMbox in dollar prompt type: `reboot`
