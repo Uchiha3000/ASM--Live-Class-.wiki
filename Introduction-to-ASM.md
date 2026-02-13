@@ -164,6 +164,13 @@ code: ll
 
 <img width="777" height="372" alt="image" src="https://github.com/user-attachments/assets/715c3a25-de9b-4513-955f-e3f0c2d4fe22" />
 
+## Configure oracle ASM
+
+code: `oracleasm configure -i`
+
+<img width="855" height="415" alt="image" src="https://github.com/user-attachments/assets/22abbd4e-2722-4ea6-98f3-7352744c66be" />
+
+
 ## Creating Disk
 
 To create database we restart the VMbox in dollar prompt type: `reboot`
