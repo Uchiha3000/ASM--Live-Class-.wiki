@@ -271,13 +271,28 @@ As you can see we are partitioning the disk at 15 gb for each disk.
 
 ## Checking and creation of disk group.
 
+Checking the disk group
+
 code: 
 
 ```
 oracleasm listdisks
 ```
+
+<img width="475" height="51" alt="image" src="https://github.com/user-attachments/assets/bab474b9-d092-4a4c-a874-24551d425470" />
+
+Since we don't have any disk group it is not showing any thing
+
+Now the creation of two diskgroup DATA and FRA.
+
 code: 
 
 ```
-
+oracleasm createdisk DATA /dev/sdb1
 ```
+
+
+
+Since we are using this two disks.
+
+<img width="886" height="77" alt="image" src="https://github.com/user-attachments/assets/fc6022d2-d2f8-4851-b897-6a57fde9c17e" />
