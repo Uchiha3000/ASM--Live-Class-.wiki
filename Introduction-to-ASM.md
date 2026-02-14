@@ -262,12 +262,19 @@ code:
 fdisk /dev/sdb
 ```
 Since we are partitioning the new disk in file location /dev/sdb , our code is `fdisk /dev/sdb`
-<img width="901" height="388" alt="Screenshot 2026-02-14 214456" src="https://github.com/user-attachments/assets/4ce50c23-906a-4ce8-b2b0-ea59c7a600a6" />
+
 <img width="1106" height="814" alt="Screenshot 2026-02-14 214438" src="https://github.com/user-attachments/assets/304e0651-e10a-4ee1-a4db-960b3dea6d50" />
+
+<img width="901" height="388" alt="Screenshot 2026-02-14 214456" src="https://github.com/user-attachments/assets/4ce50c23-906a-4ce8-b2b0-ea59c7a600a6" />
+
+As you can see we are partitioning the disk at 15 gb for each disk.
+
+## Checking and creation of disk group.
+
 code: 
 
 ```
-
+oracleasm listdisks
 ```
 code: 
 
