@@ -217,3 +217,52 @@ Click on the non attached disk and click on choose.
 Then click on OK.
 
 <img width="1008" height="651" alt="image" src="https://github.com/user-attachments/assets/14ac95ca-9cf8-4ba3-b48e-c016b9635d30" />
+
+## Format the newly added disk
+
+Step 1: Restart the VMBox in Mobaxterm login as root user.
+
+code: 
+```
+su root
+```
+
+Step 2: Now we start formatting the disk.
+
+Write this command to list down all the disk in the servers.
+
+code: 
+
+```
+fdisk -l
+```
+<img width="1112" height="713" alt="image" src="https://github.com/user-attachments/assets/75203f69-d445-47dc-8706-93bed325f462" />
+
+As you can see this is the new 30 GB that we added is named sdb.
+
+This sdb is not formatted yet so we format it.
+code: 
+
+```
+fdisk /dev/sdb
+```
+code: 
+
+```
+
+```
+code: 
+
+```
+
+```
+code: 
+
+```
+
+```
+code: 
+
+```
+
+```
