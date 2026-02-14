@@ -170,7 +170,50 @@ code: `oracleasm configure -i`
 
 <img width="855" height="415" alt="image" src="https://github.com/user-attachments/assets/22abbd4e-2722-4ea6-98f3-7352744c66be" />
 
+## Load / initiate Oracle ASM
+
+code: `oracleasm init`
+
+<img width="440" height="80" alt="image" src="https://github.com/user-attachments/assets/2764028b-663e-4163-b2d5-32ef3999115c" />
+
+Shutting down mobaxterm 
+
+code: `init 0
+`
+<img width="368" height="37" alt="image" src="https://github.com/user-attachments/assets/30b89912-cf2e-481e-8a94-af2bf639ede2" />
 
 ## Creating Disk
 
 To create database we restart the VMbox in dollar prompt type: `reboot`
+
+Step 1: Go to the closed VMbox and right click on the machine and then click on setting .
+
+<img width="1138" height="860" alt="image" src="https://github.com/user-attachments/assets/eeab05f4-38fc-45f1-9c7c-87b33fe870ce" />
+
+Step 2: Go to Storage and in storage go to **controller: SATA** and click on add Hard Disk.
+
+<img width="1051" height="657" alt="image" src="https://github.com/user-attachments/assets/b0c86097-3e1d-4f9f-a1f1-6402913c677d" />
+
+Step 3: A new Hard Disk Selector dialogue box will appear.
+
+<img width="1060" height="925" alt="image" src="https://github.com/user-attachments/assets/4b01cd7f-354c-4aba-80fc-73455eb9da0b" />
+
+Next click on Create Disk.
+
+<img width="1060" height="925" alt="image" src="https://github.com/user-attachments/assets/c514a1f0-f6f2-418f-ab7e-b03dbbfcde96" />
+
+Give Disk Size 30 GB and click on the option Pre allocate full size and click on finish.
+
+<img width="1007" height="840" alt="image" src="https://github.com/user-attachments/assets/a9481403-78e4-4c22-b1b9-7b4598ba7b34" />
+
+Once the disk is created you will get a dialogue box like this.
+
+<img width="967" height="891" alt="image" src="https://github.com/user-attachments/assets/b48d91d8-aed9-410f-9e86-f1a02caf10d9" />
+
+Click on the non attached disk and click on choose.
+
+<img width="974" height="907" alt="image" src="https://github.com/user-attachments/assets/cba4b502-fd19-4b9d-a6a0-9114ec2e6313" />
+
+Then click on OK.
+
+<img width="1008" height="651" alt="image" src="https://github.com/user-attachments/assets/14ac95ca-9cf8-4ba3-b48e-c016b9635d30" />
