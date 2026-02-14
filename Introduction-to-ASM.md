@@ -238,24 +238,29 @@ fdisk -l
 ```
 <img width="1112" height="713" alt="image" src="https://github.com/user-attachments/assets/75203f69-d445-47dc-8706-93bed325f462" />
 
-As you can see this is the new 30 GB that we added is named sdb.
+As you can see this is the new 30 GB that we added is named sdb and is under dev.
 
-This sdb is not formatted yet so we format it.
+Step 3: Configuring Oracle ASM.
+
+code: 
+
+```
+oracleasm configure -i
+```
+
+The main user of this oracle asm disk will be grid so we put **grid**. The primary group will be oinstall so we put **oinstall**. This changes will only affect when we reboot so enter **y**.
+
+<img width="833" height="320" alt="image" src="https://github.com/user-attachments/assets/f7241238-8805-4db8-9a0f-62a69253581e" />
+
+Step 4: Now we partition the disk.
+
 code: 
 
 ```
 fdisk /dev/sdb
 ```
-code: 
+Since we are partitioning the new disk in file location /dev/sdb , our code is `fdisk /dev/sdb`
 
-```
-
-```
-code: 
-
-```
-
-```
 code: 
 
 ```
