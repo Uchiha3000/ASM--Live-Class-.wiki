@@ -283,6 +283,13 @@ oracleasm listdisks
 
 Since we don't have any disk group it is not showing any thing
 
+
+Reinitialize oracle asm.
+
+code:
+```
+oracleasm init
+```
 Now the creation of two diskgroup DATA and FRA.
 
 code: 
@@ -290,9 +297,22 @@ code:
 ```
 oracleasm createdisk DATA /dev/sdb1
 ```
+code:
 
-
+```
+oracleasm createdisk FRA /dev/sdb2
+```
 
 Since we are using this two disks.
 
 <img width="886" height="77" alt="image" src="https://github.com/user-attachments/assets/fc6022d2-d2f8-4851-b897-6a57fde9c17e" />
+
+The 'DATA' and 'FRA' from the code `oracleasm createdisk DATA /dev/sdb1` mean diskgroup name and '/dev/sdb1' mean our disk path.
+
+Now check if the disk group has been created or not.
+
+code:
+```
+oracleasm listdisks
+```
+<img width="657" height="407" alt="image" src="https://github.com/user-attachments/assets/f3862aaa-378f-4139-bfbd-339327a86f55" />
