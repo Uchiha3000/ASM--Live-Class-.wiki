@@ -346,3 +346,12 @@ unzip -q -o LINUX.X64_193000_grid_home.zip -d /u01/app/grid/product/19.0.0/grid/
 ```
 
 <img width="1100" height="75" alt="image" src="https://github.com/user-attachments/assets/17fd7042-2d91-40da-9a8c-87a17d707518" />
+
+Step 3: After your unzipping is done check if your grid directory to check if everything has been done successfully or not.
+
+code: cd /u01/app/grid/product/19.0.0/grid/
+
+code: ls
+
+<img width="1500" height="169" alt="image" src="https://github.com/user-attachments/assets/af4c8e0d-6347-4092-97d7-469efd719fe8" />
+
