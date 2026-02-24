@@ -316,3 +316,33 @@ code:
 oracleasm listdisks
 ```
 <img width="657" height="407" alt="image" src="https://github.com/user-attachments/assets/f3862aaa-378f-4139-bfbd-339327a86f55" />
+
+## Installing the Grid Infrastructure Binaries
+
+Step 1: Go to the shared location i.e. the software file in Windows in it there is a grid binaries zip file. 
+
+code: 
+```
+df -h
+```
+
+<img width="939" height="273" alt="image" src="https://github.com/user-attachments/assets/90faddf0-3ca6-4004-93c5-a9cfeee0babe" />
+
+code: cd /media/sf_Software
+
+code: ls -ltrh
+
+code: cd Oracle19c
+
+code: ls -ltrh
+
+<img width="847" height="246" alt="image" src="https://github.com/user-attachments/assets/6bcbf8ce-3df7-4f70-b862-128a6f883a65" />
+
+Step 2: Unzip the grid software in Grid home location.
+
+code:
+```
+unzip -q -o LINUX.X64_193000_grid_home.zip -d /u01/app/grid/product/19.0.0/grid/
+```
+
+<img width="1100" height="75" alt="image" src="https://github.com/user-attachments/assets/17fd7042-2d91-40da-9a8c-87a17d707518" />
