@@ -345,6 +345,8 @@ code:
 unzip -q -o LINUX.X64_193000_grid_home.zip -d /u01/app/grid/product/19.0.0/grid/
 ```
 
+
+
 <img width="1100" height="75" alt="image" src="https://github.com/user-attachments/assets/17fd7042-2d91-40da-9a8c-87a17d707518" />
 
 Step 3: After your unzipping is done check if your grid directory to check if everything has been done successfully or not.
@@ -355,3 +357,71 @@ code: ls
 
 <img width="1500" height="169" alt="image" src="https://github.com/user-attachments/assets/af4c8e0d-6347-4092-97d7-469efd719fe8" />
 
+## Changing the ownership of Grid
+
+Step 1: Go to grid location after unzip is complete. Change it's ownership from app location. 
+
+code: cd /u01/app/
+
+code: chown -R grid:oinstall grid 
+
+<img width="655" height="190" alt="image" src="https://github.com/user-attachments/assets/3a04d45f-ad18-436a-bfc7-67a2b0daf248" />
+
+<img width="636" height="125" alt="image" src="https://github.com/user-attachments/assets/95080808-a409-473b-b0e0-e84b95a41078" />
+
+As you can see my grid directory ownership has been changed.
+
+Step 2: Now to run the GUI we need to login as grid user, and execute a file called gridSetup.sh for the installation of ASM and Grid setup.
+
+Create a new terminal and right click on it to edit terminal, and when you specify user say grid.
+
+<img width="1071" height="686" alt="image" src="https://github.com/user-attachments/assets/278a1977-0a8c-43f8-9375-689e404ab32c" />
+
+Now in this new terminal go to grid home location.
+
+code: 
+```
+cd /u01/app/grid/product/19.0.0/grid/
+```
+
+<img width="760" height="566" alt="image" src="https://github.com/user-attachments/assets/d4c256af-7c55-466a-bec7-440ffe861cd8" />
+
+As you can see we have the grid setup file called "gridSetup.sh" here. Now we run it.
+
+code: ./gridSetup.sh
+
+<img width="471" height="47" alt="image" src="https://github.com/user-attachments/assets/5b09aa64-263d-460c-b3f6-167ba43191b7" />
+
+Step 3: After the gridSetup.sh file execution a new terminal is opened called "Oracle Grid Infrastructure 19c Installer".
+
+<img width="1021" height="802" alt="image" src="https://github.com/user-attachments/assets/1b31c1bf-4d0a-45c2-8928-5b6d5555244b" />
+
+In Configuration Options we will select "Configure Oracle Grid Infrastructure for a Standalone Server (Oracle Restart)" and then click Next.
+
+<img width="1035" height="813" alt="image" src="https://github.com/user-attachments/assets/84bbf660-e2d4-4c7f-8887-e36756df8cb4" />
+
+In Create ASM Disk Group give Disk group name that you have created. To find out disk group type.
+
+code: oracleasm listdisks
+
+<img width="469" height="84" alt="image" src="https://github.com/user-attachments/assets/fbce8182-0bb1-4562-99e3-89243b16a015" />
+
+Set Data Disk group name as DATA and Redundancy as External.
+
+<img width="1000" height="284" alt="image" src="https://github.com/user-attachments/assets/2387ba6a-4b18-43d1-be56-e09798905361" />
+
+Click on Change discovery path and give the path '/dev/oraclasm/disks/*' and click ok.
+
+<img width="1059" height="797" alt="image" src="https://github.com/user-attachments/assets/aef19d27-7c82-47cd-80c9-fede3bea131f" />
+
+Select the Disk Path "/dev/oracleasm/disks/DATA" and then click on Next.
+
+<img width="1000" height="783" alt="image" src="https://github.com/user-attachments/assets/2c96922a-2c57-4179-bf78-97d6f3b65f9f" />
+
+Next in the Specify ASM Password step, select Use same passwords for these accounts, and then give password and confirm password as oracle.
+
+<img width="1015" height="795" alt="image" src="https://github.com/user-attachments/assets/baa968d6-83e9-4d5d-b20c-440f61c2a13a" />
+
+In Specify Management options step we won't select anything and click on Next.
+
+<img width="1012" height="785" alt="image" src="https://github.com/user-attachments/assets/e14f8306-ae65-4e98-829b-035e296f5820" />
