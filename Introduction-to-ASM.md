@@ -425,3 +425,11 @@ Next in the Specify ASM Password step, select Use same passwords for these accou
 In Specify Management options step we won't select anything and click on Next.
 
 <img width="1012" height="785" alt="image" src="https://github.com/user-attachments/assets/e14f8306-ae65-4e98-829b-035e296f5820" />
+
+In operating system group step we won't configure anything and select Next.
+
+<img width="1016" height="813" alt="image" src="https://github.com/user-attachments/assets/82351a3e-5c30-4fce-a665-aa8a641804ab" />
+
+In installation location step we won't change anything as Oracle base has already been set and click on next.
+
+<img width="1032" height="832" alt="image" src="https://github.com/user-attachments/assets/e99bce6c-f60a-4cda-bbcd-042ff81198e1" />
