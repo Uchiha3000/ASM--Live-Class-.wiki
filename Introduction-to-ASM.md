@@ -433,3 +433,14 @@ In operating system group step we won't configure anything and select Next.
 In installation location step we won't change anything as Oracle base has already been set and click on next.
 
 <img width="1032" height="832" alt="image" src="https://github.com/user-attachments/assets/e99bce6c-f60a-4cda-bbcd-042ff81198e1" />
+
+In root script execution give the password to root user credentials i.e. oracle, but in any other organization we don't have root user password.
+
+[Note:- In this case where we don't know root user password we open another terminal and code **root.sh**.
+
+**Difference between orainstRoot.sh and root.sh?**
+]
+
+Now the Prerequisite checks are being done, if any warning comes and if they are fixable then select the Check that needs fixing and click on Fix and Check again button. Whatever comes up follow the instructions and fix it.
+
+In Installation Product we can see our installation progress.
