@@ -91,7 +91,7 @@ code: `groupadd -g 54327 asmdba`
 
 code: `groupadd -g 54328 asmoper`
 
-code: `groupadd -g 54327 asmadmin`
+code: `groupadd -g 54329 asmadmin`
 
 <img width="597" height="82" alt="image" src="https://github.com/user-attachments/assets/62b5f87b-b81a-4522-8f21-fb3fcb5bdf6e" />
 
