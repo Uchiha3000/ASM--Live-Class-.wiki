@@ -529,7 +529,7 @@ code: show parameter spfile
 
 <img width="833" height="138" alt="image" src="https://github.com/user-attachments/assets/40ccb694-46c7-462b-a3f4-ae391357cd38" />
 
-# How to shutdown ASM instance?
+# How to shutdown or stop ASM instance?
 
 code: shu immediate
 
@@ -553,6 +553,28 @@ crsctl stop crs
 
 <img width="1086" height="299" alt="image" src="https://github.com/user-attachments/assets/ae5c7d5b-c4cd-49de-836a-6a15dc36533a" />
 
+# How to start ASM instance after closing it via **crsctl stop crs**?
+
+code: 
+```
+crstctl start crs
+```
+
+# Prove that shu immediate command used for stopping ASM instance only stops ASM not its services?
+
+Step 1: Shutdown the ASM.
+
+code: shu immediate
+
+Step 2: Next exit the SQL prompt and in $ prompt check if the ASM and it's services are running or not.
+
+code: ps -ef|grep pmon
+
+code: ps -ef|grep d.bin
+
+<img width="992" height="494" alt="image" src="https://github.com/user-attachments/assets/4cb77636-34b9-4a26-afd5-8105bb7d53de" />
+
+As you can see that ASM has been stopped  but it's services has not been stopped.
 
 # How to find grid alert log?
 
@@ -581,3 +603,22 @@ tail -100f /u01/app/grid/product/19.0.0/grid_base/diag/crs/localhost/crs/trace/a
 ```
 
 <img width="1867" height="638" alt="image" src="https://github.com/user-attachments/assets/e36c2269-a399-42a0-80b3-943394d3653c" />
+
+# What does this command do "crsctl disable has" and how to enable it ?
+
+code: 
+```
+crsctl disable has
+```
+
+<img width="694" height="88" alt="image" src="https://github.com/user-attachments/assets/47349466-f2b6-467a-8983-00b320f612c2" />
+
+
+This command disables Oracle High Availability Services (HAS) from starting automatically during system boot. 
+It is typically used when performing maintenance or configuration tasks in Oracle Grid Infrastructure or ASM environments.
+
+code: 
+```
+crsctl enable has
+```
+<img width="742" height="95" alt="image" src="https://github.com/user-attachments/assets/d073c7fe-1b0d-494b-bdc3-649a8ba75f5a" />
