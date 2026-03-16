@@ -1,6 +1,6 @@
 
 
-# Introduction to ASM
+# Installation of ASM
 
 ## Steps needed for the installation of ASM
 
