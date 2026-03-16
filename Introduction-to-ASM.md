@@ -436,6 +436,8 @@ In installation location step we won't change anything as Oracle base has alread
 
 In root script execution give the password to root user credentials i.e. oracle, but in any other organization we don't have root user password.
 
+<img width="1001" height="799" alt="image" src="https://github.com/user-attachments/assets/b4d36c0e-fd85-45d7-8c04-92441e1de8f4" />
+
 [Note:- In this case where we don't know root user password we open another terminal and code **root.sh**.
 
 **Difference between orainstRoot.sh and root.sh?**
