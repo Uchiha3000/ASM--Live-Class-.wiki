@@ -445,4 +445,60 @@ In root script execution give the password to root user credentials i.e. oracle,
 
 Now the Prerequisite checks are being done, if any warning comes and if they are fixable then select the Check that needs fixing and click on Fix and Check again button. Whatever comes up follow the instructions and fix it.
 
+<img width="998" height="803" alt="image" src="https://github.com/user-attachments/assets/f9b5c6e1-2127-4754-acc5-12d26f12ec5a" />
+<img width="688" height="342" alt="image" src="https://github.com/user-attachments/assets/3863335c-0076-41f2-a0e6-c7f2f1e1c88e" />
+
+For this one we login as root user and execute this runfixup.sh file in the file location  "/u01/app/grid/product/19.0.0/grid" and in the grid directory "/tmp/GridSetupActions2026-0-16_01-02-58PM/CVU_19.0.0.0_grid/"
+
+<img width="903" height="105" alt="image" src="https://github.com/user-attachments/assets/ea56e188-fe16-495a-af61-d7ca022a51d0" />
+
+Now after as many fixes you have done, some Warning will still remain so select Ignore All. 
+
+<img width="1005" height="791" alt="image" src="https://github.com/user-attachments/assets/9b5d9c32-df90-4307-89ec-d42d4f0016b3" />
+
+Now it will ask if we are choosing to ignore some of the prerequisites for this installation. Select Yes.
+
+<img width="1002" height="792" alt="image" src="https://github.com/user-attachments/assets/e91628d3-b6c6-4f21-9787-a2568b30d43d" />
+
+Now in Summary select Install.
+
+<img width="1001" height="797" alt="image" src="https://github.com/user-attachments/assets/b4170265-9995-4847-85ff-11bdcb65eb40" />
+
+Now the installation has been initiated 
+
+<img width="1005" height="786" alt="image" src="https://github.com/user-attachments/assets/0ea3c122-550e-43ca-9bc5-a1f9c37e7bce" />
+
+While this is ongoing lets unzip db binaries.
+
+Login as root user and go to the shared folder location i.e. sf_Software. 
+
+<img width="951" height="923" alt="image" src="https://github.com/user-attachments/assets/d4289101-1b88-4771-93bf-2251b47be281" />
+
+code: `ll`
+
+Now this is our db binaries.
+
+<img width="880" height="162" alt="image" src="https://github.com/user-attachments/assets/551fe01c-085d-4f4b-aa07-ea562ee230cc" />
+
+Now unzip the db binaries in the required location.
+
+code:
+```
+unzip -q -o LINUX.X64_193000_db_home.zip -d /u01/app/oracle/product/19.0.0/dbhome_1/
+```
+
+<img width="1222" height="94" alt="image" src="https://github.com/user-attachments/assets/2c7f6efe-c94b-4969-ba44-78bee9db7bd9" />
+
 In Installation Product we can see our installation progress.
+
+Now our Installation has been finished. So now click on Close.
+
+<img width="1002" height="791" alt="image" src="https://github.com/user-attachments/assets/e6bb25ef-94db-424a-a2ec-606ab07ec5c4" />
+
+You can check the grid terminal to verify if the installation has been completed or not.
+
+<img width="1107" height="260" alt="image" src="https://github.com/user-attachments/assets/b64081f5-521d-4f04-8890-8c28039f45d3" />
+
+
+
+
