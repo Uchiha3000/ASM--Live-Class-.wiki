@@ -737,3 +737,24 @@ code: ./runInstaller
 
 <img width="1143" height="827" alt="image" src="https://github.com/user-attachments/assets/341ee2a4-5b61-49a7-a206-fc1a24b21f8f" />
 
+<img width="1048" height="817" alt="image" src="https://github.com/user-attachments/assets/0674994b-988f-4b2a-baa5-19c4bfad79eb" />
+
+<img width="1060" height="815" alt="image" src="https://github.com/user-attachments/assets/1710ca0d-d9b5-49d9-b4d8-28c4f14adbc0" />
+
+<img width="1021" height="808" alt="image" src="https://github.com/user-attachments/assets/66969164-986e-4f15-ac56-10da211c4fbb" />
+
+<img width="1004" height="797" alt="image" src="https://github.com/user-attachments/assets/7854ba60-5abb-4f21-9aa6-6539cb6969e3" />
+
+<img width="1050" height="802" alt="image" src="https://github.com/user-attachments/assets/2c143673-edc5-47d8-8c54-5566f5c22413" />
+
+<img width="997" height="790" alt="image" src="https://github.com/user-attachments/assets/ca87b3a0-5332-45a6-93cd-7e88ca789137" />
+
+<img width="1023" height="790" alt="image" src="https://github.com/user-attachments/assets/53ea6bba-22f3-4ce0-be46-e79216163093" />
+
+<img width="1009" height="799" alt="image" src="https://github.com/user-attachments/assets/9f42fdfe-8862-4828-95b2-a244ae409ffa" />
+
+<img width="1060" height="805" alt="image" src="https://github.com/user-attachments/assets/217b2157-dd3b-4455-aaa8-c8e8b18cdcb7" />
+
+<img width="997" height="790" alt="image" src="https://github.com/user-attachments/assets/ab06c9b9-a2ae-4492-88e7-606fa99447d1" />
+
+Once this is finished Database will be installed.
