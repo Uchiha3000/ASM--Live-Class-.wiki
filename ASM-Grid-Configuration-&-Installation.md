@@ -639,4 +639,38 @@ code: lsdg
 
 <img width="1409" height="104" alt="image" src="https://github.com/user-attachments/assets/f1fc9a5e-4095-46be-95ba-c69cef8f4ad5" />
 
+# Another way to create Disk group if Disk is already present
 
+**Ans:** We will create it via **asmca**
+
+Step 1: Find the asmca file.
+
+code: find /u01 -name asmca
+
+<img width="748" height="118" alt="image" src="https://github.com/user-attachments/assets/13e33ceb-5c21-4fe3-9bbe-c975f3936202" />
+
+Step 2: Go to this location.
+
+code: cd /u01/app/grid/product/19.0.0/grid/bin/
+
+Step 3: Execute asmca.
+
+code: ./asmca
+
+<img width="645" height="84" alt="image" src="https://github.com/user-attachments/assets/2fd71c37-a9f0-4879-937c-9e043bba41d7" />
+
+Now this dialogue box will appear.
+
+<img width="957" height="605" alt="image" src="https://github.com/user-attachments/assets/84f28c07-d53d-4433-835c-a30b1de7105f" />
+
+Click on Disk group and click on create button.
+
+<img width="961" height="607" alt="image" src="https://github.com/user-attachments/assets/9fe2e930-02f7-45fa-8f98-f9c351d2a327" />
+
+In create disk group step type the Disk Group name as FRA and select Redundancy as External also choose the FRA disk group path and click OK.
+
+<img width="960" height="600" alt="image" src="https://github.com/user-attachments/assets/890d7c1c-9242-4942-9261-e6faf914e26a" />
+
+Now we have successfully created another disk group so now click on Exit button.
+
+<img width="957" height="607" alt="image" src="https://github.com/user-attachments/assets/54964577-686d-41a6-b932-9839884aed31" />
