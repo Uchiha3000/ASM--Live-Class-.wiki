@@ -633,11 +633,10 @@ code: crsctl check has
 
 code: asmcmd
 
-<img width="335" height="68" alt="image" src="https://github.com/user-attachments/assets/225dab9e-20ea-4675-950d-56787cebd441" />
-
 Now you have entered ASMCMD prompt. Now to check the list of disk group command.
 
 code: lsdg 
 
 <img width="1409" height="104" alt="image" src="https://github.com/user-attachments/assets/f1fc9a5e-4095-46be-95ba-c69cef8f4ad5" />
+
 
