@@ -622,3 +622,22 @@ code:
 crsctl enable has
 ```
 <img width="742" height="95" alt="image" src="https://github.com/user-attachments/assets/d073c7fe-1b0d-494b-bdc3-649a8ba75f5a" />
+
+# How to check if the HAS is online or not?
+
+code: crsctl check has
+
+<img width="609" height="82" alt="image" src="https://github.com/user-attachments/assets/0fa4b6e3-82aa-41d8-9545-d077977712e2" />
+
+# Another way to check the disk groups and all utilizations?
+
+code: asmcmd
+
+<img width="335" height="68" alt="image" src="https://github.com/user-attachments/assets/225dab9e-20ea-4675-950d-56787cebd441" />
+
+Now you have entered ASMCMD prompt. Now to check the list of disk group command.
+
+code: lsdg 
+
+<img width="1409" height="104" alt="image" src="https://github.com/user-attachments/assets/f1fc9a5e-4095-46be-95ba-c69cef8f4ad5" />
+
