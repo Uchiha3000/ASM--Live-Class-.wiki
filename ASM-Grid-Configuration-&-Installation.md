@@ -511,4 +511,73 @@ code: sqlplus / as sysasm
 
 <img width="814" height="322" alt="image" src="https://github.com/user-attachments/assets/09005353-a4d2-4a21-a44e-0f582776f53b" />
 
+# How to check parameters of ASM?
 
+Step 1: Set the Asm environment.
+
+Step 2: Run the command for show parameter.
+
+code: show parameter
+
+<img width="1055" height="518" alt="image" src="https://github.com/user-attachments/assets/83364bd4-8f2e-44be-b62c-73fa48370eed" />
+
+<img width="1241" height="849" alt="image" src="https://github.com/user-attachments/assets/d4d3fdc9-54fd-477d-b2e1-170241c84c0c" />
+
+# How to check the spfile location of ASM?
+
+code: show parameter spfile
+
+<img width="833" height="138" alt="image" src="https://github.com/user-attachments/assets/40ccb694-46c7-462b-a3f4-ae391357cd38" />
+
+# How to shutdown ASM instance?
+
+code: shu immediate
+
+[It will stop the asm but its services will still be running. So we use a new stop command that is more preferred for stopping single instance.]
+
+code: 
+```
+crsctl stop has
+```
+
+[has defines as **high avalability solution**]
+
+For stopping Real Application Cluster (RAC)
+
+code:
+```
+crsctl stop crs
+```
+
+[crs defines as **cluster registry services**]
+
+<img width="1086" height="299" alt="image" src="https://github.com/user-attachments/assets/ae5c7d5b-c4cd-49de-836a-6a15dc36533a" />
+
+
+# How to find grid alert log?
+
+Step 1: Login as grid user.
+
+code: su - grid 
+
+Step 2: Now use find command to find alert log.
+
+code:
+```
+find /u01 -name alert*.log
+```
+
+<img width="1053" height="252" alt="image" src="https://github.com/user-attachments/assets/7f8f8ab7-9498-4229-a0aa-87d218bffae6" />
+
+# How to open open a running alert log?
+
+Step 1: Login as grid user.
+
+code: su - grid 
+
+Step 2 code: 
+```
+tail -100f /u01/app/grid/product/19.0.0/grid_base/diag/crs/localhost/crs/trace/alert.log
+```
+
+<img width="1867" height="638" alt="image" src="https://github.com/user-attachments/assets/e36c2269-a399-42a0-80b3-943394d3653c" />
