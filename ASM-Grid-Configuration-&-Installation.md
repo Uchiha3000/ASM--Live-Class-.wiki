@@ -674,3 +674,53 @@ In create disk group step type the Disk Group name as FRA and select Redundancy 
 Now we have successfully created another disk group so now click on Exit button.
 
 <img width="957" height="607" alt="image" src="https://github.com/user-attachments/assets/54964577-686d-41a6-b932-9839884aed31" />
+
+now check if the disk group are added or not.
+
+<img width="1404" height="123" alt="image" src="https://github.com/user-attachments/assets/56ec9ec3-4d2c-4f42-bff6-1c2c0825e1b6" />
+
+As you can see a new FRA disk group has been added.
+
+# Database installation.
+
+Step 1: Login as root user.
+
+<img width="395" height="57" alt="image" src="https://github.com/user-attachments/assets/0f00008d-4ed4-484f-a1be-9a99b679f879" />
+
+
+Step 2: Go to the location.
+
+code:  cd /u01/app/oracle/product/19.0.0/
+
+Step 3: Change the ownership of directory dbhome_1 that is in 19.0.0 directory.
+
+code: chown -R oracle:oinstall dbhome_1
+
+<img width="684" height="194" alt="image" src="https://github.com/user-attachments/assets/4a767c74-ec28-4b19-a302-d4fbb010980d" />
+
+Step 4: Open a new terminal as oracle user.
+
+code: su - oracle
+
+<img width="465" height="105" alt="image" src="https://github.com/user-attachments/assets/f19bf6b1-f62c-40ab-b033-1a9fa3257935" />
+
+
+Step 5: Go to oracle home location.
+
+code: cd /u01/app/oracle/product/19.0.0/dbhome_1/
+
+Step 6: In oracle home location look for the file runInstaller.
+
+code: ls
+
+<img width="1852" height="213" alt="image" src="https://github.com/user-attachments/assets/55e955ab-7ed4-4309-a857-26cfb67301db" />
+
+Step 7: Now run the installer file.
+
+code: ./runInstaller
+
+<img width="488" height="130" alt="image" src="https://github.com/user-attachments/assets/6ce8c092-5f54-45c0-8970-1f548c852bc3" />
+
+
+
+
