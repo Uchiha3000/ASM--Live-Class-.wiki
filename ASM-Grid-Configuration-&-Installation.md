@@ -501,4 +501,14 @@ You can check the grid terminal to verify if the installation has been completed
 
 
 
+# How to login to oracle ASM instance?
+
+code: . oraenv
+
+code: +ASM
+
+code: sqlplus / as sysasm
+
+<img width="814" height="322" alt="image" src="https://github.com/user-attachments/assets/09005353-a4d2-4a21-a44e-0f582776f53b" />
+
 
