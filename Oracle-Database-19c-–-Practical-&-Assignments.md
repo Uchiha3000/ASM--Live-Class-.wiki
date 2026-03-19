@@ -37,6 +37,8 @@ code: alter system set processes= 400 scope=spfile;
 
 code: alter system set processes= 400 scope=memory;
 
+<img width="617" height="78" alt="image" src="https://github.com/user-attachments/assets/188ab315-8cb9-42ef-8783-c003e0a58dc0" />
+
 ## 6. How to check which parameter files required DB bounce for the changes to get reflected?
 
 code: select name, value, issys_modifiable from v$parameter where issys_modifiable='FALSE';
