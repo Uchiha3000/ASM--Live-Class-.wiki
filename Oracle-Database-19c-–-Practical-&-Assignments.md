@@ -3,10 +3,16 @@
 ## 1. Create pfile from spfile to location '/home/oracle/init<sid.ora>'
 code: create pfile= '/home/oracle/initprod.ora' from spfile;
 
+<img width="544" height="127" alt="image" src="https://github.com/user-attachments/assets/2e35efd3-0162-42dc-ab1d-4bedc8019abf" />
+
+<img width="688" height="537" alt="image" src="https://github.com/user-attachments/assets/38ff7be9-00cd-4487-843c-f995057acae4" />
+
 ## 2. Create password file with sys password as oracle1
 code: orapwd file=$ORACLE_HOME/dbs/orapwprod password=oracle1 entries=5 force=y;
 
-## 3. Create parameterfile in different location /u01 & start the DB to up and running condition.
+
+
+## 3. Create parameter file in different location /u01 & start the DB to up and running condition.
 code: create pfile='/u01/initprod.ora' from spfile;
 
 code: shu immediate
