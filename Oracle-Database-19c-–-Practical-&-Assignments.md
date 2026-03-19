@@ -19,9 +19,15 @@ code: shu immediate
 
 code: startup pfile='/u01/initprod.ora'
 
+<img width="602" height="362" alt="image" src="https://github.com/user-attachments/assets/e7d71456-5ae7-427d-b07d-783ab3e68610" />
+
+
 ## 4. How to check all parameters associated with database?
 
-code: show parameter;
+code: show parameter
+
+<img width="671" height="276" alt="image" src="https://github.com/user-attachments/assets/2e8f9620-f943-419a-b0b7-c1cdf63ca936" />
+
 
 ## 5. How to change specific parameters with Scope=both/spfile/memory?
 
