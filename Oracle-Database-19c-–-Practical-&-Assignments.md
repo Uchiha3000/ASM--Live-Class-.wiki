@@ -43,10 +43,16 @@ code: alter system set processes= 400 scope=memory;
 
 code: select name, value, issys_modifiable from v$parameter where issys_modifiable='FALSE';
 
+<img width="864" height="458" alt="image" src="https://github.com/user-attachments/assets/26ad888c-21e7-40e7-8052-db0c98bda93c" />
+
 ## 7. How to check which parameter files which can be change dynamically ?
 
 code: select name, value, issys_modifiable from v$parameter where issys_modifiable='IMMEDIATE';
 
+<img width="857" height="560" alt="image" src="https://github.com/user-attachments/assets/8c8a5937-7e64-4415-b1b5-5524ca4b0b82" />
+
 ## 8. How to check which parameter files cannot be changed?
 
 code: select name, value, issys_modifiable from v$parameter where issys_modifiable='FALSE';
+
+<img width="833" height="450" alt="image" src="https://github.com/user-attachments/assets/c05e3a26-2b59-48d7-ae3f-eb4089ca1440" />
