@@ -56,3 +56,16 @@ code: select name, value, issys_modifiable from v$parameter where issys_modifiab
 code: select name, value, issys_modifiable from v$parameter where issys_modifiable='FALSE';
 
 <img width="833" height="450" alt="image" src="https://github.com/user-attachments/assets/c05e3a26-2b59-48d7-ae3f-eb4089ca1440" />
+
+# PROCESS & SESSION:
+
+## 1. How to check total/active/inactive session?
+
+code: 
+## 2. How to identify and kill inactive session?
+
+## 3. How to kill multiple inactive session via script?
+
+## 4. Commands to check blocking session?
+
+## 5. How to increase process parameters?
