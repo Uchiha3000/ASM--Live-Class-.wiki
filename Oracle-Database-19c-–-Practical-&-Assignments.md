@@ -61,7 +61,18 @@ code: select name, value, issys_modifiable from v$parameter where issys_modifiab
 
 ## 1. How to check total/active/inactive session?
 
-code: 
+For Total Sessions:-
+
+code: select count(*) as total_session from v$session;
+
+For Inactive Sessions:-
+
+code: select count(*) as total_session from v$session where status='INACTIVE';
+
+For Active Sessions:-
+
+code: select count(*) as total_session from v$session where status='ACTIVE';
+ 
 ## 2. How to identify and kill inactive session?
 
 ## 3. How to kill multiple inactive session via script?
