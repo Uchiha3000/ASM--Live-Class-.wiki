@@ -77,7 +77,7 @@ code: select count(*) as active_session from v$session where status='ACTIVE';
  
 ## 2. How to identify and kill inactive session?
 
-code: 
+code: select sid, serial#, username, status, program from v$session  where status='INACTIVE' and username is not null;
 
 ## 3. How to kill multiple inactive session via script?
 
