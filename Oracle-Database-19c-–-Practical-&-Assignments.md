@@ -67,13 +67,17 @@ code: select count(*) as total_session from v$session;
 
 For Inactive Sessions:-
 
-code: select count(*) as total_session from v$session where status='INACTIVE';
+code: select count(*) as inactive_session from v$session where status='INACTIVE';
 
 For Active Sessions:-
 
-code: select count(*) as total_session from v$session where status='ACTIVE';
+code: select count(*) as active_session from v$session where status='ACTIVE';
+
+<img width="761" height="381" alt="image" src="https://github.com/user-attachments/assets/067e1c76-009c-4f05-95de-56851df10654" />
  
 ## 2. How to identify and kill inactive session?
+
+code: 
 
 ## 3. How to kill multiple inactive session via script?
 
