@@ -160,7 +160,7 @@ code: cd /u01
 
 code: ll
 
-code: cd /app
+code: cd app
 
 code: ll
 
