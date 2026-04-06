@@ -71,3 +71,8 @@ Don't change anything in the credentials option and click Next button.
 In summary page click Finish.
 
 <img width="1001" height="790" alt="image" src="https://github.com/user-attachments/assets/67fdb07b-abe3-40c2-abc3-cd6e9b355b0c" />
+
+Click on Finish.
+
+<img width="1005" height="800" alt="image" src="https://github.com/user-attachments/assets/9f4bfe52-ac4a-4e8b-a66c-1026d520a0f7" />
+
