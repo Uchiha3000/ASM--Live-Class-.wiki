@@ -76,3 +76,7 @@ code: show parameter spfile
 
 See our spfile is in +DATA disk group so if we are dismounted from the diskgroup we can't start the database from spfile. I mean the database in nomount state searched for spfile, so if the diskgroup is dismounted the spfile can't be found to start the database completely. 
  
+
+## How to dismount a diskgroup?
+
+code:
