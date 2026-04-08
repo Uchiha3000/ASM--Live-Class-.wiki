@@ -26,3 +26,53 @@ An ASM instance is different from an Oracle DB instance.
 1. Normal redundancy (2-way mirroring) or
 2. High redundancy (3-way mirroring).
 3. External (not use Oracle ASM mirroring)
+
+
+## How to find out the redundancy types in disk groups?
+
+Set up the ASM environment.
+
+code: . oranev
+
+code: +ASM
+
+code:
+```
+asmcmd lsdg
+```
+
+<img width="1489" height="324" alt="image" src="https://github.com/user-attachments/assets/cb39b99c-2d9e-4d40-8e7a-76153455e08b" />
+
+Both of our disk groups are EXTERNAL redundancy.
+
+
+## How to find out he disk group locations?
+
+code: . oranev
+
+code: +ASM
+
+code: sqlplus / as sysasm
+
+code: show parameter
+
+<img width="796" height="502" alt="image" src="https://github.com/user-attachments/assets/63040e71-36c2-4d0f-bb22-1ea8d6d16fa8" />
+
+## If our diskgroup is not mounted can our Database start?
+
+Ans: No, it won't start because we have spfile in the +DATA disk group. Here we can use this steps to find out where our spfile is located.
+
+Open a new terminal.
+
+code: . oranev
+
+code: prod
+
+code: sqlplus / as sysdba
+
+code: show parameter spfile
+
+<img width="827" height="431" alt="image" src="https://github.com/user-attachments/assets/2cad0bf8-7666-45fe-a3b3-912a36df6d49" />
+
+See our spfile is in +DATA disk group so if we are dismounted from the diskgroup we can't start the database from spfile. I mean the database in nomount state searched for spfile, so if the diskgroup is dismounted the spfile can't be found to start the database completely. 
+ 
