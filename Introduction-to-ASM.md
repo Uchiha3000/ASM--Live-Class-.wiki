@@ -79,4 +79,17 @@ See our spfile is in +DATA disk group so if we are dismounted from the diskgroup
 
 ## How to dismount a diskgroup?
 
-code:
+code: alter diskgroup FRA dismount force;
+
+## How to mount a diskgroup?
+
+code: alter diskgroup FRA mount;
+
+<img width="892" height="409" alt="image" src="https://github.com/user-attachments/assets/82ebc306-1f0f-4e9a-80c1-0f667f46e4bd" />
+
+## How to mount all diskgroups?
+
+code: alter diskgroup mount all;
+
+
+
