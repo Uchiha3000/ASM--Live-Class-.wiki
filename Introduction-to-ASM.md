@@ -91,5 +91,7 @@ code: alter diskgroup FRA mount;
 
 code: alter diskgroup mount all;
 
+## What is the power limit in ASM?
 
+code: 
 
