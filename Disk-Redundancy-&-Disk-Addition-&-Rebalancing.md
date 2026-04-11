@@ -95,3 +95,13 @@ code: alter diskgroup mount all;
 
 code: Suppose in DATA diskgroup, we have a disk called "/dev/oracleasm/disks/sda1" which is of 15 Gb. If this disk is filled, then we add another disk called "/dev/oracleasm/disks/sdb1", which should also be of 15 Gb. Now the DATA diskgroup is og 30 GB, by following this process, we can increase the size of the diskgroup by 15 Gb  by adding multiple disks. 
 
+Now, suppose in another diskgroup we are adding disks of 2T. Adding disks in diskgroup takes time, if the addition of these disks takes more time, then performance will degrade. So, why is performance degrading. It is because when we are adding disks, some resources are being occupied. Resources here are memory, CPU, etc. Some adding more disks means occupying more resources i.e. more memory is being allocated. So normal operations of the database is being impacted like select, update, or delete statements.
+
+Here the power limit comes as our saviour. Suppose adding a 2T of disk in a diskgroup takes 30 minutes, so you have to monitor it for 30 minutes, but for some reason, you have to leave within 15 minutes, so we increase the power limit to 2, by doing this your new disk will be added in the diskgroup within 15 minutes. **By increasing the power limit, the time disk addition reduces.**
+
+The power limit depends on CPU, if the CPU is 8 then the power limit should always be less than 8.
+
+**Power limit < CPU**
+
+<img width="1919" height="1084" alt="image" src="https://github.com/user-attachments/assets/6fcb421f-f62d-4db1-ab07-f63d6fdf1bb1" />
+
