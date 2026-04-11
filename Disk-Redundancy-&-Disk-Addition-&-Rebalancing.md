@@ -105,3 +105,21 @@ The power limit depends on CPU, if the CPU is 8 then the power limit should alwa
 
 <img width="1919" height="1084" alt="image" src="https://github.com/user-attachments/assets/6fcb421f-f62d-4db1-ab07-f63d6fdf1bb1" />
 
+## ASM Database Architecture Overview
+
+There are two types of ASM database:-
+
+1. Single-instance Oracle Database
+
+2. Multiple-instance Oracle Database
+
+<img width="1919" height="1090" alt="image" src="https://github.com/user-attachments/assets/5d5d630e-f4d2-483b-b70c-3178178ab99e" />
+
+In Single-instance Oracle Database we have 2 diskgroup DATA and FRA. These disk groups are connected to ASM instance i.e. the background processes and memory region. 
+
+<img width="949" height="796" alt="image" src="https://github.com/user-attachments/assets/d3118242-05d6-48f7-a3c6-2117deb8b140" />
+
+in Multiple-instance Oracle Database there are multiple instances which  means multiple background processes and memory regions, but they are all connected the same diskgroups which means they share the same data file, control file, and redo log file. So data file, control file, and redo log file will be present in DATA disk group and the archive logs and backup file will be in FRA disk group.
+
+<img width="979" height="882" alt="image" src="https://github.com/user-attachments/assets/c732d6f9-f389-4965-a587-c6e2b0cb4a24" />
+ 
