@@ -93,5 +93,5 @@ code: alter diskgroup mount all;
 
 ## What is the power limit in ASM?
 
-code: 
+code: Suppose in DATA diskgroup, we have a disk called "/dev/oracleasm/disks/sda1" which is of 15 Gb. If this disk is filled, then we add another disk called "/dev/oracleasm/disks/sdb1", which should also be of 15 Gb. Now the DATA diskgroup is og 30 GB, by following this process, we can increase the size of the diskgroup by 15 Gb  by adding multiple disks. 
 
