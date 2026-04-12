@@ -123,3 +123,40 @@ in Multiple-instance Oracle Database there are multiple instances which  means m
 
 <img width="979" height="882" alt="image" src="https://github.com/user-attachments/assets/c732d6f9-f389-4965-a587-c6e2b0cb4a24" />
  
+## How to create ASM Disk group?
+
+Step 1: Log in to the ASM instance using SQL*Plus or ASM Configuration Assistant (ASMCA).
+
+Step 2: Identify the disks to be included in the disk group.
+
+Step 3: Ensure that the disks are discovered by ASM using the appropriate initialization parameters.
+
+Step 4: Execute the CREATE DISKGROUP SQL statement or use ASMCA to create the disk group.
+
+Step 5: Specify attributes such as redundancy level, striping, and disk group name during creation.
+
+Step 6: Monitor the creation process and verify the successful creation of the disk group.
+
+<img width="1811" height="1058" alt="image" src="https://github.com/user-attachments/assets/304f7dfc-bd54-416e-947b-b240a5eb7e8f" />
+
+## ASM instance configuration
+
+<img width="1919" height="1083" alt="image" src="https://github.com/user-attachments/assets/770fc64c-70ff-4278-9bcf-9e0f4e837dcd" />
+
+## Redundancy 
+
+There are different types of redundancy:-
+
+1. External
+
+2. Normal
+
+3. High 
+
+4. Flex
+
+## What is rebalancing in oracle ASM?
+
+**Ans:** Suppose in a DATA diskgroup we have a disk of 15 gb that is 90% full. We add another disk  of 15 Gb, now the 90% full space in disk 1 will share its storage with disk 2, which leads to both disks being 45% full. You add another new disk in the disk group now each of the 3 disks is now 30% full. So adding or removing of disks from a diskgroup leads to the distribution of data across all the disks.
+
+In case of data file once a data file is 100% full, only then is another data file added, so it is unlike ASM where we can add or remove disk whenever we want, and the used space is distributed evenly. In the data file, there is no space distribution. The space distribution in diskgroup is done by Oracle Internal Mechanism. **This sharing of space in diskgroup, by adding or removing a disk, is called Rebalancing.**
