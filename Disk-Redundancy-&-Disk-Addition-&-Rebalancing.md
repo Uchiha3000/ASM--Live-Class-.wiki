@@ -160,3 +160,4 @@ There are different types of redundancy:-
 **Ans:** Suppose in a DATA diskgroup we have a disk of 15 gb that is 90% full. We add another disk  of 15 Gb, now the 90% full space in disk 1 will share its storage with disk 2, which leads to both disks being 45% full. You add another new disk in the disk group now each of the 3 disks is now 30% full. So adding or removing of disks from a diskgroup leads to the distribution of data across all the disks.
 
 In case of data file once a data file is 100% full, only then is another data file added, so it is unlike ASM where we can add or remove disk whenever we want, and the used space is distributed evenly. In the data file, there is no space distribution. The space distribution in diskgroup is done by Oracle Internal Mechanism. **This sharing of space in diskgroup, by adding or removing a disk, is called Rebalancing.**
+
