@@ -145,13 +145,43 @@ Step 6: Monitor the creation process and verify the successful creation of the d
 
 ## Redundancy 
 
+Disk redundancy means keeping extra copies of data on different disks so that if one disk fails, your data is still safe.
+
 There are different types of redundancy:-
 
 1. External
 
-2. Normal
+👉 No copies made by Oracle
 
-3. High 
+* * Only 1 copy of data
+* * Depends on hardware (RAID)
+
+💥 If disk fails → data lost ❌
+
+<img width="658" height="711" alt="image" src="https://github.com/user-attachments/assets/c2d0449c-31fe-437a-aab1-c39f942245ab" />
+
+2. Normal Redundancy (2-way mirroring)
+
+👉 Oracle keeps 2 copies
+
+* * Copy 1 → Disk A
+* * Copy 2 → Disk B
+
+<img width="1087" height="717" alt="image" src="https://github.com/user-attachments/assets/0e7caf5a-ac9a-4c2d-ba48-58fa1192f08d" />
+
+💥 If one disk fails → data safe ✅
+
+3. High Redundancy (3-way mirroring)
+
+👉 Oracle keeps 3 copies
+
+* * Copy 1 → Disk A
+* * Copy 2 → Disk B
+* * Copy 3 → Disk C
+
+💥 Even if 2 disks fail → data safe ✅
+
+<img width="1919" height="1070" alt="image" src="https://github.com/user-attachments/assets/8be94971-42e8-456e-8b73-90c1e6249181" />
 
 4. Flex
 
