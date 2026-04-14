@@ -185,9 +185,24 @@ There are different types of redundancy:-
 
 4. Flex
 
+It means that instead of setting one fixed redundancy for the whole disk group, you can control redundancy at a finer level (file/database level).
+
+There are many files on the servers, if we have Flex redundancy, then **Oracle ASM** will decide which files are more critical than the other and will make multiple copies based on that. For example, backup files, temp files are less critical so it will keep only 1 copy, whereas password file is more critical so it will keep 2 copies. Data file and control files are extremely critical so ASM will keep 3 copies. So Oracle ASM will decide which 
+
+<img width="1077" height="1083" alt="image" src="https://github.com/user-attachments/assets/20ff365e-6d12-4deb-b567-9e683e690247" />
+
 ## What is rebalancing in oracle ASM?
 
 **Ans:** Suppose in a DATA diskgroup we have a disk of 15 gb that is 90% full. We add another disk  of 15 Gb, now the 90% full space in disk 1 will share its storage with disk 2, which leads to both disks being 45% full. You add another new disk in the disk group now each of the 3 disks is now 30% full. So adding or removing of disks from a diskgroup leads to the distribution of data across all the disks.
 
 In case of data file once a data file is 100% full, only then is another data file added, so it is unlike ASM where we can add or remove disk whenever we want, and the used space is distributed evenly. In the data file, there is no space distribution. The space distribution in diskgroup is done by Oracle Internal Mechanism. **This sharing of space in diskgroup, by adding or removing a disk, is called Rebalancing.**
 
+## Mouting and Dismounting of Disk Group
+
+<img width="1919" height="1081" alt="image" src="https://github.com/user-attachments/assets/ad4a5dc3-7843-4b8a-bca1-672e5d5ce1fd" />
+
+## Dropping Disk Groups
+
+<img width="1882" height="1085" alt="image" src="https://github.com/user-attachments/assets/32b5e0eb-5e2d-4b74-b6c2-9c1b0e344efc" />
+
+**Note:** _There are a few things to remember when performing drop, delete, or truncate operations. Always make sure you take permissions from your seniors or make sure they know you are about to perform these operations. Also, whatever you are dropping or deleting, make sure to take backup of it, because once you dropped it there is no way to recovering it without backup._
