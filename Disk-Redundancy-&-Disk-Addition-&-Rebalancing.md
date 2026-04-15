@@ -226,3 +226,30 @@ code: select FILE_NAME, TABLESPACE_NAME, bytes/1024/1024 mb from dba_data_files;
 code: alter tablespace USERS add datafile '+DATA' size 100M;
 
 <img width="611" height="68" alt="image" src="https://github.com/user-attachments/assets/e9f9a90c-59ec-4422-ba3a-3e993dcf933d" />
+
+[Note: Always use +DATA and not just DATA, because if we use just DATA then it will create the datafile in /u01 directory.
+
+<img width="1049" height="256" alt="image" src="https://github.com/user-attachments/assets/2699e07a-62d0-4285-85f6-b7b771761288" />
+
+]
+
+## In production environment how to reboot the server?
+
+Step 1: Application team will stop application.
+
+Step 1.2: Disable configuration of dataguard.
+
+Step 2: We will stop the DB instance, followed by database.
+
+Step 3: Stop ASM.
+
+Step 4: Make whatever changes you want, which was necessary for the reboot.
+
+Step 5: Start ASM, because that is where we keep our spfile, data files, control files, binary files  in our DATA diskgroup.
+
+Step 6: Once ASM starts start DB.
+
+Step 7: Ask application team to start application.
+
+Step 8:  Enable configuration of dataguard.
+
