@@ -206,3 +206,23 @@ In case of data file once a data file is 100% full, only then is another data fi
 <img width="1882" height="1085" alt="image" src="https://github.com/user-attachments/assets/32b5e0eb-5e2d-4b74-b6c2-9c1b0e344efc" />
 
 **Note:** _There are a few things to remember when performing drop, delete, or truncate operations. Always make sure you take permissions from your seniors or make sure they know you are about to perform these operations. Also, whatever you are dropping or deleting, make sure to take backup of it, because once you dropped it there is no way to recovering it without backup._
+
+## How to check a list of datafiles?
+
+code: desc dba_data_files
+
+<img width="773" height="344" alt="image" src="https://github.com/user-attachments/assets/684195af-4b74-4fab-bc08-7c176796ed89" />
+
+code: col  FILE_NAME for a50    
+
+code: set line 200
+
+code: select FILE_NAME, TABLESPACE_NAME, bytes/1024/1024 mb from dba_data_files;
+
+<img width="928" height="248" alt="image" src="https://github.com/user-attachments/assets/a9893c4a-6df8-414d-819a-8ec431ea9927" />
+
+## How to add a datafile in the users tablespace?
+
+code: alter tablespace USERS add datafile '+DATA' size 100M;
+
+<img width="611" height="68" alt="image" src="https://github.com/user-attachments/assets/e9f9a90c-59ec-4422-ba3a-3e993dcf933d" />
