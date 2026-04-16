@@ -267,3 +267,41 @@ code: lsblk -mf
 
 <img width="1444" height="306" alt="image" src="https://github.com/user-attachments/assets/7636586d-24c0-40d9-a850-2df075648e82" />
 
+## How to manually add disk?
+
+Step 1: Check all the disk in server and if there are any free disk.
+
+code: lsblk -mf
+
+<img width="1642" height="621" alt="image" src="https://github.com/user-attachments/assets/b4dfe9c0-a23e-4412-91fd-b50f4d253eb8" />
+
+As you can see that this sdi1 disk is not part of oracleasm.
+
+Step 2: Login to grid user and check the rebalance using **"asmcmd lsdg"** command.
+
+code: su - grid
+
+code: asmcmd lsdg
+
+<img width="1661" height="185" alt="image" src="https://github.com/user-attachments/assets/a81490a8-fb60-4afc-ac3e-9720760d920e" />
+
+Since Rebal shows N that means no new disk is being added or removed as of now.
+
+Step 3: Now we add disk sdi1, but first enter SQL as sysasm.
+
+code: sqlplus / as sysasm
+
+code: alter diskgroup DGDATA add disk '/dev/sdi1' REBALANCE POWER 5;
+
+code: !asmcmd lsdg
+
+<img width="1666" height="608" alt="image" src="https://github.com/user-attachments/assets/2ac0c872-b1ce-413e-950a-586191963193" />
+
+Step 4: Now we check if the rebalancing has been initiated or not.
+
+code: select * from v$asm_operation;
+
+<img width="1130" height="451" alt="image" src="https://github.com/user-attachments/assets/3379f3ba-a1c5-4735-9d46-469192b112d3" />
+
+<img width="1590" height="410" alt="image" src="https://github.com/user-attachments/assets/ca8f0aa9-4f2c-4987-9998-3a0d15da55a2" />
+
