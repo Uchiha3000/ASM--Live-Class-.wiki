@@ -253,3 +253,17 @@ Step 7: Ask application team to start application.
 
 Step 8:  Enable configuration of dataguard.
 
+## How to check the utilization of Disks?
+
+Code: set line 200 pages 200
+
+code: select name, state, type, round(total_mb / 1024, 2) "SIZE_GB", round(free_mb / 1024, 2) "AVAILABLE_GB", round((total_mb-free_mb) / total_mb * 100, 2) as "USED%" from v$asm_diskgroup;
+
+<img width="1760" height="214" alt="image" src="https://github.com/user-attachments/assets/0f3fb97c-c4e5-490c-a03e-cc09e32b7881" />
+
+## How to check how many disks has been alloted in the server?
+
+code: lsblk -mf
+
+<img width="1444" height="306" alt="image" src="https://github.com/user-attachments/assets/7636586d-24c0-40d9-a850-2df075648e82" />
+
