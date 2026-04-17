@@ -76,3 +76,116 @@ Click on Finish.
 
 <img width="1005" height="800" alt="image" src="https://github.com/user-attachments/assets/9f4bfe52-ac4a-4e8b-a66c-1026d520a0f7" />
 
+## How to check if a database is normal or multitenant?
+
+Ans: We use the code: show pdbs
+
+This shows pluggable database, as you can see below in prod this command returns nothing, but in test01 it returns something.
+
+<img width="700" height="342" alt="image" src="https://github.com/user-attachments/assets/21fe57b7-8779-4037-a054-d7164c24d14d" />
+
+<img width="805" height="448" alt="image" src="https://github.com/user-attachments/assets/1ae5964d-ee6d-429a-a46a-ba4511f4144e" />
+
+## How to check multiple parameters related to pdb?
+
+code: show parameter pdb
+
+<img width="716" height="601" alt="image" src="https://github.com/user-attachments/assets/aff196ca-7f29-4825-8a19-0fec38175d53" />
+
+_Another way to identify if a database is multitenant or not is by checking the taget_pdbs parameter. A standalone DB will have 0  target_pdbs, while a multitenant DB has 0 target_pdbs._
+
+<img width="740" height="862" alt="image" src="https://github.com/user-attachments/assets/7cfa7a0d-289d-480b-a51d-c4aadbbb9ac2" />
+
+<img width="654" height="483" alt="image" src="https://github.com/user-attachments/assets/53d04128-1864-4e7c-8367-68744ce1fdb8" />
+
+## Understanding CDB (Container Database) and PDB (Pluggable Database)
+
+What are CDB and PDB?
+🔹 CDB (Container Database)
+
+ Think of CDB as the main container (big box)
+
+* It holds the Oracle instance + background processes
+* It contains multiple databases inside it
+🔹 PDB (Pluggable Database)
+
+Think of PDB as small databases inside the container
+
+* Each PDB behaves like a separate database
+* Has its own:
+  1. Users
+  2. Tables
+  3. Datafiles
+
+📦 Simple Analogy
+
+ Imagine a hostel 🏨
+
+CDB = Hostel building
+
+PDB = Individual rooms
+
+Each room:
+
+Has different people (users)
+
+Has its own stuff (data)
+
+But:
+
+Same electricity, water, security (shared resources)
+
+🧱 Structure
+
+CDB (Main Container)
+│
+├── PDB1 (User Database)
+├── PDB2 (User Database)
+└── PDB3 (User Database)
+
+🔍 Inside a CDB
+
+A CDB has 3 important parts:
+
+1️⃣ CDB$ROOT
+
+👉 Main/root container
+
+Stores Oracle system metadata
+Shared across all PDBs
+2️⃣ PDB$SEED
+
+👉 Template database
+
+Used to create new PDBs
+Read-only
+3️⃣ User PDBs
+
+👉 Actual working databases
+
+Example: TEST01PDB
+
+
+## How to login to CDB and PDB?
+
+### Logging in to TEST01PDB pdb.
+
+Step 1: Check the pdb name.
+
+code: show pdbs
+
+Step 2: Log in to the TEST01PDB via this code.
+
+code: alter session set container=TEST01PDB;
+
+<img width="773" height="391" alt="image" src="https://github.com/user-attachments/assets/4d27708c-b748-4e3e-b45d-132ab652c46c" />
+
+### Logging in to CDB.
+
+When we set the environment and enter SQL via **"sqlplus / as sysdba"** that is our CDB. Here is how I can prove it. 
+
+Step 1: Enter SQL and show pdbs.
+
+<img width="765" height="401" alt="image" src="https://github.com/user-attachments/assets/0f258448-0c75-47d2-addb-6166386ddb94" />
+
+As you can see we have con
