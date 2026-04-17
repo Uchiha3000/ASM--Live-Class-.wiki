@@ -188,4 +188,14 @@ Step 1: Enter SQL and show pdbs.
 
 <img width="765" height="401" alt="image" src="https://github.com/user-attachments/assets/0f258448-0c75-47d2-addb-6166386ddb94" />
 
-As you can see we have con
+As you can see we have con_id 2 and 3, which are PDB$SEED and TEST01PDB in con_name. TEST01PDB is a pluggable database and PDB$SEED is a template of sorts. 
+
+So where is con_id 1 and what is it's con_name. 
+
+<img width="760" height="582" alt="image" src="https://github.com/user-attachments/assets/62acf03f-6c06-4047-bab9-8d877bc88770" />
+
+So this CDB$ROOT is the container Database and in it we can create 254 pluggable database. So we are already inside CDB.
+
+## What is PDB$SEED?
+
+Ans: It is a template database that is used to create new PDBs.
