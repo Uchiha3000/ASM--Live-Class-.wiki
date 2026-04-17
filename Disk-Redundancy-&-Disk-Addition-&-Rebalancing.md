@@ -305,3 +305,8 @@ code: select * from v$asm_operation;
 
 <img width="1590" height="410" alt="image" src="https://github.com/user-attachments/assets/ca8f0aa9-4f2c-4987-9998-3a0d15da55a2" />
 
+## How to check if all the services, are properly working or not, like Disk group, listener, ASM servies, Diskmon, databases?
+
+code: crsctl stat res -t
+
+<img width="839" height="630" alt="image" src="https://github.com/user-attachments/assets/7967ccdd-3ada-4a35-95ab-cb6153b11b76" />
