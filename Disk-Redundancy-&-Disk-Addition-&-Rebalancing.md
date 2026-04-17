@@ -310,3 +310,5 @@ code: select * from v$asm_operation;
 code: crsctl stat res -t
 
 <img width="839" height="630" alt="image" src="https://github.com/user-attachments/assets/7967ccdd-3ada-4a35-95ab-cb6153b11b76" />
+
+
