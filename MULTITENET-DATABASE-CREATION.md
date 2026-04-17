@@ -199,3 +199,7 @@ So this CDB$ROOT is the container Database and in it we can create 254 pluggable
 ## What is PDB$SEED?
 
 Ans: It is a template database that is used to create new PDBs.
+
+## How to start a PDB database?
+
+Step 1: 
