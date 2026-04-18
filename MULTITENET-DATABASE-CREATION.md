@@ -230,3 +230,15 @@ Ans: There are two types of users in a multitenant database:-
 1. Common User- It is created in the CDB. It can be used in both CDB and PDB.
 
 2. Local User
+
+## How to create a common user?
+
+Ans: The common user has a prefix of **"c##"**.
+
+code: create user c##u2 identified by oracle account unlock;
+
+<img width="948" height="852" alt="image" src="https://github.com/user-attachments/assets/8edc3867-4bcd-4ffc-9491-4fb65aec7473" />
+
+As you can see even when we enter into pdb we can still see the common user. First, we logged in to the PDB database and started it and checked if we have the newly created common user.
+
+<img width="907" height="831" alt="image" src="https://github.com/user-attachments/assets/b22bd427-8ce2-432b-9230-21685184263d" />
