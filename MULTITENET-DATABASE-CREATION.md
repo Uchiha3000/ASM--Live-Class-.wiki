@@ -225,4 +225,8 @@ code: select * from v$diag_info;
 
 ## What type of users are there in a multitenant database?
 
-Ans: 
+Ans: There are two types of users in a multitenant database:-
+
+1. Common User- It is created in the CDB. It can be used in both CDB and PDB.
+
+2. Local User
