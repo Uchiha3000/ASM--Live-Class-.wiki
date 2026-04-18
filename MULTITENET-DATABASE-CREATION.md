@@ -222,3 +222,7 @@ code: alter database open;
 code: select * from v$diag_info;
 
 <img width="766" height="896" alt="image" src="https://github.com/user-attachments/assets/af76df4c-c02b-47f0-a3c3-2f13bcd94945" />
+
+## What type of users are there in a multitenant database?
+
+Ans: 
