@@ -196,10 +196,29 @@ So where is con_id 1 and what is it's con_name.
 
 So this CDB$ROOT is the container Database and in it we can create 254 pluggable database. So we are already inside CDB.
 
+OR, use
+
+code: **alter session set container=CDB$ROOT;**
+
+<img width="439" height="79" alt="image" src="https://github.com/user-attachments/assets/42a151da-68f3-4975-b4f6-4f8e586786c8" />
+
+
 ## What is PDB$SEED?
 
 Ans: It is a template database that is used to create new PDBs.
 
 ## How to start a PDB database?
 
-Step 1: 
+Step 1: Login to pdb.
+
+Step 2: Start the pdb database.
+
+code: alter database open;
+
+<img width="866" height="518" alt="image" src="https://github.com/user-attachments/assets/b4a38e5f-1471-42a7-a2b4-d32563879ee0" />
+
+## How to check all log files location using view?
+
+code: select * from v$diag_info;
+
+<img width="766" height="896" alt="image" src="https://github.com/user-attachments/assets/af76df4c-c02b-47f0-a3c3-2f13bcd94945" />
