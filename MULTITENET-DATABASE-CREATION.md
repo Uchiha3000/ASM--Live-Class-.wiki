@@ -242,3 +242,32 @@ code: create user c##u2 identified by oracle account unlock;
 As you can see even when we enter into pdb we can still see the common user. First, we logged in to the PDB database and started it and checked if we have the newly created common user.
 
 <img width="907" height="831" alt="image" src="https://github.com/user-attachments/assets/b22bd427-8ce2-432b-9230-21685184263d" />
+
+## How to create a local user?
+
+Step 1: Login into the pdb.
+
+code: alter session set container=TEST01PDB;
+
+code: alter database open;
+
+Step 2: Create a normal user now.
+
+code: create user u1 identified by oracle account unlock;
+
+<img width="685" height="345" alt="image" src="https://github.com/user-attachments/assets/979be873-426e-48f9-a8dd-cb3fc45501fb" />
+
+Step 3: Check if the u1 user is created or not.
+
+code: set line 200 pages 200
+
+code: select username from dba_users;
+ 
+<img width="634" height="903" alt="image" src="https://github.com/user-attachments/assets/44b0a1bd-adb4-4bae-9550-460f1359d0f1" />
+
+## Why are we seeeing both C##U2 common user and U1 local user both in pluggable database?
+ 
+<img width="631" height="903" alt="image" src="https://github.com/user-attachments/assets/7472e6e3-8961-4aeb-ae26-79f46d3a3b9c" />
+
+Ans: We are seeing C##U2 user in pdb because it is a user of container database i.e. a common user, but it can only be created in a container database, not in a pluggable database. 
+
