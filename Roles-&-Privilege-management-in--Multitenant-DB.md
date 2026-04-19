@@ -87,3 +87,31 @@ GRANT CREATE SESSION TO C##U2;
 👉 This gives:
 
 ✔️ Access only in THIS PDB
+
+## What is a lockdown profile?
+
+Ans: It helps us to restrict the activities in PDB level.  
+
+A lockdown profile is an Oracle security feature (introduced in 12c) that lets you restrict what users are allowed to do inside a PDB, even if they have powerful privileges.
+
+You can block things like:
+
+* ALTER SYSTEM
+* CREATE DIRECTORY
+* Network access (UTL_HTTP, UTL_FILE)
+* External file access
+* OS-level integrations
+
+Lockdown profiles can be created in the CDB section only.
+
+## How to create lockdown profile?
+
+code: create lockdown profile APP_DEV_PROFILE;
+
+<img width="504" height="105" alt="image" src="https://github.com/user-attachments/assets/8edd1223-8d08-4cbf-934e-9a4a3e538c1e" />
+
+## How to check all lockdown profiles created using a view?
+
+code: select profile_name, status from dba_lockdown_profiles;
+
+<img width="584" height="221" alt="image" src="https://github.com/user-attachments/assets/432dc240-0a32-485f-b346-3e41e839da86" />
