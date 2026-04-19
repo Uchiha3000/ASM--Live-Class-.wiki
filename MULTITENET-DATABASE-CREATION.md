@@ -271,3 +271,19 @@ code: select username from dba_users;
 
 Ans: We are seeing C##U2 user in pdb because it is a user of container database i.e. a common user, but it can only be created in a container database, not in a pluggable database. 
 
+## What is the view for common user?
+
+code: desc cdb_users
+
+code: select username from cdb_users;
+
+<img width="1450" height="548" alt="image" src="https://github.com/user-attachments/assets/ea915d7f-5c42-4716-93b6-3707f6665c8d" />
+
+<img width="1036" height="867" alt="image" src="https://github.com/user-attachments/assets/d06521c3-e76d-4338-9e4b-35c0a0b41cdf" />
+
+## How to find our con_id of C##U2 user using cdb_users view?
+
+code: select con_id, username, common, oracle_maintained from cdb_users where username='C##U2';
+
+ 
+<img width="1469" height="286" alt="image" src="https://github.com/user-attachments/assets/4f0dc4eb-8a84-40f5-90de-9fe15ea45504" />
