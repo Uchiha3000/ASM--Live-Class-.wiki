@@ -284,6 +284,13 @@ code: select username from cdb_users;
 ## How to find our con_id of C##U2 user using cdb_users view?
 
 code: select con_id, username, common, oracle_maintained from cdb_users where username='C##U2';
-
  
 <img width="1469" height="286" alt="image" src="https://github.com/user-attachments/assets/4f0dc4eb-8a84-40f5-90de-9fe15ea45504" />
+
+## How to create common user that is replicated in all of the PDB's?
+
+code: create user c##u3 identified by oracle account unlock CONTAINER=ALL;
+
+<img width="685" height="112" alt="image" src="https://github.com/user-attachments/assets/1021ab94-71b4-410e-8206-83d67447028e" />
+
+**"CONTAINER=ALL"** _means that c##u3 which is a common user will have access to all the pdb within this particular cdb._
