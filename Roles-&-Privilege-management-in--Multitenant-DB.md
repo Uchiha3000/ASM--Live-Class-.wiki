@@ -137,3 +137,6 @@ Step 2: Apply profile:
 ```
 ALTER SYSTEM SET PDB_LOCKDOWN = APP_DEV_PROFILE;
 ```
+
+## Tablespace Management
+
