@@ -241,3 +241,26 @@ ALTER PLUGGABLE DATABASE test01pdb CLOSE;
 <img width="642" height="144" alt="image" src="https://github.com/user-attachments/assets/80012e6f-5d79-411c-bd2f-ec03910fc918" />
 
 
+## What is bash profile?
+
+Ans: `.bash_profile` is a configuration file for your Linux shell (bash) that runs automatically when you log in.
+
+In plain terms, it’s a file where you define environment settings and startup commands for your user.
+
+## Where is bash profile located?
+
+Ans: In home location type.
+
+code: ls -ltrha
+
+<img width="1011" height="902" alt="image" src="https://github.com/user-attachments/assets/1573b678-7964-4a29-bd3b-bd203b45c6cf" />
+
+## What is stored in bash profile?
+
+code: cat .bash_profile
+
+<img width="608" height="294" alt="image" src="https://github.com/user-attachments/assets/cf0d9f46-3b49-4ccd-bad5-271434ddaed1" />
+
+## Why can we use ". oraenv" command from any directory?
+
+Ans: Although oraenv is present in bin location "u01/app/oracle/product/19.0.0/dbhome_1/bin/oraenv". It's is possible because of bash profile
