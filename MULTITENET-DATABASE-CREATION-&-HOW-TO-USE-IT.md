@@ -263,4 +263,6 @@ code: cat .bash_profile
 
 ## Why can we use ". oraenv" command from any directory?
 
-Ans: Although oraenv is present in bin location "u01/app/oracle/product/19.0.0/dbhome_1/bin/oraenv". It's is possible because of bash profile
+Ans: Although oraenv is present in bin location "u01/app/oracle/product/19.0.0/dbhome_1/bin/oraenv". It's is possible because of bash profile, in it a path to oraenv has already been set to bin directory.
+
+<img width="688" height="473" alt="image" src="https://github.com/user-attachments/assets/9a3c3e89-ae2f-4d94-b34f-091a3326adad" />
