@@ -223,3 +223,21 @@ code: select * from v$diag_info;
 
 <img width="766" height="896" alt="image" src="https://github.com/user-attachments/assets/af76df4c-c02b-47f0-a3c3-2f13bcd94945" />
 
+## How to stop a pluggable database from CDB?
+Step 1: Make sure you are in the CDB i.e. CDB$ROOT.
+
+code: show con_name
+
+<img width="282" height="105" alt="image" src="https://github.com/user-attachments/assets/33c749f3-1fef-4540-8885-4fa7b544e8ec" />
+
+Step 2: Close the PDB.
+
+code: 
+```
+ALTER PLUGGABLE DATABASE test01pdb CLOSE;
+```
+<img width="504" height="106" alt="image" src="https://github.com/user-attachments/assets/b0797ce5-2c2d-4ed1-8d28-701b5f0d9882" />
+
+<img width="642" height="144" alt="image" src="https://github.com/user-attachments/assets/80012e6f-5d79-411c-bd2f-ec03910fc918" />
+
+
