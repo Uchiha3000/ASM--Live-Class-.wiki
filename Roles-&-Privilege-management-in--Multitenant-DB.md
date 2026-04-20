@@ -115,3 +115,7 @@ code: create lockdown profile APP_DEV_PROFILE;
 code: select profile_name, status from dba_lockdown_profiles;
 
 <img width="584" height="221" alt="image" src="https://github.com/user-attachments/assets/432dc240-0a32-485f-b346-3e41e839da86" />
+
+## How to place restrictions on the lockdown profile that is created?
+
+Code: alter lockdown profile APP_DEV_PROFILE disable statement = ('ALTER SYSTEM') clause all except=('KILL SESSION');
