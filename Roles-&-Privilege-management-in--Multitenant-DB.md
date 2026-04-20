@@ -104,7 +104,7 @@ You can block things like:
 
 Lockdown profiles can be created in the CDB section only.
 
-## How to create lockdown profile?
+## How to create a lockdown profile?
 
 code: create lockdown profile APP_DEV_PROFILE;
 
@@ -119,3 +119,21 @@ code: select profile_name, status from dba_lockdown_profiles;
 ## How to place restrictions on the lockdown profile that is created?
 
 Code: alter lockdown profile APP_DEV_PROFILE disable statement = ('ALTER SYSTEM') clause all except=('KILL SESSION');
+
+<img width="1149" height="279" alt="image" src="https://github.com/user-attachments/assets/36c60845-9256-46e6-b10e-74bad37da1b3" />
+
+This code means that with the lockdown profile APP_DEV_PROFILE we can disable any user from using the statement 'ALTER SYSTEM' which are generally used for changing the parameter. Except for Kill session. _**It works in PDB layer. It only works for Multitenant Database and not for single instance or stand alone database.**_
+
+## How to apply lockdown profile to a PDB?
+
+Step 1: Switch to PDB:
+
+```
+ALTER SESSION SET CONTAINER = TEST01PDB;
+```
+
+Step 2: Apply profile:
+
+```
+ALTER SYSTEM SET PDB_LOCKDOWN = APP_DEV_PROFILE;
+```
