@@ -76,3 +76,86 @@ ORDER BY ARCHIVELOG_DATE DESC;
 
 This helps estimate daily archive generation and plan FRA sizing.
 
+## 4. Why Archive Deletion is Required?
+
+FRA fills up quickly due to continuous archivelog generation
+
+If FRA is full:
+
+1. Database may freeze
+
+2. Log switching stops
+
+Best practice:
+
+* Backup archivelogs using RMAN.
+
+* Delete old logs based on retention policy.
+
+
+##  5. Archive Deletion Using RMAN
+
+###  How to manually delete archive log older than 2 days?
+
+code:
+```
+DELETE ARCHIVELOG ALL COMPLETED BEFORE 'SYSDATE-2';
+```
+
+
+###  Safe Deletion (Recommended)
+```
+DELETE ARCHIVELOG ALL COMPLETED BEFORE 'SYSDATE-2' BACKED UP 1 TIMES TO DISK;
+```
+
+Ensures logs are deleted only after backup
+
+##  6. Automating with Cron Job
+
+Step 1: Create RMAN Script
+code: 
+```
+vi delete_archivelog.rman
+```
+
+code:
+```
+RUN {
+  CROSSCHECK ARCHIVELOG ALL;
+  DELETE NOPROMPT ARCHIVELOG ALL COMPLETED BEFORE 'SYSDATE-2';
+}
+```
+
+Step 2: Create Shell Script
+
+code: `vi delete_archivelog.sh`
+
+code: 
+```
+#!/bin/bash
+
+export ORACLE_SID=your_sid
+export ORACLE_HOME=/path/to/oracle_home
+export PATH=$ORACLE_HOME/bin:$PATH
+
+rman target / <<EOF
+@/path/to/delete_archivelog.rman
+EXIT;
+EOF
+```
+
+chmod +x delete_archivelog.sh
+📅 Step 3: Schedule Cron Job
+crontab -e
+
+Example: Run daily at 2 AM
+
+0 2 * * * /path/to/delete_archivelog.sh >> /path/to/logfile.log 2>&1
+🔹 7. Best Practices
+Monitor FRA usage daily
+Maintain proper RMAN retention policy
+Always backup before deletion
+Size FRA based on:
+Daily archivelog generation
+Backup frequency
+Flashback retention
