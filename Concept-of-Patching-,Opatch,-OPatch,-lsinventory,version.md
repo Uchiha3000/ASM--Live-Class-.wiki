@@ -81,4 +81,60 @@ Ans: It's 19.3.0.0 you can see it from here.
 
 ## How to check your opatch version?
 
-code: 
+Step 1: Go to dbhome_1 location and find the OPatch directory.
+
+code: cd /u01/app/oracle/product/19.0.0/dbhome_1/
+
+code: ls -ltrh|grep OPatch
+
+Step 2: Go to the OPatch directory and check all it's content.
+
+code: cd OPatch
+
+code: ls -ltrh
+
+Step 3: Now in the OPatch directory, you can find opatch file.
+
+Step 4: Now using this file we will find opatch version.
+
+code: ./opatch version
+
+Our opatch version is 12.2.0.1.17
+
+<img width="742" height="656" alt="image" src="https://github.com/user-attachments/assets/568f003c-b161-425c-815c-0e83be5f00ab" />
+
+## What does the command "./opatch lsinventory" do?
+
+Ans: This command is used to display the patch inventory of the Oracle Home. 
+
+It shows details such as:-
+
+* Installed patch IDs
+
+* Patch descriptions
+
+* Oracle software version
+
+* Components installed
+
+In short: it helps you verify which patches are applied and check the current patch level of your Oracle environment.
+
+<img width="1288" height="462" alt="image" src="https://github.com/user-attachments/assets/100fdf62-0bc7-49e6-9369-10421373a604" />
+
+<img width="860" height="520" alt="image" src="https://github.com/user-attachments/assets/d602104a-e90f-4014-9cc9-34e0b63f4abd" />
+
+<img width="899" height="898" alt="image" src="https://github.com/user-attachments/assets/55ed9538-9e36-485a-8e87-8ec7df7248c4" />
+
+<img width="857" height="758" alt="image" src="https://github.com/user-attachments/assets/6747c94f-207d-4678-9819-3f40b08e36a2" />
+
+## Patch date and Bug number
+
+All these numbers that you see are the bugs (these bugs are found in multiple companies and are reported) that are fixed in this patch.
+ 
+<img width="823" height="482" alt="image" src="https://github.com/user-attachments/assets/4031119a-b5f2-4d42-a131-35b28086db4c" />
+
+Now to identify when this path was released.
+
+<img width="786" height="660" alt="image" src="https://github.com/user-attachments/assets/95a659df-acc8-4949-ae60-d17d109a7441" />
+
+The number that you see **"190416"** this is in yy-mm-dd format. So we can see that patch was released in 16th April 2019.
