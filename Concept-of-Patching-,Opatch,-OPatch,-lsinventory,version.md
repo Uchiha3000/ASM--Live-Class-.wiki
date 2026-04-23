@@ -75,3 +75,10 @@ Oracle releases patch quaterly. Like January, April, July and October.
 
 ## What was the last patch that was applied to the DB?
 
+<img width="777" height="266" alt="image" src="https://github.com/user-attachments/assets/55108573-bddd-4d4d-abb4-3e2c3aa890d1" />
+
+Ans: It's 19.3.0.0 you can see it from here.
+
+## How to check your opatch version?
+
+code: 
