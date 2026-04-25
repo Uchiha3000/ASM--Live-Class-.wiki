@@ -165,6 +165,12 @@ code: mv OPatch bkp_OPatch
 
 <img width="623" height="75" alt="image" src="https://github.com/user-attachments/assets/fcd4ec92-c89a-4ae3-bfce-6e262f17439e" />
 
-Step 3: Now we unzip the new opatch version.
+Step 3: Now we unzip the new opatch version from root user.
 
+<img width="1219" height="53" alt="image" src="https://github.com/user-attachments/assets/30379048-a725-4d0e-ab7c-143088c414b9" />
 
+Step 4: Now, we check if the new OPatch directory has been created in the dbhome_1 location.
+
+<img width="702" height="119" alt="image" src="https://github.com/user-attachments/assets/14cf043d-497a-4b5a-9ec3-9ab12cbec19d" />
+
+See we have the new OPatch and backup of the previous OPatch. 
