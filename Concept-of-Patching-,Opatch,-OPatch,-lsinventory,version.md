@@ -138,3 +138,33 @@ Now to identify when this path was released.
 <img width="786" height="660" alt="image" src="https://github.com/user-attachments/assets/95a659df-acc8-4949-ae60-d17d109a7441" />
 
 The number that you see **"190416"** this is in yy-mm-dd format. So we can see that patch was released in 16th April 2019.
+
+## Unzipping patch
+
+Step 1:Unzip the patch in u01 directory.
+
+code: unzip -q -o p33859214_190000_Linux-x86-64.zip -d /u01
+
+<img width="966" height="342" alt="image" src="https://github.com/user-attachments/assets/92aa3987-9438-4ca6-a452-e3464022df32" />
+
+## Upgrading Opatch
+
+Step 1: Find the previous Opatch directory.
+
+code:  cd /u01/app/oracle/product/19.0.0/dbhome_1/
+
+code: ls -ltrh|grep Opat
+
+<img width="703" height="108" alt="image" src="https://github.com/user-attachments/assets/a9f4f015-144a-4c48-b24c-44708083be0d" />
+
+Step 2: Take backup of the old Opatch directory.
+
+code: mv OPatch bkp_OPatch
+
+<img width="561" height="24" alt="image" src="https://github.com/user-attachments/assets/c3f8bc30-392d-4527-bc09-646a3aa76678" />
+
+<img width="623" height="75" alt="image" src="https://github.com/user-attachments/assets/fcd4ec92-c89a-4ae3-bfce-6e262f17439e" />
+
+Step 3: Now we unzip the new opatch version.
+
+
