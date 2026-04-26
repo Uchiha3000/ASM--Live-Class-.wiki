@@ -174,3 +174,34 @@ Step 4: Now, we check if the new OPatch directory has been created in the dbhome
 <img width="702" height="119" alt="image" src="https://github.com/user-attachments/assets/14cf043d-497a-4b5a-9ec3-9ab12cbec19d" />
 
 See we have the new OPatch and backup of the previous OPatch. 
+
+Step 5: Now as you can see that the new OPatch directory has root for both it's owner and group name.
+
+<img width="641" height="117" alt="image" src="https://github.com/user-attachments/assets/c51b9db3-23ca-4ee0-af74-e9fdc42ac1dc" />
+
+We need to change it to oraacle as owner and oinstall as group name. So go to root user.
+
+code:  cd /u01/app/oracle/product/19.0.0/dbhome_1/
+
+code: chown -R oracle:oinstall OPatch
+
+<img width="687" height="221" alt="image" src="https://github.com/user-attachments/assets/3f90dd26-c7c2-4ce0-9ad1-3602f8d26961" />
+
+Step 6: Now we check the new opatch version.
+
+Go inside the new OPatch directoy and search if opatch file exists or not.
+
+code: cd OPatch/
+
+code: ls -ltrh
+
+code: ./opatch version
+
+<img width="745" height="711" alt="image" src="https://github.com/user-attachments/assets/e1fb7520-fc60-478d-b977-f1dd68b5ecf8" />
+
+AS you can see, the new OPatch version is 12.2.0.1.30 
+
+**(12.2.0.1.17---->12.2.0.1.30)**
+
+<img width="742" height="656" alt="image" src="https://github.com/user-attachments/assets/49d3d5fe-41e7-4ee2-b920-63c28e5898cf" />
+<img width="745" height="711" alt="image" src="https://github.com/user-attachments/assets/e1fb7520-fc60-478d-b977-f1dd68b5ecf8" />
