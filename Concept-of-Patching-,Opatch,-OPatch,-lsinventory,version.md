@@ -205,3 +205,11 @@ AS you can see, the new OPatch version is 12.2.0.1.30
 
 <img width="742" height="656" alt="image" src="https://github.com/user-attachments/assets/49d3d5fe-41e7-4ee2-b920-63c28e5898cf" />
 <img width="745" height="711" alt="image" src="https://github.com/user-attachments/assets/e1fb7520-fc60-478d-b977-f1dd68b5ecf8" />
+
+## README.html file inside the patch
+
+Inside the patch 33859214 there is a readme.html file, it contains installation and uninstallation of combo patch instructions, etc. 
+
+<img width="867" height="428" alt="image" src="https://github.com/user-attachments/assets/6b3905f8-9c1f-4da9-9c03-6dfc50c8aa2c" />
+
+Infact all the patch inside the 33859214 contains a README.html file. Please read the file before proceeding furthur and completing it.
