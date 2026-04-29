@@ -214,4 +214,13 @@ Inside the patch 33859214 there is a readme.html file, it contains installation 
 
 Infact all the patch inside the 33859214 contains a README.html file. Please read the file before proceeding furthur and completing it.
 
-## Prerequisetes 
+## Pre-requisetes 
+
+We have to do this pre-requisites "$ORACLE_HOME/OPatch/opatch prereq CheckConflictAgainstOHWithDetail -phBaseDir <UNZIPPED_PATCH_LOCATION>/33803476/33806152"
+
+For the unzipped patch location we will give this "/u01/33859214" because in /u01 we unzipped the patch file and the patch file name is 33859214.
+
+So the code we will use is 
+```
+$ORACLE_HOME/OPatch/opatch prereq CheckConflictAgainstOHWithDetail -phBaseDir /u01/33859214/33803476/33806152
+```
