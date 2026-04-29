@@ -216,13 +216,46 @@ Infact all the patch inside the 33859214 contains a README.html file. Please rea
 
 ## Pre-requisetes 
 
-We have to do this pre-requisites "$ORACLE_HOME/OPatch/opatch prereq CheckConflictAgainstOHWithDetail -phBaseDir <UNZIPPED_PATCH_LOCATION>/33803476/33806152"
+We have to do these pre-requisites "$ORACLE_HOME/OPatch/opatch prereq CheckConflictAgainstOHWithDetail -phBaseDir <UNZIPPED_PATCH_LOCATION>/33803476/33806152" and "$ORACLE_HOME/OPatch/opatch prereq CheckConflictAgainstOHWithDetail -phBaseDir <UNZIPPED_PATCH_LOCATION>/33803476/33815596"
 
 For the unzipped patch location we will give this "/u01/33859214" because in /u01 we unzipped the patch file and the patch file name is 33859214.
 
-So the code we will use is 
+So the codes we will use are these:-
 ```
 $ORACLE_HOME/OPatch/opatch prereq CheckConflictAgainstOHWithDetail -phBaseDir /u01/33859214/33803476/33806152
 ```
 
+```
+$ORACLE_HOME/OPatch/opatch prereq CheckConflictAgainstOHWithDetail -phBaseDir /u01/33859214/33803476/33815596
+```
+
 <img width="1479" height="391" alt="image" src="https://github.com/user-attachments/assets/51de9caf-db85-49a7-bfe1-20c55080126f" />
+
+<img width="1368" height="398" alt="image" src="https://github.com/user-attachments/assets/ad40edbc-8755-4acb-bf2c-d969635c12ad" />
+
+## Checking for enough space in ORACLE_HOME
+
+We need minimum 10 Gb in Oracle home location, becuase if we don't then patch will fail.
+
+<img width="1468" height="802" alt="image" src="https://github.com/user-attachments/assets/5d4d2525-477d-4cea-9e2e-5b8c15d801b9" />
+
+Step 1: Create a file in **"/tmp/patch_list_dbhome.txt"** and open it.
+
+code: vi /tmp/patch_list_dbhome.txt
+
+Step 2: Inside the file paste this content.
+
+<UNZIPPED_PATCH_LOCATION>/33803476/33806152
+
+<UNZIPPED_PATCH_LOCATION>/33803476/33815596
+
+code:
+```
+/u01/33859214/33803476/33806152
+/u01/33859214/33803476/33815596
+```
+
+<img width="556" height="28" alt="image" src="https://github.com/user-attachments/assets/e2ab229b-0c2b-4c7a-a428-66074b1abf0a" />
+
+<img width="1624" height="991" alt="image" src="https://github.com/user-attachments/assets/56a4d135-b9e4-40c5-9a23-06debbc2b40c" />
+
