@@ -259,3 +259,9 @@ code:
 
 <img width="1624" height="991" alt="image" src="https://github.com/user-attachments/assets/56a4d135-b9e4-40c5-9a23-06debbc2b40c" />
 
+Step 3: Now run this code to check free space **"$ORACLE_HOME/OPatch/opatch prereq CheckSystemSpace -phBaseFile /tmp/patch_list_dbhome.txt"** 
+
+code: 
+```
+$ORACLE_HOME/OPatch/opatch prereq CheckSystemSpace -phBaseFile /tmp/patch_list_dbhome.txt
+```
