@@ -213,3 +213,5 @@ Inside the patch 33859214 there is a readme.html file, it contains installation 
 <img width="867" height="428" alt="image" src="https://github.com/user-attachments/assets/6b3905f8-9c1f-4da9-9c03-6dfc50c8aa2c" />
 
 Infact all the patch inside the 33859214 contains a README.html file. Please read the file before proceeding furthur and completing it.
+
+## Prerequisetes 
