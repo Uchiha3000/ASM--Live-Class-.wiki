@@ -224,3 +224,5 @@ So the code we will use is
 ```
 $ORACLE_HOME/OPatch/opatch prereq CheckConflictAgainstOHWithDetail -phBaseDir /u01/33859214/33803476/33806152
 ```
+
+<img width="1479" height="391" alt="image" src="https://github.com/user-attachments/assets/51de9caf-db85-49a7-bfe1-20c55080126f" />
