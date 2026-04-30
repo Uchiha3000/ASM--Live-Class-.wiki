@@ -265,3 +265,64 @@ code:
 ```
 $ORACLE_HOME/OPatch/opatch prereq CheckSystemSpace -phBaseFile /tmp/patch_list_dbhome.txt
 ```
+
+### Failure in sufficient free space:-
+
+<img width="1357" height="466" alt="image" src="https://github.com/user-attachments/assets/ef1fe548-1f0f-466c-9d46-c1806b92630f" />
+
+If we don't have enough free space in / mount point then we get a failure. There are two ways to resolve this free space issue.
+
+1. Free space in the archive log
+
+Step 1: Set the environment for the database.
+
+code: oraenv
+
+code: prod
+
+Step 2: Open RMAN
+
+code: rman target /
+
+Step 3: Inside RMAN delete archive log
+
+code: delete archivelog all;
+
+<img width="764" height="98" alt="image" src="https://github.com/user-attachments/assets/9a05f038-c3e7-490f-9e5c-31ab4de2da74" />
+
+
+<img width="868" height="227" alt="image" src="https://github.com/user-attachments/assets/8659b54c-70d5-4bb7-a6c6-8ae4491fe640" />
+
+2. Add a new 20 Gb disk  
+
+Given below are the pictures of the steps you can take to add new disk of 20 gb.
+
+<img width="977" height="652" alt="image" src="https://github.com/user-attachments/assets/fc9078ca-d0af-454b-b6bf-2922f9985fcc" />
+<img width="962" height="897" alt="image" src="https://github.com/user-attachments/assets/c20b320c-9060-46a4-b177-c14cbc9566db" />
+<img width="741" height="455" alt="image" src="https://github.com/user-attachments/assets/2269d18d-30cc-4dd9-8e31-57ba3ad47faf" />
+
+**Click on Choose.**
+
+<img width="969" height="894" alt="image" src="https://github.com/user-attachments/assets/e3f49fbe-4abc-4000-a5a0-84ca0d9933a7" />
+<img width="648" height="432" alt="image" src="https://github.com/user-attachments/assets/d72eb6f2-fb95-46c1-b3e9-3fa602f6f710" />
+
+
+# ERROR:
+
+<img width="1162" height="43" alt="image" src="https://github.com/user-attachments/assets/e980e2ab-6bd0-429a-9c2d-d33260682598" />
+
+The error we got here is due to $ORACLE_HOME not being set in bash, but don't worry. We have a solution. we set ORACLE_HOME manually.
+
+code: export ORACLE_HOME=/u01/app/oracle/product/19.0.0/dbhome_1  
+
+code: export PATH=$ORACLE_HOME/bin:$ORACLE_HOME/OPatch:$PATH
+
+code: echo $ORACLE_HOME
+
+code: ls $ORACLE_HOME/OPatch
+
+<img width="1248" height="198" alt="image" src="https://github.com/user-attachments/assets/29a38c17-76a1-4759-9213-4c899ce6f271" />
+
+See now it's working.
+
+<img width="1181" height="223" alt="image" src="https://github.com/user-attachments/assets/2d2bc93f-0fac-4171-beac-2758dffc205b" />
