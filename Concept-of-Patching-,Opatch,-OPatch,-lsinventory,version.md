@@ -272,7 +272,7 @@ $ORACLE_HOME/OPatch/opatch prereq CheckSystemSpace -phBaseFile /tmp/patch_list_d
 
 If we don't have enough free space in / mount point then we get a failure. There are two ways to resolve this free space issue.
 
-1. Free space in the archive log
+1. ### _Free space in the archive log_
 
 Step 1: Set the environment for the database.
 
@@ -293,7 +293,7 @@ code: delete archivelog all;
 
 <img width="868" height="227" alt="image" src="https://github.com/user-attachments/assets/8659b54c-70d5-4bb7-a6c6-8ae4491fe640" />
 
-2. Add a new 20 Gb disk  
+2. ### _Add a new 20 Gb disk_  
 
 Given below are the pictures of the steps you can take to add new disk of 20 gb.
 
@@ -305,6 +305,137 @@ Given below are the pictures of the steps you can take to add new disk of 20 gb.
 
 <img width="969" height="894" alt="image" src="https://github.com/user-attachments/assets/e3f49fbe-4abc-4000-a5a0-84ca0d9933a7" />
 <img width="648" height="432" alt="image" src="https://github.com/user-attachments/assets/d72eb6f2-fb95-46c1-b3e9-3fa602f6f710" />
+
+**Now input and run these following code in your oracle user to add the new disk in your / mount point:-**
+
+
+code: 
+```
+df -h /
+```
+
+code:
+```
+vgs
+```
+
+code:
+```
+vgdisplay
+```
+
+code:
+```
+pvcreate /dev/sdc
+```
+
+code:
+```
+pvs
+```
+
+code:
+```
+vgextend ol /dev/sdc
+```
+
+code:
+```
+vgs
+```
+
+code: For checking the / mount point
+```
+df -h
+```
+
+code:
+```
+lvextend -L+20G /dev/mapper/ol-root
+```
+
+code:
+```
+xfs_growfs /
+```
+
+code:
+```
+df -h /
+```
+After this run this code again.
+
+code: 
+```
+$ORACLE_HOME/OPatch/opatch prereq CheckSystemSpace -phBaseFile /tmp/patch_list_dbhome.txt
+```
+
+### Applying the patch
+
+Step 1: Stop your DB and listener.
+
+[Note: This step only applies in a stand alone system. If it was real life working cluster then we would need to apply patch one by one we didn't need to stop the DB. Although we would need to stop the listener one by one.]
+
+* _**Find out which database we have to stop (Use root user)**_
+
+   code: . oraenv
+
+   code: +ASM
+
+   code: crsctl stat res -t
+
+<img width="1063" height="773" alt="image" src="https://github.com/user-attachments/assets/7bd30cd3-f557-428c-bc20-00acf8b34d1e" />
+
+* **_Stop the DB using SRVCTL_**
+
+   code: srvctl config database
+
+[srvctl is a command line utility which will help is start and stopping the DB if it is configure with ASM]
+
+   code: srvctl config database -d prod [It is a code that helps shows information and detail of a database]
+
+   code: srvctl stop database -d prod
+
+   code: srvctl stop database -d test01
+
+<img width="773" height="610" alt="image" src="https://github.com/user-attachments/assets/41adc618-9872-4258-b919-eac76b67e174" />
+
+Step 2: Check if the DB and listener are stopped 
+
+code: ps -ef|grep pmon
+
+code: ps -ef|grep tns
+
+<img width="1286" height="182" alt="image" src="https://github.com/user-attachments/assets/d75700be-2a62-4767-b928-b8bbc9757a1b" />
+
+As you can see that grid listener is running so we can ignore that for now, but to stop it login to grid user and stop listener.
+
+code: su - grid 
+
+code: . oranev
+
+code: +ASM
+
+code: lsnrctl stop
+
+<img width="958" height="410" alt="image" src="https://github.com/user-attachments/assets/e6c3729a-a0dd-43f8-bd13-68d5d6866fdb" />
+
+Even here you can ceck and it is down.
+
+<img width="977" height="96" alt="image" src="https://github.com/user-attachments/assets/629cbad7-d33b-41ce-b196-94228f90f861" />
+
+Step 3: Applying patch.
+
+
+
+
+
+
+
+
+
+
+
 
 
 # ERROR:
