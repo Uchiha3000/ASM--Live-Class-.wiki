@@ -489,15 +489,19 @@ Postpatching
 
 For Os:-
 
-code: opatch lsinventory
+code: ./opatch lsinventory
+
+**OR**
+
+code: /u01/app/oracle/product/19/db/OPatch/opatch lsinv|grep desc
 
 For SQL:-
 
 code: 
 
+## Postpatching
 
-
-
+Starting the database and listener
 
 
 # ERROR:
