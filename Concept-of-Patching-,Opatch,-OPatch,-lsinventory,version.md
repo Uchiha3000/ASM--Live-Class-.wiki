@@ -437,9 +437,53 @@ code:
 
 <img width="780" height="804" alt="image" src="https://github.com/user-attachments/assets/ab0a885a-ac13-4298-8bc0-af62d114d6f4" />
 
+<img width="1015" height="839" alt="image" src="https://github.com/user-attachments/assets/a5f7e63b-299a-4624-accd-2f41786b4545" />
+
+<img width="913" height="917" alt="image" src="https://github.com/user-attachments/assets/d97ff590-8846-409c-8876-a9950bfe59e5" />
+
+<img width="1284" height="639" alt="image" src="https://github.com/user-attachments/assets/b2ec40f7-3f05-4b4b-a32e-3482f0f82c09" />
 
 
 
+
+## Patching Process- Prepatching, Patching and Postpatching Activities
+
+19.30RU.
+
+Ticket & Park in queue (Server22 is server where you have to apply 19.30RU Patch// 22nd Feb 2026//Downtime 20PM IST 23PM IST )
+
+PrePatch Activity
+
+1. Download patch 19.30RU / Check readme.html file & Download opatch utility, then place in server.
+2. Chcek backup (Succes)
+3. Purge recycle bin
+4. Chcek invalid objects.
+5. Upgrade Opatch utility.
+6. Check system space/u01/
+[oracle@localhost u01]$ $ORACLE HOME/OPatch/opatch prereq CheckSystemSpace -phBaseFile /tmp/patch_list_dbhome.txt
+7. Prerequisite.
+
+[oracle@localhost u01]$ $ORACLE HOME/OPatch/opatch prereq CheckConflictAgainstOHWithDetail -phBaseDir /u01/33859214/33803476/33806152
+
+[oracle@localhost u01]$ $ORACLE HOME/OPatch/opatch prereq CheckConflictAgainstOHWithDetail -phBaseDir /u01/33859214/33803476/33815596
+
+Invoking prereq "checkconflictagainstohwithdetail" Prereq "checkConflictAgainstOHWithDetail" passed.
+
+OPatch succeeded.
+
+Patching @20PM.
+
+1. Ask app team to stop application.
+2. You will stop DB & Listener.
+3. Opatch apply.
+
+Postpatching
+
+1. Validate patch applied or not.
+2. Start DB & Listener
+3. Ask application team to start application.
+4. Utlrp.sql
+5. Datapatch verbose.
 
 
 
