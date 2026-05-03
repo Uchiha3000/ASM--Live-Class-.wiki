@@ -426,6 +426,16 @@ Even here you can ceck and it is down.
 
 Step 3: Applying patch.
 
+code:
+```
+/u01/app/oracle/product/19.0.0/dbhome_1/OPatch/opatch apply /u01/33859214/33803476/33806152
+```
+
+<img width="1237" height="470" alt="image" src="https://github.com/user-attachments/assets/63c23eba-8804-4d1b-8f06-610952d2f035" />
+
+<img width="1623" height="228" alt="image" src="https://github.com/user-attachments/assets/2d7cdbaf-b3c8-40af-bb99-b0934970ac8b" />
+
+<img width="780" height="804" alt="image" src="https://github.com/user-attachments/assets/ab0a885a-ac13-4298-8bc0-af62d114d6f4" />
 
 
 
