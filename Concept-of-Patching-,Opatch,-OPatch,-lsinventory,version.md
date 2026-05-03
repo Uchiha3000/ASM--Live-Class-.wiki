@@ -485,7 +485,15 @@ Postpatching
 4. Utlrp.sql
 5. Datapatch verbose.
 
+## How to check if a patch has been applied in the DB from SQL and OS?
 
+For Os:-
+
+code: opatch lsinventory
+
+For SQL:-
+
+code: 
 
 
 
