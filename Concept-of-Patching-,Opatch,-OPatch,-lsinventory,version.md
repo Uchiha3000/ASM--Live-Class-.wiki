@@ -530,10 +530,24 @@ code: srvctl start database -d test01
 
 ### Run datapatch verbose to update the data patch
 
+code:  cd /u01/app/oracle/product/19.0.0/dbhome_1/OPatch/
+
+code: ./datapatch -verbose
+
 <img width="774" height="30" alt="image" src="https://github.com/user-attachments/assets/517d4ed0-ff33-4fb2-893c-672014ddb872" />
 
 <img width="1383" height="768" alt="image" src="https://github.com/user-attachments/assets/affdbebc-d5fe-4e7b-baca-42d1126bb569" />
 
+
+### Updating the recent patch
+
+code:  SELECT patch_id, patch_type, action, status, action_time, source_version, target_version, description FROM dba_registry_sqlpatch ORDER BY action_time;
+
+<img width="1615" height="125" alt="image" src="https://github.com/user-attachments/assets/fd3d48e2-ff1d-491c-9001-428fbeb87872" />
+
+As you can see that the datapatch has not been updated. To update it do the following:-
+
+code
 # ERROR:
 
 <img width="1162" height="43" alt="image" src="https://github.com/user-attachments/assets/e980e2ab-6bd0-429a-9c2d-d33260682598" />
