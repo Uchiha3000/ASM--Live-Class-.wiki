@@ -528,6 +528,14 @@ code: srvctl start database -d test01
 
 <img width="825" height="203" alt="image" src="https://github.com/user-attachments/assets/b481acee-ee93-4de2-b841-808cf7bea6d5" />
 
+### How to check the recent updated patch ?
+
+code:  SELECT patch_id, patch_type, action, status, action_time, source_version, target_version, description FROM dba_registry_sqlpatch ORDER BY action_time;
+
+<img width="1615" height="125" alt="image" src="https://github.com/user-attachments/assets/fd3d48e2-ff1d-491c-9001-428fbeb87872" />
+
+As you can see that the datapatch has not been updated. To update it do the following:-
+
 ### Run datapatch verbose to update the data patch
 
 code:  cd /u01/app/oracle/product/19.0.0/dbhome_1/OPatch/
@@ -539,13 +547,31 @@ code: ./datapatch -verbose
 <img width="1383" height="768" alt="image" src="https://github.com/user-attachments/assets/affdbebc-d5fe-4e7b-baca-42d1126bb569" />
 
 
-### Updating the recent patch
+### Running utlrp
 
-code:  SELECT patch_id, patch_type, action, status, action_time, source_version, target_version, description FROM dba_registry_sqlpatch ORDER BY action_time;
+Check for utlrp in admin directory.
 
-<img width="1615" height="125" alt="image" src="https://github.com/user-attachments/assets/fd3d48e2-ff1d-491c-9001-428fbeb87872" />
+code: cd /u01/app/oracle/product/19.0.0/dbhome_1/rdbms/admin
 
-As you can see that the datapatch has not been updated. To update it do the following:-
+code:  ls -ltrh utlrp.sql
+
+<img width="788" height="78" alt="image" src="https://github.com/user-attachments/assets/bccfe57b-7ef8-47cc-aa4e-cb55d45362f8" />
+
+Login to SQL prompt and run the utlrp sql file.
+
+code: . oraenv
+
+code: prod
+
+code: sqlplus / as sysdba
+
+code: @utlrp.sql
+
+<img width="875" height="382" alt="image" src="https://github.com/user-attachments/assets/221df0b5-70f7-480f-9b26-24defd9e081b" />
+
+<img width="1083" height="915" alt="image" src="https://github.com/user-attachments/assets/7c9491b4-f170-47f9-a78a-eaa7f685a8a7" />
+
+<img width="1013" height="937" alt="image" src="https://github.com/user-attachments/assets/f64bc219-5d63-437b-9d5a-d217e4e37fcd" />
 
 code
 # ERROR:
