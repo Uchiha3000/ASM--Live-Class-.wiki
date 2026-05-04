@@ -493,17 +493,42 @@ code: ./opatch lsinventory
 
 **OR**
 
-code: /u01/app/oracle/product/19/db/OPatch/opatch lsinv|grep desc
+code: /u01/app/oracle/product/19.0.0/dbhome_1/OPatch/opatch lsinv|grep desc
+
+<img width="1375" height="685" alt="image" src="https://github.com/user-attachments/assets/d8866eef-dc38-4ea0-ac6c-42f82d8a4d37" />
+
+<img width="942" height="83" alt="image" src="https://github.com/user-attachments/assets/fb314686-a940-411d-ac66-96b62b9f78cc" />
 
 For SQL:-
 
-code: 
+After the patching is done we set the environment and start the sql 
+
+code: . oranev
+
+code: prod
+
+code: sqlplus / as sysdba
+
+<img width="1033" height="332" alt="image" src="https://github.com/user-attachments/assets/90a1a59d-47f1-4c89-8c5e-56b540a0b8dd" />
+
+
+
 
 ## Postpatching
 
-Starting the database and listener
+### Starting the database 
 
+code: . oraenv
 
+code: +ASM
+
+code: srvctl start database -d prod
+
+code: srvctl start database -d test01
+
+<img width="825" height="203" alt="image" src="https://github.com/user-attachments/assets/b481acee-ee93-4de2-b841-808cf7bea6d5" />
+
+### Run datapatch verbose to update the data patch
 # ERROR:
 
 <img width="1162" height="43" alt="image" src="https://github.com/user-attachments/assets/e980e2ab-6bd0-429a-9c2d-d33260682598" />
