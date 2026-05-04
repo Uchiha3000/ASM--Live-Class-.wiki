@@ -529,6 +529,11 @@ code: srvctl start database -d test01
 <img width="825" height="203" alt="image" src="https://github.com/user-attachments/assets/b481acee-ee93-4de2-b841-808cf7bea6d5" />
 
 ### Run datapatch verbose to update the data patch
+
+<img width="774" height="30" alt="image" src="https://github.com/user-attachments/assets/517d4ed0-ff33-4fb2-893c-672014ddb872" />
+
+<img width="1383" height="768" alt="image" src="https://github.com/user-attachments/assets/affdbebc-d5fe-4e7b-baca-42d1126bb569" />
+
 # ERROR:
 
 <img width="1162" height="43" alt="image" src="https://github.com/user-attachments/assets/e980e2ab-6bd0-429a-9c2d-d33260682598" />
