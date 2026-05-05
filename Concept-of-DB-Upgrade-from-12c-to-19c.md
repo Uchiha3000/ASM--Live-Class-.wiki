@@ -1,0 +1,11 @@
+# Concept of DB Upgrade from 12c to 19c
+
+## Upgradation
+
+There are two types of upgradation:-
+
+1. Hardware Upgradation
+
+2. Software Upgradation
+
+Hardware upgradation includes OS, Storage, Application and DB team.
