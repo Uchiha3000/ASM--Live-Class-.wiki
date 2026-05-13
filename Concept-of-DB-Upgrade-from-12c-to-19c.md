@@ -11,4 +11,4 @@ There are two types of upgradation:-
 Hardware upgradation includes OS, Storage, Application and DB team.
 
 Software Upgradation:-
- a. Oracle Database Upgradation: 8i--> 9i--> 10g--> 11g--> 12c-->
+ a. Oracle Database Upgradation: 8i--> 9i--> 10g--> 11g--> 12c--> 18c--> 19c--> 21d--> 23ai--> 26ai--> cloud
