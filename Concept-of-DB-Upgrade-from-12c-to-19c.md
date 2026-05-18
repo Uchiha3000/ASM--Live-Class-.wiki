@@ -29,3 +29,7 @@ Ans:
 ## Why DB upgradation is required?
 
 ## What is Oracle support?
+
+[Oracle Support](https://support.oracle.com/?utm_source=chatgpt.com) is Oracle’s official help and maintenance service for Oracle products. It provides technical assistance, patches, updates, troubleshooting documents, and direct support from Oracle engineers.
+
+Organizations using Oracle Database purchase Oracle Support so their databases remain secure, stable, and updated.
