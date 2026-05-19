@@ -93,5 +93,12 @@ Migration:-
 
 1. Autoupgrade: It is a utility tool that upgrades the database manually.
 
-2. DBUA: It is a GUI (Graphical User Interface) prompt.
+2. DBUA: It is a GUI (Graphical User Interface) prompt. It is mainly avoided because upgradation is a complex and important process. If the process gets stuck in between then, it will take 2-3 days to resolve the issue. 
+
+### _**(In industry Autoupgrade is used.)**_ 
+
+<img width="1918" height="500" alt="image" src="https://github.com/user-attachments/assets/785779e8-ea6b-44cf-acac-1e3a725deae5" />
+
+## Autoupgrade
+
 
