@@ -44,3 +44,47 @@ _**So it is better and safer to upgrade Oracle DB before Oracle support for that
 ## Difference between Upgradation and Migration?
 
 Upgradation:- 
+
+1. When we just upgrade the software that is known as Upgradation.
+
+2. Suppose we have a configuration, where OS is 7.1 LINUX, Oracle DB version is 12c, Storage is HDD or SSD and server is Server 1. After upgradation only Oracle DB version will change from 12c to 19c, the rest will remain the same.
+
+3. Upgradation can happen on a homogenous system, i.e. same software, same hardware, etc.
+
+4. We can say our, Database is upgrading from 11g to 19c or 12c to 19c.
+
+Migration:-
+
+1. When we just upgrade both the software and hardware that is known as Migration.
+
+2. Suppose we have a configuration, where OS is 7.1 LINUX, Oracle DB version is 19c, Storage is HDD or SSD and server is Server 1. After migration the OS will change from 7.1 LINUX to Ubuntu/Redhat 9.5, from Oracle DB version 19c to PostgreSQL 17, storage will change from HDD/SSD to SSD (advanced), and server 1 will change to server 2. 
+
+3. Migration can happen on a heterogenous platform, i.e. OS, Database, and hardware can be different.
+
+4. For migrating our Database, we can say, Oracle to MySQL, Oracle to MSSQL, Oracle to MongoDB, Oracle to Postgres. We are changing the database itself.
+   We can even say that we were running our server on on-premises VM, and migrating to OCI or Azure or Aws or any cloud service. 
+
+<img width="1918" height="985" alt="image" src="https://github.com/user-attachments/assets/24e119a9-fff6-4088-bc5f-6b3a66effa25" />
+
+<img width="1721" height="1085" alt="image" src="https://github.com/user-attachments/assets/30a1c64b-4e0b-49b8-90e0-046a790f3668" />
+
+| Feature | Migration | Upgradation (Upgrade) |
+|---|---|---|
+| Meaning | Moving a system/database from one environment to another | Updating the existing software to a newer version |
+| Main Purpose | Change platform, server, OS, cloud, or architecture | Get new features, fixes, and security updates |
+| Version Change | May or may not change | Usually changes to a higher version |
+| Hardware/OS Change | Common | Not necessary |
+| Data Movement | Usually required | Usually not required |
+| Complexity | Often higher | Usually simpler |
+| Example | Moving database from Linux server to cloud | Upgrading Oracle 12c to Oracle 19c |
+| Downtime | Can be high depending on migration type | Usually lower compared to migration |
+| Risk Level | Higher due to environment change | Lower if properly planned |
+| Tools Commonly Used | Data Pump, RMAN, GoldenGate, Transportable Tablespaces | DBUA, AutoUpgrade, OPatch |
+| Purpose in Business | Infrastructure modernization | Software maintenance and support |
+
+## Differentiate between SQL and NoSQL?
+
+| SQL Database | NoSQL Database |
+|---|---|
+| A relational database that stores data in tables using structured schema and SQL language. | A non-relational database that stores data in flexible formats like documents, key-value, graph, or columns. |
+| Example: MySQL, Oracle Database, PostgreSQL | Example: MongoDB, Cassandra, Redis |
