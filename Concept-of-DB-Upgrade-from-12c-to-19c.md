@@ -88,3 +88,10 @@ Migration:-
 |---|---|
 | A relational database that stores data in tables using structured schema and SQL language. | A non-relational database that stores data in flexible formats like documents, key-value, graph, or columns. |
 | Example: MySQL, Oracle Database, PostgreSQL | Example: MongoDB, Cassandra, Redis |
+
+## What are all the ways to do upgradation?
+
+1. Autoupgrade: It is a utility tool that upgrades the database manually.
+
+2. DBUA: It is a GUI (Graphical User Interface) prompt.
+
