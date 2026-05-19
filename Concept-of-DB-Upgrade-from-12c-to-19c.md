@@ -42,3 +42,5 @@ _**So it is better and safer to upgrade Oracle DB before Oracle support for that
 <img width="1720" height="1028" alt="image" src="https://github.com/user-attachments/assets/ca65c612-f16d-4ece-a7f7-74bdb6a19646" />
 
 ## Difference between Upgradation and Migration?
+
+Upgradation:- 
