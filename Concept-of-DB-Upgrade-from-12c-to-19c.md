@@ -101,4 +101,4 @@ Migration:-
 
 ## Autoupgrade
 
-
+Suppose we have a database named orcl, it is running on the DB version 12CR1. It has binaries of 12CR1 daabase in **"/u01/app/oracle/product/12/db"**. Now to upgrade the Database server from 12CR1 to 19c, we need to install 19c binaries in a different directory **"/u02/app/oracle/product/19/db"**. After this we can upgrade the database server from 12CR1 to 19c via the autoupgrade.jar utility.
