@@ -87,3 +87,39 @@ Here _**alias sql='sqlplus / as sysdba'**_ means that now instead of **sqlplus /
 Step 3: Now we will create a .prod_profile file to input all the main database details.
 
 code: vi .prod_profile
+
+In it we will write this code.
+
+code: 
+```
+export TMP=/tmp
+export TMPDIR=$TMP
+# Oracle environment variables
+export ORACLE_HOSTNAME=localhost.localdomain
+export ORACLE_UNQNAME=prod
+export ORACLE_BASE=/u01/app/oracle
+export ORACLE_HOME=/u01/app/oracle/product/19.0.0/dbhome_1
+export ORACLE_SID=prod
+export ORACLE_TERM=xterm
+#PATH settings
+export PATH=/usr/sbin:/usr/local/bin:$PATH
+export PATH=$ORACLE_HOME/bin:$PATH
+#Library paths
+export LD_LIBRARY_PATH=$ORACLE_HOME/lib:/lib:/usr/lib
+export CLASSPATH=$ORACLE_HOME/jlib:$ORACLE_HOME/rdbms/jlib
+```
+
+<img width="657" height="482" alt="image" src="https://github.com/user-attachments/assets/45d4fa04-9ad8-49b8-86aa-d12b57eacd33" />
+
+Step 4: Now we make changes in the kernel level.
+
+code:
+```
+source .prod_profile
+```
+
+code:
+```
+source .bash_profile
+```
+<img width="556" height="314" alt="image" src="https://github.com/user-attachments/assets/4aa7adc3-369e-45f7-a143-dfb096f24572" />
