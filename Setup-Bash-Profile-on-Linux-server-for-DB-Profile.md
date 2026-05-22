@@ -128,3 +128,48 @@ code:
 source .bash_profile
 ```
 <img width="644" height="327" alt="image" src="https://github.com/user-attachments/assets/1c4750fa-ad63-4eaf-93d1-f672aae83145" />
+
+## Add alert log in bash profile
+
+Step 1: Find alert log file location.
+
+code:  find /u01 -name alert*.log
+
+So our alert log location for prod database is:
+
+```
+/u01/app/oracle/diag/rdbms/prod/prod/trace/alert_prod.log
+```
+
+<img width="1050" height="467" alt="image" src="https://github.com/user-attachments/assets/a43893be-a5a3-4201-9fc9-e9b8f1d9eb06" />
+
+Step 2: Open bash profile and add alert log.
+
+code: `vi .bash_profile`
+
+code:
+```
+alias alert='tail -100f /u01/app/oracle/diag/rdbms/prod/prod/trace/alert_prod.log'
+```
+
+<img width="1438" height="970" alt="image" src="https://github.com/user-attachments/assets/4983215a-1a9a-4905-98ff-e31a874d553a" />
+
+Step 3: Make changes in Kernel level.
+
+code: 
+```
+source .bash_profile
+```
+
+<img width="606" height="267" alt="image" src="https://github.com/user-attachments/assets/21d60085-c237-41f6-9a68-58e2980ea255" />
+
+Step 4: Now lets check if it worked or not.
+
+code: `. ~/.prod_profile`
+
+code: `alert`
+
+<img width="840" height="770" alt="image" src="https://github.com/user-attachments/assets/ea9ef10d-1b34-42f3-aa6d-71b5cd1c8bb1" />
+<img width="775" height="928" alt="image" src="https://github.com/user-attachments/assets/34061fc3-4ae2-4e7e-adb7-65a5af705704" />
+<img width="953" height="592" alt="image" src="https://github.com/user-attachments/assets/0a456109-6512-4552-991d-e242e27d1bb7" />
+ 
