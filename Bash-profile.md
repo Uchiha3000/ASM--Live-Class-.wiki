@@ -55,7 +55,9 @@ code: cp .bash_profile bkp_bash_profile
 
 <img width="645" height="57" alt="image" src="https://github.com/user-attachments/assets/7538137e-52af-4a3f-9874-748ebd2499ba" />
 
-Step 2: Setting prod database environment. add these part inside bash profile
+Step 2: Setting prod database environment. Open the bash profile and add these part inside bash profile
+
+code: vi .bash_profile
 
 code: 
 ```
@@ -69,7 +71,7 @@ echo "Environment: UAT"
 echo "***********************************************"
 echo "Set environment variables for Oracle databases"
 echo "                                               "
-echo "Database 1. prod          ~/.prod_profile    "
+echo "Database 1. prod         . ~/.prod_profile    "
 
 echo "                                               "
 echo "***********************************************"
@@ -78,8 +80,7 @@ echo "***********************************************"
 alias sql='sqlplus / as sysdba'
 ```
 
-<img width="1557" height="987" alt="image" src="https://github.com/user-attachments/assets/1198429b-71ce-4a23-bd26-4fc8fb19b2aa" />
-
+<img width="1111" height="938" alt="image" src="https://github.com/user-attachments/assets/9722d7e5-d099-4c72-a317-b3c276d49261" />
 
 
 Here _**alias sql='sqlplus / as sysdba'**_ means that now instead of **sqlplus / as sysdba** we can now only write sql and the system will return the same output.
@@ -94,6 +95,7 @@ code:
 ```
 export TMP=/tmp
 export TMPDIR=$TMP
+
 # Oracle environment variables
 export ORACLE_HOSTNAME=localhost.localdomain
 export ORACLE_UNQNAME=prod
@@ -101,12 +103,15 @@ export ORACLE_BASE=/u01/app/oracle
 export ORACLE_HOME=/u01/app/oracle/product/19.0.0/dbhome_1
 export ORACLE_SID=prod
 export ORACLE_TERM=xterm
+
 #PATH settings
 export PATH=/usr/sbin:/usr/local/bin:$PATH
 export PATH=$ORACLE_HOME/bin:$PATH
+
 #Library paths
 export LD_LIBRARY_PATH=$ORACLE_HOME/lib:/lib:/usr/lib
 export CLASSPATH=$ORACLE_HOME/jlib:$ORACLE_HOME/rdbms/jlib
+
 ```
 
 <img width="657" height="482" alt="image" src="https://github.com/user-attachments/assets/45d4fa04-9ad8-49b8-86aa-d12b57eacd33" />
@@ -122,4 +127,4 @@ code:
 ```
 source .bash_profile
 ```
-<img width="556" height="314" alt="image" src="https://github.com/user-attachments/assets/4aa7adc3-369e-45f7-a143-dfb096f24572" />
+<img width="644" height="327" alt="image" src="https://github.com/user-attachments/assets/1c4750fa-ad63-4eaf-93d1-f672aae83145" />
