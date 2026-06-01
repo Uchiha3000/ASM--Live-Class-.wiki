@@ -201,3 +201,16 @@ code: select * from u1.scott_test;
 
 <img width="751" height="430" alt="image" src="https://github.com/user-attachments/assets/307569c9-88d1-4194-ace9-3826747a7d82" />
 
+Step 4: Pre-requisites check.
+
+Checking if there are any invalid objects error coming or not.
+
+code: conn / as sysdba
+
+code: @$ORACLE_HOME/rdbms/admin/utlrp.sql
+
+<img width="1069" height="944" alt="image" src="https://github.com/user-attachments/assets/b0aa16a3-fa2e-49eb-a679-727f471ff1aa" />
+
+<img width="988" height="920" alt="image" src="https://github.com/user-attachments/assets/95263f3b-763f-4ae0-9a6f-f405af78a593" />
+
+#### [Note: There are no invalid object error coming, right now. But even if 40-50 invalid objects error comes don't worry about it. The only time to worry is when sys or sysyem users invalid objects error comes. Then it becomes a problem. Then the only way forward to upgradation is to resolve or troubleshoot those issues first. ]
