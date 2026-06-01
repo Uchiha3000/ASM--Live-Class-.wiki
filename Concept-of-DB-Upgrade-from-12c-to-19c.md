@@ -117,4 +117,68 @@ code: startup
 
 <img width="736" height="218" alt="image" src="https://github.com/user-attachments/assets/b95f3fb8-6a1a-469d-936d-7b94e52f1433" />
 <img width="755" height="205" alt="image" src="https://github.com/user-attachments/assets/1826eb24-3a16-4a4f-9115-e2a8f40cc7f7" />
-Step 2: 
+
+Step 2: Check the database version using "v$version" view.
+
+code: select banner from v$version;
+
+<img width="913" height="252" alt="image" src="https://github.com/user-attachments/assets/a7a87fb5-6d2d-4334-8874-21c743859f9a" />
+
+Step 3: Now create a user named Dipesh, he should have the select privilege of table from another user.
+
+code: create user u1 identified by oracle account unlock;
+
+code: grant resource, connect, dba to u1;
+
+code: conn u1/oracle
+
+<img width="594" height="206" alt="image" src="https://github.com/user-attachments/assets/f1701ac7-f14b-41b5-acfd-e3057bfaf8ea" />
+
+code: 
+```
+create table scott_test
+    (
+    id number,
+    description varchar2(50)
+    );
+```
+
+<img width="446" height="165" alt="image" src="https://github.com/user-attachments/assets/62d90517-60ee-451e-9857-8a3ec752c3fb" />
+
+_**Now adding same rows 1000 times in scott_test table.**_ 
+
+code:
+```
+ INSERT /*+ APPEND */ INTO scott_test
+SELECT level,
+       'Description for ' || level
+FROM dual
+CONNECT BY level <= 10000;
+```
+
+code: commit;
+
+<img width="509" height="243" alt="image" src="https://github.com/user-attachments/assets/6457f328-8b72-46ad-a099-ee958dd41270" />
+
+_**Check if the rows has been properly added or not.**_
+
+code: select count(id) from scott_test;
+
+<img width="460" height="125" alt="image" src="https://github.com/user-attachments/assets/9d779d3e-e72a-4639-95f5-a71710ade27b" />
+
+code: show user;
+
+<img width="230" height="52" alt="image" src="https://github.com/user-attachments/assets/27f87ee1-795e-4bf0-9911-b496f932f52a" />
+
+
+_**Connect to sys user and create user dipesh.**_
+
+code: conn / as sysdba
+
+code: create user dipesh identified by oracle account unlock;
+
+_**Give permission of select to dipesh user.**_
+
+code: grant create session to dipesh;
+
+<img width="644" height="337" alt="image" src="https://github.com/user-attachments/assets/d79d7d69-709a-443b-8b6b-16d01e9fd26b" />
