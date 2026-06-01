@@ -177,8 +177,27 @@ code: conn / as sysdba
 
 code: create user dipesh identified by oracle account unlock;
 
-_**Give permission of select to dipesh user.**_
+_**Give permission of create session and select to dipesh user.**_
 
 code: grant create session to dipesh;
 
 <img width="644" height="337" alt="image" src="https://github.com/user-attachments/assets/d79d7d69-709a-443b-8b6b-16d01e9fd26b" />
+
+code: 
+```
+grant select on u1.scott_test to dipesh;
+```
+<img width="483" height="84" alt="image" src="https://github.com/user-attachments/assets/901f41ce-3e61-4daf-b9c9-fbadb98b14bb" />
+
+_**Check the user, if sys user then connect to dipesh user and select the table scott_test from u1 user.**_
+ 
+code: show user;
+
+code: conn dipesh/oracle 
+
+code: select * from u1.scott_test;
+
+<img width="677" height="424" alt="image" src="https://github.com/user-attachments/assets/fb1dd7f4-f47d-49c3-8c06-deb0b8ee1b72" />
+
+<img width="751" height="430" alt="image" src="https://github.com/user-attachments/assets/307569c9-88d1-4194-ace9-3826747a7d82" />
+
