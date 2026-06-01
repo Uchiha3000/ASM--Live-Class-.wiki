@@ -102,3 +102,19 @@ Migration:-
 ## Autoupgrade
 
 Suppose we have a database named orcl, it is running on the DB version 12CR1. It has binaries of 12CR1 daabase in **"/u01/app/oracle/product/12/db"**. Now to upgrade the Database server from 12CR1 to 19c, we need to install 19c binaries in a different directory **"/u02/app/oracle/product/19/db"**. After this we can upgrade the database server from 12CR1 to 19c via the _**autoupgrade.jar**_ utility.
+
+## Upgrading 12cR2 database named ZOHO to 19c.
+
+Step 1: Set the ZOHO database environment and startup the database.
+
+code: `. oraenv`
+
+code: ZOHO
+
+code: `sqlplus / as sysdba`
+
+code: startup
+
+<img width="736" height="218" alt="image" src="https://github.com/user-attachments/assets/b95f3fb8-6a1a-469d-936d-7b94e52f1433" />
+<img width="755" height="205" alt="image" src="https://github.com/user-attachments/assets/1826eb24-3a16-4a4f-9115-e2a8f40cc7f7" />
+Step 2: 
