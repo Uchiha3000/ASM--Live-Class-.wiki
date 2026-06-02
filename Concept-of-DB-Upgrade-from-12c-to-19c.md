@@ -238,3 +238,9 @@ code: PURGE DBA_RECYCLEBIN;
 code: PURGE DBA_RECYCLEBIN;
 
 <img width="523" height="322" alt="image" src="https://github.com/user-attachments/assets/fe81897f-edcc-4836-bbbd-ba3581239d92" />
+
+Step 6: Now we find out the data files or the filesystem of ZOHO database. We can find out by finding the spfile.
+
+code: show parameter spfile;
+
+<img width="877" height="175" alt="image" src="https://github.com/user-attachments/assets/df23a642-3765-4df3-a103-e63b75938d21" />
