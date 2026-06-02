@@ -264,3 +264,10 @@ code: cat /etc/oratab
 We have 19c binaries installed in "/u01/app/oracle/product/19.0.0/dbhome_1"
 
 Step 9: Creating a directory where all the logs will be kept.
+
+code: mkdir upgrade_to_19c
+
+code: cd upgrade_to_19c
+
+<img width="591" height="98" alt="image" src="https://github.com/user-attachments/assets/1bde04ae-3a26-46ab-942f-ff1f07fa6654" />
+
