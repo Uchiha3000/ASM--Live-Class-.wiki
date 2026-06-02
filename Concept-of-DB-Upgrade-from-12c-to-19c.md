@@ -244,3 +244,23 @@ Step 6: Now we find out the data files or the filesystem of ZOHO database. We ca
 code: show parameter spfile;
 
 <img width="877" height="175" alt="image" src="https://github.com/user-attachments/assets/df23a642-3765-4df3-a103-e63b75938d21" />
+
+### Prerequisites:-
+
+Step 7: Check if your oracle linux version is above 7.7
+
+code: cat /etc/os-release
+
+<img width="560" height="425" alt="image" src="https://github.com/user-attachments/assets/e552d97d-8375-481e-8c58-8cfa2b1bc31c" />
+
+We have Oracle Linux version 7.9
+
+Step 8: Check that your 19c binaries are installed in your system.
+
+code: cat /etc/oratab
+
+<img width="802" height="572" alt="image" src="https://github.com/user-attachments/assets/1aa37406-afd3-4e41-b541-ac1cd55cf918" />
+
+We have 19c binaries installed in "/u01/app/oracle/product/19.0.0/dbhome_1"
+
+Step 9: Creating a directory where all the logs will be kept.
