@@ -209,8 +209,32 @@ code: conn / as sysdba
 
 code: @$ORACLE_HOME/rdbms/admin/utlrp.sql
 
+_**(Run utlrp.sql twice)**_
+
 <img width="1069" height="944" alt="image" src="https://github.com/user-attachments/assets/b0aa16a3-fa2e-49eb-a679-727f471ff1aa" />
 
 <img width="988" height="920" alt="image" src="https://github.com/user-attachments/assets/95263f3b-763f-4ae0-9a6f-f405af78a593" />
 
 #### [Note: There are no invalid object error coming, right now. But even if 40-50 invalid objects error comes don't worry about it. The only time to worry is when sys or sysyem users invalid objects error comes. Then it becomes a problem. Then the only way forward to upgradation is to resolve or troubleshoot those issues first. ]
+
+code: select count(*) from dba_objects where status='INVALID';
+
+<img width="662" height="157" alt="image" src="https://github.com/user-attachments/assets/392a5629-6f23-411f-ad8c-e432390009ef" />
+
+Step 5: **Purging of Recycle bin:** 
+
+#### Why is it necessary to purge the recycle bin before Upgradation?
+
+It is necessary, suppose we delete a table and 5 objects of the 12c database. The table and objects are then moved to the recycle bin. Now, when upgrading the 12c database to 19c or another version, all the database objects and tables get upgraded as well, except for the objects stored in the recycle bin, which don't get upgraded. 
+
+_**So it is necessary to empty the recycle bin before upgrading the database, otherwise they will create problems during the Upgradation.**_
+
+So check the recycle bin, and even if it is empty, still purge the recycle bin _**twice**_.
+
+code: SELECT COUNT(*) FROM DBA_RECYCLEBIN;
+
+code: PURGE DBA_RECYCLEBIN;
+
+code: PURGE DBA_RECYCLEBIN;
+
+<img width="523" height="322" alt="image" src="https://github.com/user-attachments/assets/fe81897f-edcc-4836-bbbd-ba3581239d92" />
