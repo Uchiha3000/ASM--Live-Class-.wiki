@@ -296,3 +296,17 @@ Step 12: Now we will run the autoupgrade.jar utility, but we still require a con
 code: java -jar /u01/app/oracle/product/19.0.0/dbhome_1/rdbms/admin/autoupgrade.jar -create_sample_file config
 
 <img width="1469" height="60" alt="image" src="https://github.com/user-attachments/assets/209b3fd7-330c-47a3-b358-9a3e4792c71c" />
+
+Step 13: Lets check if the configuration file has been made or not.
+
+code: ls -ltrh
+
+<img width="690" height="124" alt="image" src="https://github.com/user-attachments/assets/fdb63c9b-e9c4-4839-afdd-fb3259ece66b" />
+
+So our configuration file is made it is named as **"sample_config.cfg"**. Now let's rename it as ZOHO.cfg.
+
+code: mv sample_config.cfg ZOHO.cfg
+
+<img width="657" height="125" alt="image" src="https://github.com/user-attachments/assets/53beaf9f-6784-49fe-b85e-c6ae3b5d79d1" />
+
+
