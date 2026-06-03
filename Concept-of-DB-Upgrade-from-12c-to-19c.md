@@ -101,7 +101,7 @@ Migration:-
 
 ## Autoupgrade
 
-Suppose we have a database named orcl, it is running on the DB version 12CR1. It has binaries of 12CR1 daabase in **"/u01/app/oracle/product/12/db"**. Now to upgrade the Database server from 12CR1 to 19c, we need to install 19c binaries in a different directory **"/u02/app/oracle/product/19/db"**. After this we can upgrade the database server from 12CR1 to 19c via the _**autoupgrade.jar**_ utility.
+Suppose we have a database named orcl, it is running on the DB version 12CR1. It has binaries of 12CR1 daabase in **"/u01/app/oracle/product/12.2.0/dbhome_1"**. Now to upgrade the Database server from 12CR1 to 19c, we need to install 19c binaries in a different directory **"/u01/app/oracle/product/19.0.0/db"**. After this we can upgrade the database server from 12CR1 to 19c via the _**autoupgrade.jar**_ utility.
 
 ## Upgrading 12cR2 database named ZOHO to 19c.
 
