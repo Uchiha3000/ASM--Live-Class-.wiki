@@ -263,6 +263,8 @@ code: cat /etc/oratab
 
 We have 19c binaries installed in "/u01/app/oracle/product/19.0.0/dbhome_1"
 
+### DB Upgradation Steps:-
+
 Step 9: Creating a directory where all the logs will be kept, for checking and validating in u01.
 
 code: cd /u01
@@ -272,3 +274,25 @@ code: mkdir upgrade_to_19c
 code: cd upgrade_to_19c
 
 <img width="620" height="127" alt="image" src="https://github.com/user-attachments/assets/eafd51b0-67df-4a4d-b9c2-d51a4a5443f4" />
+
+Step 10: Find the autoupgrade.jar utility file location.
+
+code: find /u01 -name autoupgr*.jar
+
+<img width="741" height="103" alt="image" src="https://github.com/user-attachments/assets/d26e4c45-32bb-44ee-b0d4-4f9f2ca981e6" />
+
+This is the location of autoupgrade.jar utility **"/u01/app/oracle/product/19.0.0/dbhome_1/rdbms/admin/autoupgrade.jar"**
+
+Step 11: This autoupgrade.jar will only run via java, so let's check if our system has any intact java version.
+
+code: java -version
+
+<img width="650" height="118" alt="image" src="https://github.com/user-attachments/assets/9c3641b8-e919-4758-8acd-e3fa25bd8a99" />
+
+SO we have a Java version 1.8.0_262, which is good because now we don't have to perform the additional steps to download and install Java. 
+
+Step 12: Now we will run the autoupgrade.jar utility, but we still require a configuration file named **"config"** that will have all the details of the configuration and we can start the database upgradation. It should be present in "/u01/upgrade_to_19c/"
+
+code: java -jar /u01/app/oracle/product/19.0.0/dbhome_1/rdbms/admin/autoupgrade.jar -create_sample_file config
+
+<img width="1469" height="60" alt="image" src="https://github.com/user-attachments/assets/209b3fd7-330c-47a3-b358-9a3e4792c71c" />
