@@ -318,3 +318,20 @@ code: vi ZOHO.cfg
 #### _**See this Database number 1 and 2 these tells us that using Autouprade utility we can upgrade multiple database at the same time. Unline DBUA where we can only upgrade one database at a time.**_
 
 <img width="863" height="525" alt="image" src="https://github.com/user-attachments/assets/c03018d7-b1bb-41af-af61-e3ba5b3779ce" />
+
+Understanding **global.autoupg_log_dir, upg1.dbname, upg1.source_home, upg1.target_home, upg1.sid, upg1.log_dir, upg1.upgrade_node**
+
+**global.autoupg_log_dir:** This is a log directory, that stores all logs that are created during u**upg1.dbname:** The database name which is about to get upgraded
+pgradation.
+
+**upg1.dbname:** The database name which is about to get upgraded
+
+**upg1.log_dir:** If instance-wise any log is created then it is stored here in this directory. 
+
+**upg1.sid:** The instance name of the database we are going to upgrade.
+
+**upg1.source_home:** This is the dbhome_1 or home location of the database we are going to updrade.
+
+**upg1.target_home:** Home location where out 19c binaries are stored.
+
+**upg1.upgrade_node:** It is the host name.
