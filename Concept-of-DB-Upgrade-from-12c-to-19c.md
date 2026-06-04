@@ -313,3 +313,4 @@ Since I didn't like the name ZOHO.cfg, I renamed it to ZOHO_config.cfg
 
 <img width="713" height="117" alt="image" src="https://github.com/user-attachments/assets/66a14c2f-a441-4a48-a514-86282e0cc847" />
 
+Step 14: Now we make changes inside ZOHO_config.cfg, by making entries in it.
