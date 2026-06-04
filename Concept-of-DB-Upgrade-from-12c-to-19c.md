@@ -334,3 +334,7 @@ Understanding **global.autoupg_log_dir, upg1.dbname, upg1.source_home, upg1.targ
 **upg1.target_home:** Home location where out 19c binaries are stored.
 
 **upg1.upgrade_node:** It is the host name.
+
+These are all the changes I have made in ZOHO.cfg.
+
+<img width="721" height="470" alt="image" src="https://github.com/user-attachments/assets/14a7a668-95a3-40bf-92af-e5b0a9d3bc30" />
