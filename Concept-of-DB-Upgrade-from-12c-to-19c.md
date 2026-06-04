@@ -309,8 +309,10 @@ code: mv sample_config.cfg ZOHO.cfg
 
 <img width="657" height="125" alt="image" src="https://github.com/user-attachments/assets/53beaf9f-6784-49fe-b85e-c6ae3b5d79d1" />
 
-Since I didn't like the name ZOHO.cfg, I renamed it to ZOHO_config.cfg
+Step 14: Now we make changes inside ZOHO.cfg, by making entries in it. 
 
-<img width="713" height="117" alt="image" src="https://github.com/user-attachments/assets/66a14c2f-a441-4a48-a514-86282e0cc847" />
+code: vi ZOHO.cfg
 
-Step 14: Now we make changes inside ZOHO_config.cfg, by making entries in it.
+<img width="970" height="861" alt="image" src="https://github.com/user-attachments/assets/94913220-77a0-42ad-8a96-37897e611c2e" />
+
+#### _**See this Database number 1 and 2 these tells us that using Autouprade utility we can upgrade multiple database at the same time. Unline DBUA where we can only upgrade one database at a time.**_
