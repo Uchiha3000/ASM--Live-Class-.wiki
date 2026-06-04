@@ -321,8 +321,7 @@ code: vi ZOHO.cfg
 
 Understanding **global.autoupg_log_dir, upg1.dbname, upg1.source_home, upg1.target_home, upg1.sid, upg1.log_dir, upg1.upgrade_node**
 
-**global.autoupg_log_dir:** This is a log directory, that stores all logs that are created during u**upg1.dbname:** The database name which is about to get upgraded
-pgradation.
+**global.autoupg_log_dir:** This is a log directory, that stores all logs that are created during upgradation.
 
 **upg1.dbname:** The database name which is about to get upgraded
 
