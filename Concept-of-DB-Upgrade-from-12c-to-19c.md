@@ -361,3 +361,29 @@ code:
 ```
 java -jar /u01/app/oracle/product/19.0.0/dbhome_1/rdbms/admin/autoupgrade.jar -config /u01/upgrade_to_19c/ZOHO.cfg -mode ANALYZE
 ```
+
+<img width="1532" height="180" alt="image" src="https://github.com/user-attachments/assets/a777cde0-929f-46b7-b304-a8fcbbf0f047" />
+
+##### Fixups mode:
+
+code: 
+```
+java -jar /u01/app/oracle/product/19.0.0/dbhome_1/rdbms/admin/autoupgrade.jar -config /u01/upgrade_to_19c/ZOHO.cfg -mode FIXUPS
+```
+<img width="1515" height="372" alt="image" src="https://github.com/user-attachments/assets/39b41f92-1572-44c3-9bae-29234e5551df" />
+
+<img width="946" height="617" alt="image" src="https://github.com/user-attachments/assets/38d7cab0-2ad0-4a78-8042-c30036e7cdac" />
+
+No errors found, and job completed.
+
+##### Deploy mode:
+
+code: 
+```
+java -jar /u01/app/oracle/product/19.0.0/dbhome_1/rdbms/admin/autoupgrade.jar -config /u01/upgrade_to_19c/ZOHO.cfg -mode DEPLOY
+```
+
+<img width="1573" height="942" alt="image" src="https://github.com/user-attachments/assets/9ec8c0c2-8c43-4432-bb65-6e088597af2b" />
+
+<img width="1637" height="317" alt="image" src="https://github.com/user-attachments/assets/c72156a4-7620-4665-a5f3-583792ff2c55" />
+
