@@ -54,3 +54,7 @@ As you can see as soon as we reattach the screen we have the codes that we used 
 ## Exit screen session
 
 To exit screen session simply type **"exit"**.
+
+<img width="686" height="215" alt="image" src="https://github.com/user-attachments/assets/900bbfc3-d46a-4156-9c71-5eee2d6b33a0" />
+
+As you can see no screen session is visible.
