@@ -353,3 +353,11 @@ Code for hostname: `hostname`
 
 Step 15: Performing modes of upgradation.
 
+##### Analyze mode:
+
+In this mode the autoupgrade.jar utility that is in **"/u01/app/oracle/product/19.0.0/dbhome_1/rdbms/admin/autoupgrade.jar"** will read the configuration file **"/u01/upgrade_to_19c/ZOHO.cfg"**
+
+code: 
+```
+java -jar /u01/app/oracle/product/19.0.0/dbhome_1/rdbms/admin/autoupgrade.jar -config /u01/upgrade_to_19c/ZOHO.cfg -mode ANALYZE
+```
