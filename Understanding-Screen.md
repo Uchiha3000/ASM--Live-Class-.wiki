@@ -50,3 +50,7 @@ Reattach code: screen -r 9096.sch
 <img width="877" height="451" alt="image" src="https://github.com/user-attachments/assets/b510082d-2184-451c-b0ea-2733ab7a9bfc" />
 
 As you can see as soon as we reattach the screen we have the codes that we used in 1st terminal is visible on the 2nd terminal.
+
+## Exit screen session
+
+To exit screen session simply type **"exit"**.
