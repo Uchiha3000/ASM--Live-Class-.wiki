@@ -338,3 +338,13 @@ Understanding **global.autoupg_log_dir, upg1.dbname, upg1.source_home, upg1.targ
 These are all the changes I have made in ZOHO.cfg.
 
 <img width="721" height="470" alt="image" src="https://github.com/user-attachments/assets/14a7a668-95a3-40bf-92af-e5b0a9d3bc30" />
+
+Code for finding instance: `show parameter name`
+
+Code for source home and target home: `cat /etc/oratab`
+
+Code for hostname: `hostname`
+
+<img width="321" height="121" alt="image" src="https://github.com/user-attachments/assets/453d21e5-1d65-4b88-9138-e0ba61cce6fc" />
+
+Step 15: Performing modes of upgradation.
