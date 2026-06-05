@@ -341,10 +341,15 @@ These are all the changes I have made in ZOHO.cfg.
 
 Code for finding instance: `show parameter name`
 
+<img width="1125" height="520" alt="image" src="https://github.com/user-attachments/assets/3c41aac5-6578-4a3a-899e-de786f6b893d" />
+
 Code for source home and target home: `cat /etc/oratab`
+
+<img width="867" height="584" alt="image" src="https://github.com/user-attachments/assets/c745f7bf-3560-4a55-b45d-34f7441f5648" />
 
 Code for hostname: `hostname`
 
 <img width="321" height="121" alt="image" src="https://github.com/user-attachments/assets/453d21e5-1d65-4b88-9138-e0ba61cce6fc" />
 
 Step 15: Performing modes of upgradation.
+
