@@ -315,7 +315,7 @@ code: vi ZOHO.cfg
 
 <img width="970" height="861" alt="image" src="https://github.com/user-attachments/assets/94913220-77a0-42ad-8a96-37897e611c2e" />
 
-#### _**See this Database number 1 and 2 these tells us that using Autouprade utility we can upgrade multiple database at the same time. Unline DBUA where we can only upgrade one database at a time.**_
+#### _**See this Database number 1 and 2 these tells us that using Autouprade utility we can upgrade multiple database at the same time. Unlike DBUA where we can only upgrade one database at a time.**_
 
 <img width="863" height="525" alt="image" src="https://github.com/user-attachments/assets/c03018d7-b1bb-41af-af61-e3ba5b3779ce" />
 
