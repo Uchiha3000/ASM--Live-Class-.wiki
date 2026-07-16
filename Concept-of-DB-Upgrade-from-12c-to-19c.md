@@ -267,13 +267,13 @@ We have 19c binaries installed in "/u01/app/oracle/product/19.0.0/dbhome_1"
 
 Step 9: Creating a directory where all the logs will be kept, for checking and validating in u01.
 
-code: cd /u01
+code: cd /u02
 
 code: mkdir upgrade_to_19c
 
 code: cd upgrade_to_19c
 
-<img width="620" height="127" alt="image" src="https://github.com/user-attachments/assets/eafd51b0-67df-4a4d-b9c2-d51a4a5443f4" />
+<img width="505" height="120" alt="image" src="https://github.com/user-attachments/assets/f971d978-8cda-4d6a-866b-5142bea486d4" />
 
 Step 10: Find the autoupgrade.jar utility file location.
 
