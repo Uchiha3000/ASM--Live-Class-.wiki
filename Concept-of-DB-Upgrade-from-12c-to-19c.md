@@ -259,7 +259,7 @@ Step 8: Check that your 19c binaries are installed in your system.
 
 code: cat /etc/oratab
 
-<img width="802" height="572" alt="image" src="https://github.com/user-attachments/assets/1aa37406-afd3-4e41-b541-ac1cd55cf918" />
+<img width="898" height="535" alt="image" src="https://github.com/user-attachments/assets/4f19b959-4a15-4fd7-93e8-bb5af23da2d0" />
 
 We have 19c binaries installed in "/u01/app/oracle/product/19.0.0/dbhome_1"
 
@@ -355,7 +355,7 @@ Step 15: Performing modes of upgradation.
 
 ##### Analyze mode:
 
-In this mode the autoupgrade.jar utility that is in **"/u01/app/oracle/product/19.0.0/dbhome_1/rdbms/admin/autoupgrade.jar"** will read the configuration file **"/u01/upgrade_to_19c/ZOHO.cfg"**
+In this mode the autoupgrade.jar utility that is in **"/u02/app/oracle/product/19.0.0/dbhome_1/rdbms/admin/autoupgrade.jar"** will read the configuration file **"/u02/upgrade_to_19c/ZOHO.cfg"**
 
 code: 
 ```
@@ -368,7 +368,7 @@ java -jar /u01/app/oracle/product/19.0.0/dbhome_1/rdbms/admin/autoupgrade.jar -c
 
 code: 
 ```
-java -jar /u01/app/oracle/product/19.0.0/dbhome_1/rdbms/admin/autoupgrade.jar -config /u01/upgrade_to_19c/ZOHO.cfg -mode FIXUPS
+java -jar /u02/app/oracle/product/19.0.0/dbhome_1/rdbms/admin/autoupgrade.jar -config /u01/upgrade_to_19c/ZOHO.cfg -mode FIXUPS
 ```
 <img width="1515" height="372" alt="image" src="https://github.com/user-attachments/assets/39b41f92-1572-44c3-9bae-29234e5551df" />
 
@@ -380,7 +380,7 @@ No errors found, and job completed.
 
 code: 
 ```
-java -jar /u01/app/oracle/product/19.0.0/dbhome_1/rdbms/admin/autoupgrade.jar -config /u01/upgrade_to_19c/ZOHO.cfg -mode DEPLOY
+java -jar /u02/app/oracle/product/19.0.0/dbhome_1/rdbms/admin/autoupgrade.jar -config /u01/upgrade_to_19c/ZOHO.cfg -mode DEPLOY
 ```
 
 <img width="1573" height="942" alt="image" src="https://github.com/user-attachments/assets/9ec8c0c2-8c43-4432-bb65-6e088597af2b" />
