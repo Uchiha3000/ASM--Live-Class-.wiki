@@ -277,11 +277,11 @@ code: cd upgrade_to_19c
 
 Step 10: Find the autoupgrade.jar utility file location.
 
-code: find /u01 -name autoupgr*.jar
+code: find /u02 -name autoupgr*.jar
 
-<img width="741" height="103" alt="image" src="https://github.com/user-attachments/assets/d26e4c45-32bb-44ee-b0d4-4f9f2ca981e6" />
+<img width="697" height="77" alt="image" src="https://github.com/user-attachments/assets/23a143ca-e6a3-47d1-b6c8-4f0690a48ee9" />
 
-This is the location of autoupgrade.jar utility **"/u01/app/oracle/product/19.0.0/dbhome_1/rdbms/admin/autoupgrade.jar"**
+This is the location of autoupgrade.jar utility **"/u02/app/oracle/product/19.0.0/dbhome_1/rdbms/admin/autoupgrade.jar"**
 
 Step 11: This autoupgrade.jar will only run via java, so let's check if our system has any intact java version.
 
@@ -293,9 +293,9 @@ SO we have a Java version 1.8.0_262, which is good because now we don't have to 
 
 Step 12: Now we will run the autoupgrade.jar utility, but we still require a configuration file named **"config"** that will have all the details of the configuration and we can start the database upgradation. It should be present in "/u01/upgrade_to_19c/"
 
-code: java -jar /u01/app/oracle/product/19.0.0/dbhome_1/rdbms/admin/autoupgrade.jar -create_sample_file config
+code: java -jar /u02/app/oracle/product/19.0.0/dbhome_1/rdbms/admin/autoupgrade.jar -create_sample_file config
 
-<img width="1469" height="60" alt="image" src="https://github.com/user-attachments/assets/209b3fd7-330c-47a3-b358-9a3e4792c71c" />
+<img width="1438" height="67" alt="image" src="https://github.com/user-attachments/assets/662a92ec-ee90-44ff-b449-135572d16903" />
 
 Step 13: Lets check if the configuration file has been made or not.
 
@@ -337,7 +337,7 @@ Understanding **global.autoupg_log_dir, upg1.dbname, upg1.source_home, upg1.targ
 
 These are all the changes I have made in ZOHO.cfg.
 
-<img width="721" height="470" alt="image" src="https://github.com/user-attachments/assets/14a7a668-95a3-40bf-92af-e5b0a9d3bc30" />
+<img width="725" height="447" alt="image" src="https://github.com/user-attachments/assets/f6bbd4eb-bae5-486f-87f0-8dac154a7052" />
 
 Code for finding instance: `show parameter name`
 
@@ -345,7 +345,7 @@ Code for finding instance: `show parameter name`
 
 Code for source home and target home: `cat /etc/oratab`
 
-<img width="867" height="584" alt="image" src="https://github.com/user-attachments/assets/c745f7bf-3560-4a55-b45d-34f7441f5648" />
+<img width="898" height="535" alt="image" src="https://github.com/user-attachments/assets/487e799e-044f-43a5-8e30-adc36b601e27" />
 
 Code for hostname: `hostname`
 
