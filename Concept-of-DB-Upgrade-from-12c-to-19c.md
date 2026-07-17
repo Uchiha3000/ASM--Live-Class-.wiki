@@ -351,7 +351,14 @@ Code for hostname: `hostname`
 
 <img width="321" height="121" alt="image" src="https://github.com/user-attachments/assets/453d21e5-1d65-4b88-9138-e0ba61cce6fc" />
 
-Step 15: Performing modes of upgradation.
+Step 15: Performing modes of upgradation. There are three modes of upgradation analyze, fixup and deploy. In this mode  the system automatically performs job. But as a DBA it is our job to check if all the jobs are executing properly or if they are encountering errors. 
+
+So to check jobs code: ``lsj`` it stands for lists of job.
+
+Now from this lsj command we will get job number or id, now we can check the job status via this command ``status -job <job_id>``
+
+<img width="982" height="382" alt="image" src="https://github.com/user-attachments/assets/fd26fd5b-e26b-4017-ba07-86033921ec20" />
+
 
 ##### Analyze mode:
 
@@ -359,33 +366,86 @@ In this mode the autoupgrade.jar utility that is in **"/u02/app/oracle/product/1
 
 code: 
 ```
-java -jar /u01/app/oracle/product/19.0.0/dbhome_1/rdbms/admin/autoupgrade.jar -config /u01/upgrade_to_19c/ZOHO.cfg -mode ANALYZE
+java -jar /u02/app/oracle/product/19.0.0/dbhome_1/rdbms/admin/autoupgrade.jar -config /u02/upgrade_to_19c/ZOHO.cfg -mode ANALYZE
 ```
 
-<img width="1532" height="180" alt="image" src="https://github.com/user-attachments/assets/a777cde0-929f-46b7-b304-a8fcbbf0f047" />
+<img width="1542" height="362" alt="image" src="https://github.com/user-attachments/assets/3bb47c4d-adc0-45b9-8e17-98b46396b007" />
 
 ##### Fixups mode:
 
 code: 
 ```
-java -jar /u02/app/oracle/product/19.0.0/dbhome_1/rdbms/admin/autoupgrade.jar -config /u01/upgrade_to_19c/ZOHO.cfg -mode FIXUPS
+java -jar /u02/app/oracle/product/19.0.0/dbhome_1/rdbms/admin/autoupgrade.jar -config /u02/upgrade_to_19c/ZOHO.cfg -mode FIXUPS
 ```
-<img width="1515" height="372" alt="image" src="https://github.com/user-attachments/assets/39b41f92-1572-44c3-9bae-29234e5551df" />
+<img width="1537" height="832" alt="image" src="https://github.com/user-attachments/assets/d080deea-7a6a-427c-8a45-0125381315fe" />
 
-<img width="946" height="617" alt="image" src="https://github.com/user-attachments/assets/38d7cab0-2ad0-4a78-8042-c30036e7cdac" />
+<img width="658" height="255" alt="image" src="https://github.com/user-attachments/assets/6a56297b-23f4-432f-8fcc-08cf816decc6" />
 
-No errors found, and job completed.
+No errors found, and the job completed.
 
 ##### Deploy mode:
 
 code: 
 ```
-java -jar /u02/app/oracle/product/19.0.0/dbhome_1/rdbms/admin/autoupgrade.jar -config /u01/upgrade_to_19c/ZOHO.cfg -mode DEPLOY
+java -jar /u02/app/oracle/product/19.0.0/dbhome_1/rdbms/admin/autoupgrade.jar -config /u02/upgrade_to_19c/ZOHO.cfg -mode DEPLOY
 ```
 
 <img width="1573" height="942" alt="image" src="https://github.com/user-attachments/assets/9ec8c0c2-8c43-4432-bb65-6e088597af2b" />
+
+<img width="852" height="163" alt="image" src="https://github.com/user-attachments/assets/78f8962d-383d-4d3b-beaf-79fb7d8e3411" />
 
 ### Error:
 
 <img width="1637" height="317" alt="image" src="https://github.com/user-attachments/assets/c72156a4-7620-4665-a5f3-583792ff2c55" />
 
+When we encounter this error we change the FRA size to 16000 MB.
+
+Step 1: Check the FRA size.
+
+code:
+```
+show parameter reco
+```
+
+OR
+
+code:
+```
+SHOW PARAMETER db_recovery_file_dest_size;
+```
+
+<img width="976" height="482" alt="image" src="https://github.com/user-attachments/assets/ae12c0ea-9cc7-45e2-ac11-cde50ec3cb55" />
+
+See since the size is 8016 M the error is coming.
+
+Step 2: We change the size of FRA to 16000 M.
+
+code:
+```
+ALTER SYSTEM SET DB_RECOVERY_FILE_DEST_SIZE = 16000 M SCOPE=BOTH;
+```
+
+Step 3: Now check the FRA size again.
+
+code:
+```
+SHOW PARAMETER db_recovery_file_dest_size;
+```
+
+<img width="930" height="477" alt="image" src="https://github.com/user-attachments/assets/7b187ac7-bd1b-4133-a5de-de3ef60215cb" />
+
+Step 4: Remember to move the globals_log file from /u02/upgrade_to_19c to u01. It is done to avoid upgradation conflict. 
+
+code:
+```
+ mv globals_log/ /u01
+```
+
+
+<img width="770" height="157" alt="image" src="https://github.com/user-attachments/assets/90c7eacc-42b4-4e11-b91c-fb3cdc275670" />
+
+<img width="882" height="160" alt="image" src="https://github.com/user-attachments/assets/a8626222-62e5-4b12-9d66-ec5c86a2429f" />
+
+<img width="755" height="171" alt="image" src="https://github.com/user-attachments/assets/bdbd5d65-f8d6-4cb4-9995-cf0b7a67d0d8" />
+
+Step 5: Now start the process from analyze mode again.
