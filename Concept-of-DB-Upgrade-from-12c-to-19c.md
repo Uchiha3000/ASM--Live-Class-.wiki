@@ -449,3 +449,16 @@ code:
 <img width="755" height="171" alt="image" src="https://github.com/user-attachments/assets/bdbd5d65-f8d6-4cb4-9995-cf0b7a67d0d8" />
 
 Step 5: Now start the process from analyze mode again.
+
+
+
+## Step to perform to do upgradation without issue.
+
+Step 1: Install a VM machine with more than 60GB space. Generally, it should be of 80 to 100GB. If you don't have a machine of 100 GB, don't worry. We can add a disk to add more space even if you don't have enough space. For more info check out the document. 
+
+
+https://github.com/Uchiha3000/ASM--Live-Class-/wiki/Disk-Addition
+
+Step 2: For more through documentation of upgradation check sirs blog.
+
+https://asrblogger.com/12cr1-to-19c-upgradation-with-auto-upgrade-feature/
