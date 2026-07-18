@@ -385,6 +385,8 @@ No errors found, and the job completed.
 
 ##### Deploy mode:
 
+Before running the Deploy mode make sure to run the database alert log and job id error log. We open them to monitor and check if there is any errors during upgradation.
+
 code: 
 ```
 java -jar /u02/app/oracle/product/19.0.0/dbhome_1/rdbms/admin/autoupgrade.jar -config /u02/upgrade_to_19c/ZOHO.cfg -mode DEPLOY
