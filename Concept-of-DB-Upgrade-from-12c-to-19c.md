@@ -402,6 +402,8 @@ java -jar /u02/app/oracle/product/19.0.0/dbhome_1/rdbms/admin/autoupgrade.jar -c
 
 <img width="852" height="163" alt="image" src="https://github.com/user-attachments/assets/78f8962d-383d-4d3b-beaf-79fb7d8e3411" />
 
+After Deploy mode is initiated, the first step it takes is creating GRP.
+
 ### Error:
 
 <img width="1637" height="317" alt="image" src="https://github.com/user-attachments/assets/c72156a4-7620-4665-a5f3-583792ff2c55" />
@@ -503,3 +505,7 @@ SELECT DBMS_DST.get_latest_timezone_version FROM DUAL;
 ```
 
 If after upgradation the time zone remains the same then we have to upgrade it manually. It sometimes happens due to a resource crunch.
+
+## What is GRP?
+
+**Ans:** It is garenteed restore point. 
