@@ -362,6 +362,8 @@ Now from this lsj command we will get job number or id, now we can check the job
 
 ##### Analyze mode:
 
+It performs a read only pre-upgrade analysis of databases before upgrade and detects any issues which may prevent the successful completion of upgradation.it should be run in the source database like normal operations.
+
 In this mode the autoupgrade.jar utility that is in **"/u02/app/oracle/product/19.0.0/dbhome_1/rdbms/admin/autoupgrade.jar"** will read the configuration file **"/u02/upgrade_to_19c/ZOHO.cfg"**
 
 code: 
@@ -372,6 +374,8 @@ java -jar /u02/app/oracle/product/19.0.0/dbhome_1/rdbms/admin/autoupgrade.jar -c
 <img width="1542" height="362" alt="image" src="https://github.com/user-attachments/assets/3bb47c4d-adc0-45b9-8e17-98b46396b007" />
 
 ##### Fixups mode:
+
+In Fixups mode it checks the same as it has done in the analyze mode, so that it can identify issues that require fixing. In Fixup Mode, the AutoUpgrade utility detects and identifies both fixes that require manual intervention and the AutoUpgrade utility can clear the fixups during upgrade.
 
 code: 
 ```
@@ -384,6 +388,8 @@ java -jar /u02/app/oracle/product/19.0.0/dbhome_1/rdbms/admin/autoupgrade.jar -c
 No errors found, and the job completed.
 
 ##### Deploy mode:
+
+In deploy mode it confirms that our database has been successfully upgraded and it copies the sqlnet.ora, listener.ora, tnsnames.ora from source to target home.
 
 Before running the Deploy mode make sure to run the database alert log and job id error log. We open them to monitor and check if there is any errors during upgradation.
 
@@ -464,3 +470,36 @@ https://github.com/Uchiha3000/ASM--Live-Class-/wiki/Disk-Addition
 Step 2: For more through documentation of upgradation check sirs blog.
 
 https://asrblogger.com/12cr1-to-19c-upgradation-with-auto-upgrade-feature/
+
+## What are the steps to check all the errors logs generated during the upgradation modes?
+
+Ans: We have three modes of Upgradation analyze, fixups and deploy.
+
+Step 1: Now once each mode is started their jobs and job id are generated like for Analyze the job id was 100.
+
+Step 2: Go to this directory location.
+
+code:
+```
+cd /u01/upgrade_to_19c/migratezoho_upgrade_logs/
+```
+
+Once here you can see directories of different job id are present here. So go here and you can see error logs of this job id 100 is stored here.
+
+Step 3: Now do this command.
+
+code:
+```
+tail -100f /u01/upgrade_to_19c/migratezoho_upgrade_logs/100/autoupgrade_err.log
+```
+
+## What is timezone upgradation?
+
+**Ans:** This is a major step in upgradation. So lets check the timezone before the upgradation and after upgradation.
+
+code:
+```
+SELECT DBMS_DST.get_latest_timezone_version FROM DUAL;
+```
+
+If after upgradation the time zone remains the same then we have to upgrade it manually. It sometimes happens due to a resource crunch.
