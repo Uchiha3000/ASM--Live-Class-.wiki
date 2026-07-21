@@ -402,8 +402,9 @@ java -jar /u02/app/oracle/product/19.0.0/dbhome_1/rdbms/admin/autoupgrade.jar -c
 
 <img width="852" height="163" alt="image" src="https://github.com/user-attachments/assets/78f8962d-383d-4d3b-beaf-79fb7d8e3411" />
 
-After Deploy mode is initiated, the first step it takes is creating GRP.
+After Deploy mode is initiated, the first step it takes is creating **GRP**. After the creation of GRP comes the **PRECHECKS** and next is **FIXUPS**. Then comes DRAIN mode in this step the Database shutsdown and starts back up automatically, so when DB is up again, it is in UPGADE mode. This DRAIN process will repeat for 2 or more time. Next comes DBUPGRADE mode.
 
+**********************************************************************************************************************************************************************************
 ### Error:
 
 <img width="1637" height="317" alt="image" src="https://github.com/user-attachments/assets/c72156a4-7620-4665-a5f3-583792ff2c55" />
@@ -508,4 +509,29 @@ If after upgradation the time zone remains the same then we have to upgrade it m
 
 ## What is GRP?
 
-**Ans:** It is garenteed restore point. 
+**Ans:** It is a guaranteed restore point. It is a special restore point that guarantees that DB can be restored till this specific point in time. Flashback logs are needed. It is generally created before big operaton for DB like DB upgrade and patches.
+
+Suppose you have a GRP at 12 pm, now in 1:00 pm your DB upgradation has started and in 1:30 pm it ran into a problem, so this GRP allows us to restore and take the DB state back when GRP was created that is 12pm.
+
+## What is DRAN process? Why is it repeated?
+
+**Ans:** DRAN stands for Data Recovery Advisor Analyzer. It is a background process, that supports DRA (DATA RECOVERY ADVISOR). DRAN is responsible for analyzing DB failures and problems; it also collects recovery information and helps Oracle determine the best way to recover the DB. It works with ADR and RMAN to make database recovery easier.
+
+Suppose in Prefixs some parameters are changed in the spfile, so to make the parameters take effect, the DB has to be restarted again, that is why the first DRAN process is run.  In the next DRAN process, the DB starts in actual upgrade mode called **ALTER DATABASE OPEN_MIGRATE**. 
+
+## What are the 4 modes of Upgradation?
+
+**Ans:** They are:-
+
+1. ANALYZE
+2. FIXUPS
+3. DEPLOY
+4. UPGRADE
+
+## Why have we not done UPGRADE mode?
+
+**Ans:** We are upgrading 12c DB to 19c DB in the same server, so we don't need UPGRADE mode. DEPLOY mode is more than enough for that. But in case of actual migration where we are upgrading 12c DB from server 1 to 19c DB in another server, we need to run UPGRADE mode after DEPLOY mode. 
+ 
+## What is Flashback?
+
+**Ans:**
