@@ -511,7 +511,17 @@ If after upgradation the time zone remains the same then we have to upgrade it m
 
 **Ans:** It is a guaranteed restore point. It is a special restore point that guarantees that DB can be restored till this specific point in time. Flashback logs are needed. It is generally created before big operaton for DB like DB upgrade and patches.
 
-Suppose you have a GRP at 12 pm, now in 1:00 pm your DB upgradation has started and in 1:30 pm it ran into a problem, so this GRP allows us to restore and take the DB state back when GRP was created that is 12pm.
+Suppose you have a GRP at 12 pm, now in 1:00 pm your DB upgradation has started and in 1:30 pm it ran into a problem, so this GRP allows us to restore and take the DB state back when GRP was created that is 12pm. 
+
+The only prerequisites for GRP is that flashback should be turned on, since keeping it on will create a number of logs. It is necessary because once the DB upgradation encounters an error, it will then backtrack the logs created by flashback to reach the GRP point where Database was healthy. These logs created by the fashback should be present in FRA or fast recovery area. So make sure that FRA has plenty of size for a 2TB production database the FRA size should be 200GB.
+
+For example, I an assigned to do a DB upgradation from 9pm to 11pm, I have a GRP at 7:30 pm. Now suddenly at 10:30 pm, the DB ran into a problem, we have backup but to restore the database from backup will take plenty of time. That is when we use GRP, the database will backtrack the logs created by Flashback to 7:30 pm where GRP point is there and where Database is healthy.
+
+_**Remember, a flashback should always be enable in the production layer.**_
+
+<img width="987" height="680" alt="image" src="https://github.com/user-attachments/assets/721907b9-cbd3-4419-97bc-8546076a8cf4" />
+
+<img width="1917" height="1085" alt="image" src="https://github.com/user-attachments/assets/66825266-7710-4462-8746-c1e3a3e922c1" />
 
 ## What is DRAN process? Why is it repeated?
 
@@ -535,3 +545,62 @@ Suppose in Prefixs some parameters are changed in the spfile, so to make the par
 ## What is Flashback?
 
 **Ans:**
+
+## What are the post check of upgradation?
+
+Ans: After upgradation and the compilation step is complete, we must check the error log and upgradation logs within the directory of the deploy mode job ID, in my case, it is 102.
+
+After upgradation, please check on if the DB is up a running or not. Do these commands.
+
+code: ``ps -ef|grep pmon``
+
+code: ``cat /etc/oratab``
+
+Also set the environment and start the DB to check if the DB has been upgraded to 19c.
+
+code: ``. oraenv``
+
+code: ``prod``
+
+code: ``sqlplus / as sysdba``
+
+Also check if the timezone has been upgraded. It should be 32.
+
+<img width="678" height="152" alt="image" src="https://github.com/user-attachments/assets/0d6d2d21-643f-4aa4-a05b-b7391cf477b5" />
+
+<img width="720" height="497" alt="image" src="https://github.com/user-attachments/assets/9936c0b6-c850-4453-9e39-b37c494998f6" />
+
+<img width="712" height="215" alt="image" src="https://github.com/user-attachments/assets/afa99a2c-f3e2-47ff-a797-2cdffd20d84f" />
+
+<img width="477" height="130" alt="image" src="https://github.com/user-attachments/assets/000ca119-22b2-4108-ac13-77f4730673ac" />
+
+## Post fixes of DB upgradation
+
+Run the utlrp.sql file same as before.
+
+code:
+```
+@$ORACLE_HOME/rdbms/admin/utlrp.sql
+```
+
+<img width="750" height="797" alt="image" src="https://github.com/user-attachments/assets/5c997671-3076-4662-a5c3-cf3bde8f6e99" />
+
+<img width="818" height="795" alt="image" src="https://github.com/user-attachments/assets/5a4d66d0-06f2-4ffe-88de-4ba7ac27bbc0" />
+
+Next we collects optimizer statistics for Oracle's data dictionary tables.
+
+code:
+```
+EXEC DBMS_STATS.GATHER_DICTIONARY_STATS;
+```
+
+<img width="453" height="120" alt="image" src="https://github.com/user-attachments/assets/c4ff1ae7-ff7e-4f50-bb8c-98166eb09772" />
+
+Now let's check the basic status and details of our newly upgraded 19c database.
+
+code:
+```
+SELECT NAME,HOST_NAME,VERSION,OPEN_MODE FROM V$DATABASE,V$INSTANCE;
+```
+
+<img width="828" height="177" alt="image" src="https://github.com/user-attachments/assets/6f709a6d-8eb9-4c3d-bf8c-e2a2769f3078" />
