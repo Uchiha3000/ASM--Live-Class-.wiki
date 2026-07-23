@@ -507,6 +507,9 @@ SELECT DBMS_DST.get_latest_timezone_version FROM DUAL;
 
 If after upgradation the time zone remains the same then we have to upgrade it manually. It sometimes happens due to a resource crunch.
 
+Check the blog below to change the timezone manually-
+"https://asrblogger.com/2000-2/"
+
 ## What is GRP?
 
 **Ans:** It is a guaranteed restore point. It is a special restore point that guarantees that DB can be restored till this specific point in time. Flashback logs are needed. It is generally created before big operaton for DB like DB upgrade and patches.
@@ -604,3 +607,45 @@ SELECT NAME,HOST_NAME,VERSION,OPEN_MODE FROM V$DATABASE,V$INSTANCE;
 ```
 
 <img width="828" height="177" alt="image" src="https://github.com/user-attachments/assets/6f709a6d-8eb9-4c3d-bf8c-e2a2769f3078" />
+
+## What should happen to the GRP after the completion of upgradation?
+
+**Ans:** If upgradation is complete then drop it, but first lets check if it has been created before or not.
+
+code:``select name from v$restore_point;``
+
+Now go to the alert log file and check if it has been created or not.
+
+code:
+```
+vi /u01/app/oracle/diag/rdbms/sha/sha/trace/alert_sha.log
+```
+
+Now, once inside the editor, find the GRP by searching for its name. Once you find it, check whether it was created and next it was dropped or not. 
+
+If it was not dropped then drop it. 
+
+code:
+```
+DROP RESTORE POINT AUTOUPGRADE_221145114461854_SHA;
+```
+
+DROP RESTORE POINT (Restore point name)
+
+The GRP should be dropped because if not it will continue to create log file, which might take transaction space.
+
+## Check compatible parameter
+
+code:
+```
+sho parameter compatible
+```
+
+<img width="603" height="165" alt="image" src="https://github.com/user-attachments/assets/c6fc280d-67be-47d2-8d6d-acd2453b21c0" />
+ 
+If it shows anthing other than 19.0.0 then we have to change it manually to 19.0.0
+
+code:
+```
+alter system set compatible='19.0.0' scope=spfile;
+```
