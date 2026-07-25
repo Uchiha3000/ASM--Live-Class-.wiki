@@ -137,3 +137,20 @@ SELECT SID,
 FROM V$SESSION_LONGOPS
 WHERE SOFAR <> TOTALWORK;
 ```
+
+Dynamic Performance views lets us health-check particular objects. Such as data file, alert log.
+
+<img width="1828" height="1092" alt="image" src="https://github.com/user-attachments/assets/7609c4bf-06d1-4e68-82a1-254c1e2689d9" />
+
+## Types of Report
+
+For each level of analysis like server, instance, Database objects, SQL tuning, there are different reports. Some of the reports are:-
+
+1. AWR
+1. ADDM
+1. ASH
+1. Statspack
+1. SQL Tuning Advisory Report
+
+Each report is generated depending on the test case.
+
