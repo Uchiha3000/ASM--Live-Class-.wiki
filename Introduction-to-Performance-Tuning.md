@@ -75,6 +75,32 @@ In OS level we can tune I/O, CPU, memory, and top-most resources. Since Swap is 
 
 <img width="985" height="270" alt="image" src="https://github.com/user-attachments/assets/fd68abc9-9f05-44af-9e7b-912a4fe044ea" />
 
-## What does a DBA tune in Server, Instance and DB objects?
+## What does a DBA tune in Server, Instance, DB objects and SQL Tuning?
 
 **Ans:** 
+
+Server Optimisation includes CPU, Memory, Swap, I/o, Disk Optimisation, and network.
+
+Instance Tuning includes SGA, PGA, Shared Pool, Large Pool, Java Pool, Buffer Cache, Redo Log Buffer Cache, File, and background processes.
+
+Database Object tuning includes managing Tablespace utilization, FRA utilization, ASM utilization, Creating Indexes, Partitioning, Purging, Capacity planning, Fegmentation, stale stats working, and redo log building.
+
+SQL Tuning includes working on inefficient SQL queries. 
+
+<img width="1916" height="1077" alt="image" src="https://github.com/user-attachments/assets/c3e33cc0-bfae-40b1-bfe2-ba4b27bc2b9e" />
+
+
+## What is SQL tuning and why do we need it?
+
+**Ans:** SQL Tuning is the process of optimizing SQL queries so that they execute faster and use fewer system resources such as CPU, memory, and disk I/O.
+
+SQL Tuning is needed because poorly written or inefficient SQL queries can slow down the entire database. By tuning SQL statements, a DBA can improve performance and reduce resource usage.
+
+_**There are many benefits to SQL tuning:-**_
+
+1. Improves query execution speed.
+1. Reduces CPU, memory, and disk I/O usage.
+1. Improves application response time.
+1. Reduces database workload.
+1. Allows more users to access the database efficiently.
+1. Improves overall database performance.
