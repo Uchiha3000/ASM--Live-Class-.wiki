@@ -1,1 +1,57 @@
 # Introduction to Performance Tuning
+
+## What is performance tuning?
+
+**Ans:** Performance Tuning is the process of improving the speed and efficiency of a database by identifying and fixing performance issues, so that queries and applications run faster while using system resources effectively.
+
+The primary goal of Performance Tuning is:-
+
+1. Improve query execution speed.
+
+1. Reduce response time.
+
+1. Optimize CPU, memory, and disk usage.
+
+1. Increase overall database performance.
+
+1. Support more users without slowing down.
+
+## Who tunes?
+
+**Ans:** When working on Performance Tuning, several teams come together to perform Performance Tuning. These teams are:-
+
+1. Database Administrator
+
+1. System Administrator
+
+1. Storage Administrator
+
+1. Network Administrator
+
+1. Application Architects
+
+1. Application Designers
+
+1. Application Developers
+
+<img width="1917" height="1081" alt="image" src="https://github.com/user-attachments/assets/d31d161b-0294-4675-8a76-637f38d729e1" />
+
+## What are the responsibilities a DBA has in Performance Tuning?
+
+**Ans:** 
+
+## If a SQL problem arises, is the Storage team responsible for handling it?
+
+**Ans:** 
+
+Suppose we are performing a select operation. When performing this operation, we are taking data from the data file; the data files are present in ASM, and ASM is a compilation of disk groups. A disk group is a combination of multiple disks, and disks are managed by the Storage team. Since we are inputting and outputting data, that means I/O is happening; if I/O is increased, that means CPU is increased, which results in memory being affected.
+
+_**Actually, multiple teams are required to handle a SQL problem. A DBA needs the application team to tell him which SQL is causing the problem. Which Data are you trying to extract that is causing this problem.**_
+
+A single DBA can't tune individually, if you are a very efficient DBA with wide range of infra knowledge, then it is possible. Otherwise, a DBA will need the help of other teams to do tuning. 
+
+## What does DBA tune?
+
+**Ans:** 
+
+<img width="1877" height="998" alt="image" src="https://github.com/user-attachments/assets/a949f29f-063c-4368-ac0d-a5958b9e09cf" />
