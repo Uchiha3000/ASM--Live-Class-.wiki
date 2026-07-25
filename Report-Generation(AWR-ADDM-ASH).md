@@ -36,4 +36,55 @@ code: ``sqlplus / as sysdba``
 
 <img width="665" height="300" alt="image" src="https://github.com/user-attachments/assets/192f72b6-36a9-415b-9dc1-0b4011ba4dbd" />
 
-Step 3: 
+Step 3: Now run the file named **awrrpt.sql** from SQL prompt.
+
+code:
+```
+@awrrpt.sql
+```
+
+<img width="890" height="687" alt="image" src="https://github.com/user-attachments/assets/95cc954c-3662-4a4c-8ec9-c1c52d24c84d" />
+
+We should always generate the report in html format, it is default format too.
+
+<img width="894" height="687" alt="image" src="https://github.com/user-attachments/assets/7565c038-ce20-4cb0-a240-a8d92d45f517" />
+
+Now we are asked to enter the number of days for which you want to generate AWR repot. I am giving 1. 
+
+Then it is asking for the starting and ending snapshots.
+
+<img width="667" height="685" alt="image" src="https://github.com/user-attachments/assets/145f0c97-95c7-4f69-a925-20b022ef50a2" />
+
+After that, it will ask for the report name. I am using the default name.
+
+<img width="1814" height="742" alt="image" src="https://github.com/user-attachments/assets/1fab0e15-1191-4c66-b1cd-410060a5405a" />
+
+As you can see that a html code is being generated. 
+
+<img width="495" height="203" alt="image" src="https://github.com/user-attachments/assets/fd9f06ad-1cc0-48f7-8b1a-a59890f494cd" />
+
+Our report has completed its generation.
+
+Step 4: Now we can see that our report is generated in this location **"/u01/app/oracle/product/19.0.0/dbhome_1/rdbms/admin"**.
+
+<img width="622" height="67" alt="image" src="https://github.com/user-attachments/assets/75c8686b-83f9-4dfe-bf6f-aba437205977" />
+
+Step 5: Now, to view this AWR report, we are gonna have to send it to the software shared folder. So we log in as the root user and send it.
+
+code:
+```
+cd /u01/app/oracle/product/19.0.0/dbhome_1/rdbms/admin/
+```
+
+code:
+```
+cp awrrpt_1_90_92.html /media/sf_Software/awrrpt_1_90_92.html
+```
+
+<img width="880" height="447" alt="image" src="https://github.com/user-attachments/assets/6016b4a6-c011-4e66-8c9e-313e1c66567e" />
+
+Step 6: Now we can see that our AWR report is in the software folder.
+
+<img width="1917" height="912" alt="image" src="https://github.com/user-attachments/assets/00b6246b-ed82-4906-9365-d3cba2e6cac0" />
+
+Check the AWR report from here only.
