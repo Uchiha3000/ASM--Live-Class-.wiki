@@ -104,3 +104,36 @@ _**There are many benefits to SQL tuning:-**_
 1. Reduces database workload.
 1. Allows more users to access the database efficiently.
 1. Improves overall database performance.
+
+# How to Tune?
+
+**Ans:**
+
+### Basic Diagonistics: 
+
+For checking problems in session we use the view v$sessions and for checking long-running sessions the view we use is v$session_longops.
+
+Session code: 
+```
+SELECT SID,
+       SERIAL#,
+       USERNAME,
+       STATUS,
+       EVENT,
+       WAIT_CLASS,
+       SECONDS_IN_WAIT
+FROM V$SESSION
+WHERE STATUS = 'ACTIVE';
+```
+
+Long-running sessions code:
+```
+SELECT SID,
+       SERIAL#,
+       OPNAME,
+       SOFAR,
+       TOTALWORK,
+       ROUND(SOFAR/TOTALWORK*100,2) AS PERCENT_COMPLETE
+FROM V$SESSION_LONGOPS
+WHERE SOFAR <> TOTALWORK;
+```
