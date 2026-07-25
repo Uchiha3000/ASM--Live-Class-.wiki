@@ -60,10 +60,21 @@ Within an instance, as a DBA, we can tune its SGA, PGA, and background processes
 
 In OS level we can tune I/O, CPU, memory, and top-most resources. Since Swap is also part of memort as a DBA we can check swapping also. We can also check OS parameters. _**OS parameters responsibility generally falls under the server team.**_
  
-## What command is used to check I/O, CPU, memory, and top-most resources?
+## What command is used to check I/O, CPU, memory and Swap?
 
-CPU- ``top``
+**CPU:** ``top``
 
-Memory- ``free -g``
+<img width="775" height="772" alt="image" src="https://github.com/user-attachments/assets/6c085eb8-2caa-4bca-973f-abff302102f7" />
 
-I/O- ``iostat``
+**Memory & Swap:** ``free -g``
+
+<img width="800" height="110" alt="image" src="https://github.com/user-attachments/assets/e1e53325-62d6-413a-9419-c99f5c68ac98" />
+
+
+**I/O:** ``iostat``
+
+<img width="985" height="270" alt="image" src="https://github.com/user-attachments/assets/fd68abc9-9f05-44af-9e7b-912a4fe044ea" />
+
+## What does a DBA tune in Server, Instance and DB objects?
+
+**Ans:** 
