@@ -3,14 +3,23 @@
 [root@localhost ~]# ```fdisk -l```
 
 Disk /dev/sda: 75.2 GB, 75161927680 bytes, 146800640 sectors
+
 Units = sectors of 1 * 512 = 512 bytes
+
 Sector size (logical/physical): 512 bytes / 512 bytes
+
 I/O size (minimum/optimal): 512 bytes / 512 bytes
+
 Disk label type: dos
+
 Disk identifier: 0x000419c9
 
-   Device Boot      Start         End      Blocks   Id  System
+**********************************************************************************************************************
+
+Device Boot      Start         End      Blocks   Id  System
+
 /dev/sda1   *        2048     2099199     1048576   83  Linux
+
 /dev/sda2         2099200   146800639    72350720   8e  Linux LVM
 
 Disk /dev/sdb: 32.2 GB, 32212254720 bytes, 62914560 sectors
