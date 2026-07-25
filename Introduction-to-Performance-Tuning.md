@@ -55,3 +55,15 @@ A single DBA can't tune individually, if you are a very efficient DBA with wide 
 **Ans:** 
 
 <img width="1877" height="998" alt="image" src="https://github.com/user-attachments/assets/a949f29f-063c-4368-ac0d-a5958b9e09cf" />
+
+Within an instance, as a DBA, we can tune its SGA, PGA, and background processes. If we want to perform tuning at instance level, we need to change database structure. We can change data types; we can also perform purging activities. We can do instance configuration if we know the parameters. 
+
+In OS level we can tune I/O, CPU, memory, and top-most resources. Since Swap is also part of memort as a DBA we can check swapping also. We can also check OS parameters. _**OS parameters responsibility generally falls under the server team.**_
+ 
+## What command is used to check I/O, CPU, memory, and top-most resources?
+
+CPU- ``top``
+
+Memory- ``free -g``
+
+I/O- ``iostat``
