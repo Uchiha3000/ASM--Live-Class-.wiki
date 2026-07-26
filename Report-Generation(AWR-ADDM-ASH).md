@@ -51,6 +51,8 @@ We should always generate the report in html format, it is default format too.
 
 Now we are asked to enter the number of days for which you want to generate AWR repot. I am giving 1. 
 
+_**By default we can only generate AWR report of previous 8 days. So remember that in sysaux data file snapshots of DB are stored in Matrices format, AWR report are generated from there, as only previous 8 days worth of snapshots are stored in the sysaux datafile.**_
+
 Then it is asking for the starting and ending snapshots.
 
 <img width="667" height="685" alt="image" src="https://github.com/user-attachments/assets/145f0c97-95c7-4f69-a925-20b022ef50a2" />
