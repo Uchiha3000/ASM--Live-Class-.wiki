@@ -90,3 +90,9 @@ Step 6: Now we can see that our AWR report is in the software folder.
 <img width="1917" height="912" alt="image" src="https://github.com/user-attachments/assets/00b6246b-ed82-4906-9365-d3cba2e6cac0" />
 
 Check the AWR report from here only.
+
+## What is the difference between Elapse time and DB time in AWR report?
+
+<img width="873" height="197" alt="image" src="https://github.com/user-attachments/assets/3f41991b-2ef3-4bd0-9c57-20715e49b219" />
+
+**Ans:** Elapsed time is the time period for which the AWR report is generated, here elapsed time is showing 60.09 minutes which means that a AWR report of 60 mintues is generated.
