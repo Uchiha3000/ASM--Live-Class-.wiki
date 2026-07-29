@@ -96,3 +96,22 @@ Check the AWR report from here only.
 <img width="873" height="197" alt="image" src="https://github.com/user-attachments/assets/3f41991b-2ef3-4bd0-9c57-20715e49b219" />
 
 **Ans:** Elapsed time is the time period for which the AWR report is generated, here elapsed time is showing 60.09 minutes which means that a AWR report of 60 mintues is generated.
+
+DB time is the time for the amount of work done in the DB in this elapsed time 60 minutes. During 1 hours of duration how much work has been done, it is showing 84 minutes.
+
+
+## ADDM Report
+
+Previously, we used to create an ADDM report, but nowadays it can be found at the bottom of the AWR report.
+
+<img width="1922" height="995" alt="image" src="https://github.com/user-attachments/assets/8203fe09-f80e-419e-9e38-f0bf34b13673" />
+
+## What is ADDM report?
+
+Ans: After the AWR report is generated, an ADDM report is generated, which shows its findings of problems and solutions for those problems from AWR report.
+
+_ADDM **(Automatic Database Diagnostic Monitor)** is an Oracle performance diagnostic tool that automatically analyzes database performance and identifies the root causes of performance problems, along with recommendations to resolve them._
+
+## What are the 5 wait events that you have faced?
+
+**Ans:**
