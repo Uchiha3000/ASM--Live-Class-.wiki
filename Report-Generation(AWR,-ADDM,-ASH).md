@@ -146,4 +146,12 @@ The Load Profile helps a DBA understand:-
 ## What is log file sync wait event? How to resolve it?
 
 **Ans:** 
+
+## ADDM Report Generation
+
+
+
+## ASH Report Generation
 ****************************************************************************************************************
+
+[awrrpt_1_90_92.html](https://github.com/user-attachments/files/30517187/awrrpt_1_90_92.html)
