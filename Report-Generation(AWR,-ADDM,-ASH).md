@@ -1,0 +1,149 @@
+# Report Generation(AWR/ADDM/ASH)
+
+## AWR Report Generation
+
+Every file that we execute, like utlrp.sql, catalog.sql, catproc.sql, stays in this directory location **"$ORACLE_HOME/rdbms/admin/"**
+
+code:
+```
+cd $ORACLE_HOME/rdbms/admin/
+```
+
+<img width="1816" height="812" alt="image" src="https://github.com/user-attachments/assets/86df4429-528d-4850-80b7-d67e186f8f41" />
+
+There are more than 500+ files in this location.
+
+So, for AWR report generation, we need the file named **awrrpt.sql**. It stands for **Automatic Workload Repository Report**.
+
+<img width="695" height="487" alt="image" src="https://github.com/user-attachments/assets/dea5676e-830c-47b9-a600-4fc1ac4f1e7d" />
+
+Step 1: Go to this file location.
+
+code:
+```
+cd $ORACLE_HOME/rdbms/admin/
+```
+
+<img width="1816" height="812" alt="image" src="https://github.com/user-attachments/assets/86df4429-528d-4850-80b7-d67e186f8f41" />
+
+Step 2: Next login to SQL prompt.
+
+code: ``. oraenv``
+
+code: ``prod``
+
+code: ``sqlplus / as sysdba``
+
+<img width="665" height="300" alt="image" src="https://github.com/user-attachments/assets/192f72b6-36a9-415b-9dc1-0b4011ba4dbd" />
+
+Step 3: Now run the file named **awrrpt.sql** from SQL prompt.
+
+code:
+```
+@awrrpt.sql
+```
+
+<img width="890" height="687" alt="image" src="https://github.com/user-attachments/assets/95cc954c-3662-4a4c-8ec9-c1c52d24c84d" />
+
+We should always generate the report in html format, it is default format too.
+
+<img width="894" height="687" alt="image" src="https://github.com/user-attachments/assets/7565c038-ce20-4cb0-a240-a8d92d45f517" />
+
+Now we are asked to enter the number of days for which you want to generate AWR repot. I am giving 1. 
+
+_**By default we can only generate AWR report of previous 8 days. So remember that in sysaux data file snapshots of DB are stored in Matrices format, AWR report are generated from there, as only previous 8 days worth of snapshots are stored in the sysaux datafile.**_
+
+Then it is asking for the starting and ending snapshots.
+
+<img width="667" height="685" alt="image" src="https://github.com/user-attachments/assets/145f0c97-95c7-4f69-a925-20b022ef50a2" />
+
+After that, it will ask for the report name. I am using the default name.
+
+<img width="1814" height="742" alt="image" src="https://github.com/user-attachments/assets/1fab0e15-1191-4c66-b1cd-410060a5405a" />
+
+As you can see that a html code is being generated. 
+
+<img width="495" height="203" alt="image" src="https://github.com/user-attachments/assets/fd9f06ad-1cc0-48f7-8b1a-a59890f494cd" />
+
+Our report has completed its generation.
+
+Step 4: Now we can see that our report is generated in this location **"/u01/app/oracle/product/19.0.0/dbhome_1/rdbms/admin"**.
+
+<img width="622" height="67" alt="image" src="https://github.com/user-attachments/assets/75c8686b-83f9-4dfe-bf6f-aba437205977" />
+
+Step 5: Now, to view this AWR report, we are gonna have to send it to the software shared folder. So we log in as the root user and send it.
+
+code:
+```
+cd /u01/app/oracle/product/19.0.0/dbhome_1/rdbms/admin/
+```
+
+code:
+```
+cp awrrpt_1_90_92.html /media/sf_Software/awrrpt_1_90_92.html
+```
+
+<img width="880" height="447" alt="image" src="https://github.com/user-attachments/assets/6016b4a6-c011-4e66-8c9e-313e1c66567e" />
+
+Step 6: Now we can see that our AWR report is in the software folder.
+
+<img width="1917" height="912" alt="image" src="https://github.com/user-attachments/assets/00b6246b-ed82-4906-9365-d3cba2e6cac0" />
+
+Check the AWR report from here only.
+
+## What is the difference between Elapse time and DB time in AWR report?
+
+<img width="873" height="197" alt="image" src="https://github.com/user-attachments/assets/3f41991b-2ef3-4bd0-9c57-20715e49b219" />
+
+**Ans:** Elapsed time is the time period for which the AWR report is generated, here elapsed time is showing 60.09 minutes which means that a AWR report of 60 mintues is generated.
+
+DB time is the time for the amount of work done in the DB in this elapsed time 60 minutes. During 1 hours of duration how much work has been done, it is showing 84 minutes.
+
+
+## ADDM Report
+
+Previously, before 12c, we used to create an ADDM report, but nowadays it can be found at the bottom of the AWR report.
+
+<img width="1922" height="995" alt="image" src="https://github.com/user-attachments/assets/8203fe09-f80e-419e-9e38-f0bf34b13673" />
+
+## What is ADDM report?
+
+Ans: After the AWR report is generated, an ADDM report is generated, which shows its findings of problems and solutions for those problems from AWR report.
+
+_ADDM **(Automatic Database Diagnostic Monitor)** is an Oracle performance diagnostic tool that automatically analyzes database performance and identifies the root causes of performance problems, along with recommendations to resolve them._
+
+## What are the 5 wait events that you have faced?
+
+**Ans:** The  5 wait events that I have faced are:-
+
+1. Log file sync
+
+1. DB file scattered Read
+
+1. Buffer Busy waits
+
+1. enq: TX - index contention
+
+1. Undo segment extension
+
+## Interview Question: How to fix wait events?
+
+## What is a load profile in AWR report and why is it important?
+
+**Ans:** The Load Profile is a section of the AWR report that shows the average workload performed by the Oracle database per second and per transaction during the selected snapshot period.
+
+The Load Profile helps a DBA understand:-
+
+* How busy the database is.
+* How much work the database performs every second.
+* Whether the workload is normal or unusually high.
+* Whether there is a sudden increase in user activity.
+
+## What is instance efficiency percentage?
+
+**Ans:** Instance Efficiency Percentage is a section of the AWR report that shows how efficiently the Oracle database instance is using its resources, such as memory and SQL execution.
+
+## What is log file sync wait event? How to resolve it?
+
+**Ans:** 
+****************************************************************************************************************
