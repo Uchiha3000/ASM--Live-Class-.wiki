@@ -91,6 +91,8 @@ Step 6: Now we can see that our AWR report is in the software folder.
 
 Check the AWR report from here only.
 
+****************************************************************************************************************
+
 ## What is the difference between Elapse time and DB time in AWR report?
 
 <img width="873" height="197" alt="image" src="https://github.com/user-attachments/assets/3f41991b-2ef3-4bd0-9c57-20715e49b219" />
@@ -98,6 +100,7 @@ Check the AWR report from here only.
 **Ans:** Elapsed time is the time period for which the AWR report is generated, here elapsed time is showing 60.09 minutes which means that a AWR report of 60 mintues is generated.
 
 DB time is the time for the amount of work done in the DB in this elapsed time 60 minutes. During 1 hours of duration how much work has been done, it is showing 84 minutes.
+
 
 
 ## ADDM Report
@@ -147,11 +150,158 @@ The Load Profile helps a DBA understand:-
 
 **Ans:** 
 
-## ADDM Report Generation
-
-
-
-## ASH Report Generation
 ****************************************************************************************************************
 
-[awrrpt_1_90_92.html](https://github.com/user-attachments/files/30517187/awrrpt_1_90_92.html)
+## ADDM Report Generation
+
+Step 1: Go to this file location.
+
+code:
+```
+cd $ORACLE_HOME/rdbms/admin/
+```
+
+<img width="1816" height="812" alt="image" src="https://github.com/user-attachments/assets/86df4429-528d-4850-80b7-d67e186f8f41" />
+
+Step 2: For ADDM report generation, we need the SQL file named **"addmrpt.sql"**.
+
+code:
+```
+ls -ltrh addm*.sql
+```
+
+<img width="653" height="157" alt="image" src="https://github.com/user-attachments/assets/2ca8eca3-8f9b-48c7-84fa-37900278799c" />
+
+Step 3: Next login to SQL prompt.
+
+code: ``. oraenv``
+
+code: ``prod``
+
+code: ``sqlplus / as sysdba``
+
+<img width="665" height="300" alt="image" src="https://github.com/user-attachments/assets/192f72b6-36a9-415b-9dc1-0b4011ba4dbd" />
+
+Step 4: Now run the file named **addmrpt.sql** from SQL prompt.
+
+code:
+```
+@addmrpt.sql
+```
+<img width="722" height="812" alt="image" src="https://github.com/user-attachments/assets/0ccdf536-3c14-4d97-b532-1f4aa7f50922" />
+
+Now we specify the start and end snap id. After that, we can give the addm report name, or press enter to let it take it's default name. 
+
+<img width="769" height="477" alt="image" src="https://github.com/user-attachments/assets/76c441aa-9802-4349-b3db-183ddc4be33f" />
+
+<img width="862" height="831" alt="image" src="https://github.com/user-attachments/assets/20cc7c15-d0dd-4189-9674-94aa5e82c4c3" />
+
+Step 5: Now our ADDM report has been generated under the name **"addmrpt_1_94_99.txt"**. This is in the file location **"/u01/app/oracle/product/19.0.0/dbhome_1/rdbms/admin"**. So lets check it out.
+
+code:
+```
+ls -ltrh addmrpt_1_94_99.txt
+```
+
+Step 6: Since it is a text file we can directly view it from here using vi editor or cat command. We don't need to send it to shared folder, so that we could have viewed it from Windows.
+
+code:
+```
+vi addmrpt_1_94_99.txt
+```
+
+**OR**
+
+code:
+```
+cat addmrpt_1_94_99.txt
+
+```
+
+<img width="465" height="55" alt="image" src="https://github.com/user-attachments/assets/9785de91-a2e6-4015-8fa4-109139eeeb65" />
+
+<img width="1327" height="1170" alt="image" src="https://github.com/user-attachments/assets/c616e1c8-9724-47ec-89ba-cace0930cb04" />
+
+<img width="915" height="812" alt="image" src="https://github.com/user-attachments/assets/bef22ad1-f702-443a-a508-a829ea54b5cd" />
+
+****************************************************************************************************************
+
+## ASH Report Generation
+
+
+Step 1: Go to this file location.
+
+code:
+```
+cd $ORACLE_HOME/rdbms/admin/
+```
+
+<img width="1816" height="812" alt="image" src="https://github.com/user-attachments/assets/86df4429-528d-4850-80b7-d67e186f8f41" />
+
+Step 2: For ASH report generation, we need the SQL file named **"ashrpt.sql"**.
+
+code:
+```
+ls -ltrh ash*.sql
+```
+
+<img width="637" height="182" alt="image" src="https://github.com/user-attachments/assets/1ddbfe17-ed2c-425c-a826-49c8dcda5217" />
+
+Step 3: Next login to SQL prompt.
+
+code: ``. oraenv``
+
+code: ``prod``
+
+code: ``sqlplus / as sysdba``
+
+<img width="665" height="300" alt="image" src="https://github.com/user-attachments/assets/192f72b6-36a9-415b-9dc1-0b4011ba4dbd" />
+
+Step 4: Step 4: Now run the file named **ashrpt.sql** from SQL prompt.
+
+code:
+```
+@ashrpt.sql
+```
+
+After this, we will give the report type, which will be HTML.
+
+<img width="662" height="507" alt="image" src="https://github.com/user-attachments/assets/71f21487-6c43-4370-8cb9-31b086deee9c" />
+
+<img width="895" height="667" alt="image" src="https://github.com/user-attachments/assets/4eaa97de-1b29-4f92-bd52-80b66d31d24d" />
+
+Now it will ask us the report begin time, since we just started the database so we will just **ENTER**. It will show us the report of the last 15 minutes
+
+<img width="921" height="697" alt="image" src="https://github.com/user-attachments/assets/28ba0aea-cc89-4572-8f40-b6f941aa5e22" />
+
+At the end it will show report end.
+
+<img width="600" height="196" alt="image" src="https://github.com/user-attachments/assets/8e02ede4-1610-4dd0-8039-9d012bb8379c" />
+
+Step 5: Now we will check our ASH report, which is generated under the name **"ashrpt_1_0730_1156.html"**.
+
+code:
+```
+ls -ltrh ash*.html
+```
+
+<img width="717" height="96" alt="image" src="https://github.com/user-attachments/assets/157a8720-97a0-42ec-80a3-f39f4a64aff4" />
+
+Step 6: Since it is in HTML format, we need to send it to the shared software folder so we can view it from Windows.
+
+code: `su - root`
+
+code:
+```
+cp /u01/app/oracle/product/19.0.0/dbhome_1/rdbms/admin/ashrpt_1_0730_1156.html /media/sf_Software/ashrpt_1_0730_1156.html
+```
+
+<img width="1722" height="245" alt="image" src="https://github.com/user-attachments/assets/5b9f0063-5170-4ec8-bfcc-d5dfd00faf90" />
+
+See here is our ash file.
+
+<img width="1301" height="852" alt="image" src="https://github.com/user-attachments/assets/67a6a9aa-8506-4c67-b281-26008509c33b" />
+
+Let's view it.
+
+<img width="962" height="1087" alt="image" src="https://github.com/user-attachments/assets/f0ad100c-ab00-49ef-949c-c7abe8937333" />
