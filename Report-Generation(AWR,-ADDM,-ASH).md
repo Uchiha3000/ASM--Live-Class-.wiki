@@ -305,3 +305,12 @@ See here is our ash file.
 Let's view it.
 
 <img width="962" height="1087" alt="image" src="https://github.com/user-attachments/assets/f0ad100c-ab00-49ef-949c-c7abe8937333" />
+
+
+# Link to Download Report
+
+AWR report download link: [awrrpt_1_90_92.html](https://github.com/user-attachments/files/30534782/awrrpt_1_90_92.html)
+
+ADDM report download link: [addmrpt_1_94_99.txt](https://github.com/user-attachments/files/30534842/addmrpt_1_94_99.txt)
+
+ASH report link: [ashrpt_1_0730_1156.html](https://github.com/user-attachments/files/30534797/ashrpt_1_0730_1156.html)
