@@ -355,3 +355,31 @@ Step 1: Inform Incident Manager to engage Server team in a bridge call.
 Step 2: Immediately Park the Ticket to Server Ops/Admin Team.
 
 Step 3:Inform your manager on priority.
+
+## Q. If you received a call from IM that all DB services are down and client want all team to be engage in a bridge call to troubleshoot the issue on immediate basis. What will be your approach before joining to the call?
+## &
+## Q. If you received a alert from OEM or Cron that DB/ASM is down. What will be your approach to resolve the issue?
+
+**Ans:** 
+
+Step 1: Login and check status of database if it is up or down.
+
+Step 2: Check alertlog.
+
+Step 3: Check Listener Status
+
+Step 4: Check Deadlock.
+
+Step 5: Check Long Running Transactions (LRTs)
+
+Step 6: Check Load on DB server
+
+Step 7: Check Tablespace utilization
+
+Step 8: Check Recovery Area utilization
+
+Step 9: Check ASM Diskgroup utilization
+
+Step 10: Check Filesystem utilization
+
+Step 11: Check Blocking session.
