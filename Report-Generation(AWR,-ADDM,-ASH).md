@@ -314,3 +314,44 @@ AWR report download link: [awrrpt_1_90_92.html](https://github.com/user-attachme
 ADDM report download link: [addmrpt_1_94_99.txt](https://github.com/user-attachments/files/30534842/addmrpt_1_94_99.txt)
 
 ASH report link: [ashrpt_1_0730_1156.html](https://github.com/user-attachments/files/30534797/ashrpt_1_0730_1156.html)
+
+
+# Interview Questions
+
+## Q. If application team approaches you that they are facing application slowness, what troubleshooting/steps will you check for this scenario?
+### &
+## Q. If application team raised P1 Ticket to DBA queue saying that client is not able to perform DB Transactions, what troubleshooting/steps will you check for this scenario?
+
+**Ans:**
+
+Step 1: Login to Database via sql prompt.
+
+Step 2: Check Load on DB server. Plus check if server is responding or not.
+
+Step 3: Check alertlog
+
+Step 4: Check Listener Status
+
+Step 5: Check Tablespace utilization
+
+Step 6: Check Recovery Area utilization
+
+Step 7:  Check ASM Diskgroup utilization
+
+Step 8: Check Filesystem utilization
+
+Step 9: Check Deadlock Session
+
+Step 10: Check LRTs (Long Running Transactions)
+
+Step 11: Check Blocking session
+
+## Q. What action will you take as DBA admin if DB server is not accessible?
+
+**Ans:** We will contact the server team.
+
+Step 1: Inform Incident Manager to engage Server team in a bridge call.
+
+Step 2: Immediately Park the Ticket to Server Ops/Admin Team.
+
+Step 3:Inform your manager on priority.
