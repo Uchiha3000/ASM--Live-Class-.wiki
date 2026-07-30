@@ -383,3 +383,19 @@ Step 9: Check ASM Diskgroup utilization
 Step 10: Check Filesystem utilization
 
 Step 11: Check Blocking session.
+
+## Q. What do you mean by Snapshot too Old error? ORA-01555?
+
+**Ans:** https://asrblogger.com/undo-tablespace-ora-01555-snapshot-too-old-error/
+
+## Q. What is your day to day life activity as DBA?
+## &
+## Q. What is the roles and responsibilities as a DBA?
+
+<img width="1477" height="957" alt="image" src="https://github.com/user-attachments/assets/79ecc933-7157-4273-b538-d192013d59b1" />
+
+<img width="1648" height="997" alt="image" src="https://github.com/user-attachments/assets/3b5b857a-1294-4ddf-b727-3631cac587c3" />
+
+## Q. How to increase efficiency of Database using RMAN Incremental backup?
+## &
+## Q. How to increase efficiency of Database using expdp/impdp?
