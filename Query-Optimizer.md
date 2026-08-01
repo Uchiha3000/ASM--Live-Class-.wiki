@@ -13,4 +13,16 @@ Today's topic will cover these points:-
 
 ## Introduction to Query Optimizer
 
-Types of Queries:-
+### Types of Queries:-
+
+**DQL:** SELECT
+**DDL:** CREATE, ALTER, DROP, TRUNCATE
+**DML:** INSERT, UPDATE, DELETE
+**DCL:** GRANT AND REVOKE
+**DTL:** COMMIT, ROLLBACK, SAVEPOINT
+
+### What is a optimizer?
+
+**Ans:** It is just a program or package or PL/SQL code. It is built into the Oracle Database. It helps to generate the best plan and to make the query efficient.
+
+The optimizer is the brain of the Database. 
