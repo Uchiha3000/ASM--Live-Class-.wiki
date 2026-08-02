@@ -37,4 +37,4 @@ For example, a select query takes 2-3 seconds for its execution because the opti
 
 It also gives a 100% data guarantee, while PostgreSQL gives you a 92-95% data guarantee. It means that there is a chance of data loss when using PostgreSQL, which is an open source Database. There is no chance of data loss in an Oracle DB. This is exactly why Oracle charges so much for its licenses.
 
- 
+### What is Full table scan? 
