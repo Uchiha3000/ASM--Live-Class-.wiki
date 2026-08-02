@@ -15,11 +15,11 @@ Today's topic will cover these points:-
 
 ### Types of Queries:-
 
-**DQL:** SELECT
-**DDL:** CREATE, ALTER, DROP, TRUNCATE
-**DML:** INSERT, UPDATE, DELETE
-**DCL:** GRANT AND REVOKE
-**DTL:** COMMIT, ROLLBACK, SAVEPOINT
+1. **DQL:** SELECT
+1. **DDL:** CREATE, ALTER, DROP, TRUNCATE
+1. **DML:** INSERT, UPDATE, DELETE
+1. **DCL:** GRANT AND REVOKE
+1. **DTL:** COMMIT, ROLLBACK, SAVEPOINT
 
 ### What is a optimizer?
 
