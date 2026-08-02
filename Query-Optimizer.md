@@ -26,3 +26,8 @@ Today's topic will cover these points:-
 **Ans:** It is just a program or package or PL/SQL code. It is built into the Oracle Database. It helps to generate the best plan and to make the query efficient.
 
 The optimizer is the brain of the Database. 
+
+It is the responsibility of the optimizer to decide the best plan for execution. If there is any slowness in performance, which is generally due to the optimizer not knowing the best execution plan. Then it is the responsibility of the DBA.
+
+For example, a select query takes 2-3 seconds for its execution because the optimizer knows the best plan. The optimizer will make a good plan if its knows the current stats of the Database. If it is misguided, which means that it doesn't know the current stats of the database, then it will make bad plans. Which will lead to dropping database efficiency, here comes the responsibility of a DBA to guide the optimizer
+
