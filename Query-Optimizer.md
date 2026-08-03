@@ -11,7 +11,7 @@ Today's topic will cover these points:-
 1. New Optimization Techiniques
 1. Q & A
 
-## Introduction to Query Optimizer
+# Introduction to Query Optimizer
 
 ### Types of Queries:-
 
@@ -63,4 +63,53 @@ Step 4: Checking if cost is optimal.
 
 Step 5: Looking for better plan.
 
-## How optimizer works?
+### Is there any guidelines which I follow and my query will be tuned?
+
+**Ans:**
+
+# How optimizer works?
+
+<img width="1885" height="924" alt="image" src="https://github.com/user-attachments/assets/ce56f612-2e4e-452c-a6fa-8c89d9ec6d87" />
+
+## What is Query transformer?
+
+**Ans:** Query transformer is a component of Oracle Optimizer. It rewrites the SQL query written by the user to a equivalent form, so that Optimizer can better understand it, and so that the query can be executed more efficinetly. 
+
+Some examples to help better understand are listed below:-
+
+<img width="1696" height="776" alt="image" src="https://github.com/user-attachments/assets/dbe26940-e8a6-4028-a835-5011194b3fbe" />
+
+<img width="1179" height="470" alt="image" src="https://github.com/user-attachments/assets/8ba35e99-77e5-4303-bd12-9d299a04b600" />
+
+<img width="1662" height="809" alt="image" src="https://github.com/user-attachments/assets/42c9404b-7d03-4ac5-9ecf-ed3b4d9d385d" />
+
+## What is estimator?
+
+**Ans:** It will help Oracle choose the best execution plan based on its estimate of selectivity, cardinality and cost.
+
+Selectivity is a measure of how many rows satisfy a query condition. It helps the Oracle Optimizer determine whether using an index or performing a full table scan is more efficient.
+
+Selectivity indicates how selective a condition is.
+
+High selectivity → Very few rows match the condition.
+Low selectivity → Many rows match the condition.
+
+The Optimizer uses selectivity to estimate the number of rows (cardinality) and choose the best execution plan.
+
+## What is Plan Generator?
+
+**Ans:** Optimizer will generate multiple execution plans,  but will select the best plan based on Selectivity, Cardinality and Cost. 
+
+# Who influences Optimizer?
+
+<img width="1876" height="1078" alt="image" src="https://github.com/user-attachments/assets/2f7c6b3c-f4f5-4945-abc4-132ef93fade9" />
+
+**Ans:** The influencers who influence Query optimizer in a bad way are:-
+
+1. Statistic Calculation
+1. init parameter
+1. Plan Management
+1. Hints
+1. SQL profiles
+1. Sessions/Users/Connections
+
