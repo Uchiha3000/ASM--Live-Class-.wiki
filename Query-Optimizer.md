@@ -62,3 +62,5 @@ Step 3: If yes, looking why index not used.
 Step 4: Checking if cost is optimal.
 
 Step 5: Looking for better plan.
+
+## How optimizer works?
