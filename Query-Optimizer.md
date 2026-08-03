@@ -113,3 +113,18 @@ The Optimizer uses selectivity to estimate the number of rows (cardinality) and 
 1. SQL profiles
 1. Sessions/Users/Connections
 
+## What are the things in init parameter that improves the Query Optimization?
+
+**Ans:** init Parameter are the one who control Optimizer behaviour.
+
+* Optimizer Mode
+* Cursor Sharing
+* Optimizer Dynamic Sampling
+* Optimizer Features Enable
+* Optimizer Index Caching
+* Optimizer Index Cost Adj
+* Db File Multiblock Read Count
+* Star Transformation Enabled
+* Optimizer use pending statistics
+* Optimizer use sql plan baseline
+
