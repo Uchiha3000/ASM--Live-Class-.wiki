@@ -156,3 +156,18 @@ So we can say that if more resources are being used then the performance is degr
 
 * Capture better Cardinality
 
+## What are the statistics optimizer needs to know?
+
+**Ans:** Optimizer needs to know:-
+
+* Types of Data
+* Data Distribution
+* Approx. number of rows
+* Null/Distinct values
+* Clustering factors
+
+## What types of Statistics can I gather?
+
+ ### What it collects and where to find information?
+
+<img width="1838" height="1061" alt="image" src="https://github.com/user-attachments/assets/cfe2ec9d-8690-4d70-b758-079408b1e462" />
