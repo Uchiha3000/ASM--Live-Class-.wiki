@@ -144,3 +144,15 @@ So we can say that if more resources are being used then the performance is degr
 
 <img width="737" height="390" alt="image" src="https://github.com/user-attachments/assets/ff198040-4c15-40ef-a01e-db5194a408fd" />
 
+## Why does the optimizer needs statistics?
+
+**Ans:** It needs statistics to:-
+
+* Generate a better explain plan
+
+* Boost Query Performance
+
+* Reduce Cost
+
+* Capture better Cardinality
+
