@@ -135,3 +135,12 @@ The Optimizer uses selectivity to estimate the number of rows (cardinality) and 
 ## Introduction to Optimizer Statistics
 
 Stats- Information related to the database or related components of DB objects.
+
+By using statistics Optimizer can create, select execution plans, to get a query at a faster rate.
+
+DB resources include CPU, memory and I/O. There is always a resource crunch on these three things. Sometimes even though we have enough CPU, memory and I/O, still Optmizer is getting misguided. It is due to the problem of Optimizer itself.
+
+So we can say that if more resources are being used then the performance is degrading and if less resources is being used then performance is increasing.
+
+<img width="737" height="390" alt="image" src="https://github.com/user-attachments/assets/ff198040-4c15-40ef-a01e-db5194a408fd" />
+
