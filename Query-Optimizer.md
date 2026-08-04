@@ -106,8 +106,10 @@ The Optimizer uses selectivity to estimate the number of rows (cardinality) and 
 
 **Ans:** The influencers who influence Query optimizer in a bad way are:-
 
-1. Statistic Calculation
-1. init parameter
+1. Statistic Calculation- It is the biggest problem, which is data. The optimizer doesn't know the correct data. For example, we are given a task of booking 20 plane tickets for 20 people. But one day before the flight, 18 people cancelled, so we suffered a loss of 18 people.  So we made the best plan, but still we suffered a loss. Similarly, Optimiser will make the best plan if it has all the correct data; if it has incorrect or insufficient data, it will make a bad plan. Like if someon deleted some data, then optimizer will make bad plan because it is making plan based on previous data.
+
+1. init parameter- It the value of a parameter is wrong, then optimzer will make a bad plan. Some memory parameters are SGA, PGA, shared pool, db cache, large pool.
+
 1. Plan Management
 1. Hints
 1. SQL profiles
@@ -115,7 +117,7 @@ The Optimizer uses selectivity to estimate the number of rows (cardinality) and 
 
 ## What are the things in init parameter that improves the Query Optimization?
 
-**Ans:** init Parameter are the one who control Optimizer behaviour.
+**Ans:** init Parameter are the one who control Optimizer behaviour. If we have the following parameters in the parameter file, then we will improve the query performance. 
 
 * Optimizer Mode
 * Cursor Sharing
@@ -128,3 +130,8 @@ The Optimizer uses selectivity to estimate the number of rows (cardinality) and 
 * Optimizer use pending statistics
 * Optimizer use sql plan baseline
 
+# Optimizer Limitations vs Improvements
+
+## Introduction to Optimizer Statistics
+
+Stats- Information related to the database or related components of DB objects.
