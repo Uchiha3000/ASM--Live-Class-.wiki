@@ -190,4 +190,4 @@ So we can say that if more resources are being used then the performance is degr
 
 <img width="1850" height="915" alt="image" src="https://github.com/user-attachments/assets/1f616909-56ac-4b0f-aec8-283f5d4a41f8" />
 
-
+<img width="1892" height="987" alt="Screenshot 2026-08-04 140629" src="https://github.com/user-attachments/assets/e3f859be-5871-426e-be2d-155776d4a453" />
