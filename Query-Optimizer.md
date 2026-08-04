@@ -168,6 +168,22 @@ So we can say that if more resources are being used then the performance is degr
 
 ## What types of Statistics can I gather?
 
- ### What it collects and where to find information?
+**Ans:** It collects Table stats, Column stats, index stats, system stats and extended stats.
+
+### What it collects and where to find information?
 
 <img width="1838" height="1061" alt="image" src="https://github.com/user-attachments/assets/cfe2ec9d-8690-4d70-b758-079408b1e462" />
+
+## Best Method to Gather Optimizer Statistics
+
+### How to Gather Statistics
+
+<img width="1806" height="863" alt="image" src="https://github.com/user-attachments/assets/e678a4a6-11cc-4da3-a5fa-487472ff3d76" />
+
+### When was the DBMS_STATS package first introduce?
+
+**Ans:** Since Oracle 8i.
+ 
+<img width="1900" height="1013" alt="image" src="https://github.com/user-attachments/assets/1bd189a8-c625-49a7-bac7-1ddbc9d2a442" />
+
+<img width="1918" height="1075" alt="image" src="https://github.com/user-attachments/assets/f8cb80f3-9321-44d4-8417-74594177642e" />
