@@ -191,3 +191,89 @@ So we can say that if more resources are being used then the performance is degr
 <img width="1850" height="915" alt="image" src="https://github.com/user-attachments/assets/1f616909-56ac-4b0f-aec8-283f5d4a41f8" />
 
 <img width="1892" height="987" alt="Screenshot 2026-08-04 140629" src="https://github.com/user-attachments/assets/e3f859be-5871-426e-be2d-155776d4a453" />
+
+# LIVE PRACTICE:-
+
+Step 1: Create a user, give it DBA privileges, and within it create a table.
+
+This is the creation of a user named pintu.
+
+code:
+```
+create user pintu identified by oracle account unlock;
+```
+
+<img width="637" height="74" alt="image" src="https://github.com/user-attachments/assets/bbdeb4e0-1515-479d-8ad8-82b71e215910" />
+
+This is giving pintu the roles DBA and connect
+
+code:
+```
+grant dba, connect to pintu;
+```
+
+<img width="368" height="193" alt="image" src="https://github.com/user-attachments/assets/d4c7ef35-5b38-47a2-8e1d-9999bc7c8099" />
+
+Now login to pintu and create a table.
+
+code:
+```
+conn pintu/oracle
+```
+
+code:
+```
+create table employees (
+emp_id number,
+emp_name varchar2(50),
+salary number
+);
+```
+
+code:
+```
+insert into employees ( emp_id, emp_name, salary )
+select level,
+'Employee_'||LEVEL,
+LEVEL * 1000
+from dual
+connect by level <=100;
+```
+
+code:
+```
+commit;
+```
+
+<img width="589" height="317" alt="image" src="https://github.com/user-attachments/assets/75fab077-6a15-400d-87b5-da51bedc7c38" />
+
+<img width="187" height="107" alt="image" src="https://github.com/user-attachments/assets/66fc2b31-bae1-4fec-9110-e4d9ec3e9cca" />
+
+Step 2: Now lets check the statistics of pintu's created table employees.
+
+code:
+```
+SELECT owner, table_name, num_rows, blocks, avg_row_len, stale_stats,
+last_analyzed FROM dba_tab_statistics WHERE owner='PINTU' AND table_name = 'EMPLOYEES';
+```
+
+<img width="907" height="373" alt="image" src="https://github.com/user-attachments/assets/ca1e57cd-415b-4eb7-83aa-1362c18b512b" />
+
+So these columns num_rows, blocks, avg_row_len, stale_stats, last_analyzed are empty becuase optimizer is not aware of the newly created table nor about it's data or stats.
+
+Step 3: So now lets gather statistics of this employees table created by Pintu. 
+
+code:
+```
+exec DBMS_STATS.GATHER_TABLE_STATS (ownname=> 'PINTU' , TABNAME=> 'EMPLOYEES');
+```
+
+So now that pur statistics are gathered lets check our stats again.
+
+code:
+```
+SELECT owner, table_name, num_rows, blocks, avg_row_len, stale_stats,
+last_analyzed FROM dba_tab_statistics WHERE owner='PINTU' AND table_name = 'EMPLOYEES';
+```
+
+<img width="940" height="269" alt="image" src="https://github.com/user-attachments/assets/0e4a8f0b-d064-46f5-87ee-d20d3855d074" />
