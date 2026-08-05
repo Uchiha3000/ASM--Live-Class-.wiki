@@ -277,3 +277,7 @@ last_analyzed FROM dba_tab_statistics WHERE owner='PINTU' AND table_name = 'EMPL
 ```
 
 <img width="940" height="269" alt="image" src="https://github.com/user-attachments/assets/0e4a8f0b-d064-46f5-87ee-d20d3855d074" />
+
+## What does stale stats no means?
+
+Ans: It means that there are no stale stats, which means all of our stats are up to date, if it shows yes then that means our stats are not up to date.
