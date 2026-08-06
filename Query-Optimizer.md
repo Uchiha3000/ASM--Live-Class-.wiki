@@ -194,6 +194,8 @@ So we can say that if more resources are being used then the performance is degr
 
 # LIVE PRACTICE:-
 
+## How to gather statistics?
+
 Step 1: Create a user, give it DBA privileges, and within it create a table.
 
 This is the creation of a user named pintu.
@@ -280,4 +282,15 @@ last_analyzed FROM dba_tab_statistics WHERE owner='PINTU' AND table_name = 'EMPL
 
 ## What does stale stats no means?
 
+<img width="956" height="227" alt="image" src="https://github.com/user-attachments/assets/ee5ae031-8a8c-43cd-9963-507797c5e06c" />
+
+
 Ans: It means that there are no stale stats, which means all of our stats are up to date, if it shows yes then that means our stats are not up to date.
+
+
+Since there are no stale stats, so lets make some. Let's add 5000 new records in the employees table from pintu user. 
+
+code:
+```
+
+```
