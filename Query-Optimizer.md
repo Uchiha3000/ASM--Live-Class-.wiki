@@ -47,7 +47,21 @@ For example, a book contains 5000 pages; we want the content of a single page, s
 
 ### What is the difference between Explain plan and Execution plan?
 
-**Ans:** 
+**Ans:**
+
+Explain Plan: Explain Plan is a feature that displays the execution plan chosen by the Oracle Optimizer without actually executing the SQL statement.
+
+Execution Plan: An Execution Plan is the actual plan used by Oracle when executing a SQL statement. It shows how Oracle accessed the data and may include runtime statistics such as the number of rows processed and execution time.
+
+**Interview Answer:** Explain Plan displays the execution plan that the Oracle Optimizer estimates it will use without executing the SQL statement. An Execution Plan shows the actual plan Oracle used after the query was executed and can include runtime statistics such as actual rows processed, elapsed time, and resource usage. Therefore, the Execution Plan provides more accurate information for performance tuning.
+
+| Explain Plan | Execution Plan |
+|--------------|----------------|
+|Shows the plan Oracle expects to use.|Shows the plan Oracle actually used to execute the query.|
+|Generated before execution.|Generated after or during execution.|
+|Does not execute the SQL statement.|Executes the SQL statement.|
+|Based on optimizer estimates.|Based on the actual execution.|
+|Does not show actual rows processed.|Can show actual rows processed, elapsed time, and statistics.|
 
 ### How to tune a query as a DBA?
 
@@ -292,5 +306,30 @@ Since there are no stale stats, so lets make some. Let's add 5000 new records in
 
 code:
 ```
-
+insert into employees ( emp_id, emp_name, salary )
+select level,
+'Employee_'||LEVEL,
+LEVEL * 1000
+from dual
+connect by level <=5000;
 ```
+
+<img width="1272" height="119" alt="image" src="https://github.com/user-attachments/assets/ab21fa39-555c-4e45-bc56-fbe3fa3d40d3" />
+
+Now let's check the stale stats.
+
+code:
+```
+SELECT owner, table_name, num_rows, blocks, avg_row_len, stale_stats, last_analyzed FROM dba_tab_statistics WHERE owner='PINTU' AND table_name = 'EMPLOYEES';
+```
+
+<img width="887" height="217" alt="image" src="https://github.com/user-attachments/assets/1dbc4fbf-52f5-44d4-b319-48c61d69d2a5" />
+
+So let's gather stats again.
+
+code:
+```
+exec DBMS_STATS.GATHER_TABLE_STATS (ownname=> 'PINTU' , TABNAME=> 'EMPLOYEES');
+```
+
+<img width="1584" height="287" alt="image" src="https://github.com/user-attachments/assets/9f72d3f2-698a-4043-9de1-fba57be396f1" />
