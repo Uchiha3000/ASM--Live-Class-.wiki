@@ -386,3 +386,5 @@ exec DBMS_STATS.GATHER_TABLE_STATS (ownname=> 'PINTU' , TABNAME=> 'EMPLOYEES');
 ```
 
 <img width="1584" height="287" alt="image" src="https://github.com/user-attachments/assets/9f72d3f2-698a-4043-9de1-fba57be396f1" />
+
+## Check out how cost differs in a full table scan and index scan using explain plan- "https://github.com/Uchiha3000/LINUX_docx/wiki/INDEXES"
