@@ -97,6 +97,7 @@ select count(*) from employees;
 ```
 
 <img width="822" height="701" alt="image" src="https://github.com/user-attachments/assets/5d54a515-0d25-4220-ae32-c258b83a7bcf" />
+
 Although it says execution plan, it is actually the explain plan. We can't see the execution plan because is optimizer internal.
 
 ### How to check the explain plan of a single query? 
