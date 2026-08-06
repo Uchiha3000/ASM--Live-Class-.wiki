@@ -63,6 +63,59 @@ Execution Plan: An Execution Plan is the actual plan used by Oracle when executi
 |Based on optimizer estimates.|Based on the actual execution.|
 |Does not show actual rows processed.|Can show actual rows processed, elapsed time, and statistics.|
 
+### How to check explain plan and statistics?
+
+**Ans:** We can check explain plan  with autotrace.
+
+code:
+```
+set autotrace
+```
+
+<img width="683" height="98" alt="image" src="https://github.com/user-attachments/assets/d378387d-ed4d-4745-b604-2f7ee42756e4" />
+
+See we can set autotrace with three options:-
+
+1. Trace only
+1. Explain
+1. Statistics
+
+So we want to see explain plan and statistics, so let's set autotrace.
+
+code
+```
+set autotrace on explain statistics
+```
+
+<img width="406" height="66" alt="image" src="https://github.com/user-attachments/assets/57adcc60-a4aa-4dba-b10e-8264f3dedc81" />
+
+Now lets run a query and check our explain plan and statistics.
+
+code:
+```
+select count(*) from employees;
+```
+
+<img width="822" height="701" alt="image" src="https://github.com/user-attachments/assets/5d54a515-0d25-4220-ae32-c258b83a7bcf" />
+Although it says execution plan, it is actually the explain plan. We can't see the execution plan because is optimizer internal.
+
+### How to check the explain plan of a single query? 
+
+Ans: Let's check the explain plan of the query **"select count(*) from employees;"**.
+
+code:
+```
+explain plan for select count(*) from employees;
+```
+
+code:
+```
+select * from table(DBMS_XPLAN.DISPLAY);
+```
+
+<img width="1093" height="932" alt="image" src="https://github.com/user-attachments/assets/26c900d8-bfb6-434c-8995-a893911077a1" />
+
+
 ### How to tune a query as a DBA?
 
 **Ans:** 
