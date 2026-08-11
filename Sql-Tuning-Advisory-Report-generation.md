@@ -20,3 +20,8 @@ code:
 ```
 
 Step 3:  
+
+
+## What is cursor cache?
+
+**Ans:** Cursor Cache is an area in the Shared Pool of the SGA where Oracle stores information about SQL statements that have already been parsed, including their execution plans.
