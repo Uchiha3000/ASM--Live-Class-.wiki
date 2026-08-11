@@ -263,6 +263,10 @@ So we can say that if more resources are being used then the performance is degr
 
 # LIVE PRACTICE:-
 
+## What is stale stats in Oracle?
+
+**Ans:** Stale statistics are statistics that no longer accurately represent the current data in a table because the table's data has changed significantly. For example, if an EMP table originally has 1,000 rows and Oracle gathers statistics for it, but later 900,000 more rows are inserted, the old statistics still describe the table as having around 1,000 rows, making them stale. Since the Oracle Optimizer uses these statistics to choose an execution plan, inaccurate statistics can cause it to choose an inefficient plan. The DBA can refresh or gather the statistics using DBMS_STATS. We will read more about gathering statistics down below.
+
 ## How to gather statistics?
 
 Step 1: Create a user, give it DBA privileges, and within it create a table.
