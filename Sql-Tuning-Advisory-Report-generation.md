@@ -57,13 +57,15 @@ Here is our report, it is showing no recommendation to improve the report.
 
 Step 1: Run some SQL statements.
 
+<img width="660" height="418" alt="image" src="https://github.com/user-attachments/assets/f46841dc-f660-4c63-a314-0b37e7ffe067" />
+
 Step 2: Now run this SQL Statement.
 
 code:
 ```
-select sql_id, sql_text from v$sql where sql_text like 'select * from sha_tables%';
+select sql_id, sql_text from v$sql where sql_text like 'select * from%';
 ```
-
+<img width="778" height="610" alt="image" src="https://github.com/user-attachments/assets/90ea9fe2-0af4-4a8e-a20f-86225a728963" />
 
 See now we get the SQL id.
 
@@ -71,3 +73,110 @@ See now we get the SQL id.
 
 **Ans:** 
 
+Step 1: Create a user give it permission.
+
+code:
+```
+create user whale identified by oracle;
+```
+
+code:
+```
+grant connect, resource, dba to whale;
+```
+
+<img width="517" height="211" alt="image" src="https://github.com/user-attachments/assets/ea55c2f0-6a1e-4bb6-b753-d267c8c1b7e2" />
+
+Step 2: Enter the user and create a tabe named sha_table.
+
+code:
+```
+conn whale/oracle
+```
+
+<img width="287" height="74" alt="image" src="https://github.com/user-attachments/assets/e9a92111-41e0-40e4-bcff-4fd4e5a770ab" />
+
+code:
+```
+create table sha_table (id number(10), name varchar2(26));
+```
+
+<img width="719" height="80" alt="image" src="https://github.com/user-attachments/assets/9d52b9ea-2dcb-4f77-8d09-f56f03b96e69" />
+
+code:
+```
+insert into sha_table values(&id, '&name');
+```
+
+<img width="693" height="713" alt="image" src="https://github.com/user-attachments/assets/73068b79-2020-49fd-aa41-59d5a469c87e" />
+
+Now we insert number and name as we wish.
+
+<img width="674" height="919" alt="image" src="https://github.com/user-attachments/assets/ef4f8349-d202-4ea2-90b4-21dc94db98a7" />
+
+Now commit.
+
+<img width="228" height="151" alt="image" src="https://github.com/user-attachments/assets/60f51043-bdfd-4b1f-b7d6-24f4d89cc4a3" />
+
+Step 3: Now we will perform 2 select query operations.
+
+code:
+```
+select * from sha_table;
+```
+
+code:
+```
+select * from sha_table where id=1;
+```
+
+<img width="657" height="628" alt="image" src="https://github.com/user-attachments/assets/d17381e8-e456-4173-899f-5e810e3adb26" />
+
+Step 4: Now lets find these select statements  SQL id.
+
+code:
+```
+select sql_id, sql_text from v$sql where sql_text='select * from sha_table%';
+```
+
+<img width="991" height="214" alt="image" src="https://github.com/user-attachments/assets/a3a53763-c64f-4e88-8231-879b09912a15" />
+
+Step 5: Now the real manual creation of tuning task comes in play.
+
+code:
+```
+declare
+task_nm varchar2(100);
+begin 
+task_nm := dbms_sqltune.create_tuning_task(SQL_ID=> 'fg0r96xyms1dc', TASK_NAME => 'SQL_TUNING_TASK_fg0r96xyms1dc');
+end;
+``` 
+
+<img width="1496" height="324" alt="image" src="https://github.com/user-attachments/assets/d3ed258d-8ddf-4c1d-ac11-6060a081dc47" />
+
+Step 6: Now lets check the status of the SQL tuning task.
+
+code:
+```
+select task_name, status from dba_advisor_log where task_name = 'SQL_TUNING_TASK_fg0r96xyms1dc';
+```
+
+<img width="1557" height="231" alt="image" src="https://github.com/user-attachments/assets/6219db13-235c-4c36-964b-b334eb87f499" />
+
+Step 7: Now we will execute the task since its status is initialised.
+
+code:
+```
+exec dbms_sqltune.execute_tuning_task (TASK_NAME => 'SQL_TUNING_TASK_fg0r96xyms1dc');
+```
+
+<img width="1533" height="317" alt="image" src="https://github.com/user-attachments/assets/0e6af492-0188-4d44-9278-854466828890" />
+
+Now if we check the status of the SQL Tuning task it will show completed.
+
+Step 8: Now we need to check the report for the task with SQL tuning task named as **"SQL_TUNING_TASK_fg0r96xyms1dc"**.
+
+code:
+```
+select DBMS_SQLTUNE.report_tuning_task('SQL_TUNING_TASK_fg0r96xyms1dc') as recommendations from dual;
+```
