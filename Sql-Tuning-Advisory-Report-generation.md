@@ -208,3 +208,43 @@ execute dbms_sqltune.drop_tuning_task ('SQL_TUNING_TASK_fg0r96xyms1dc');
 ```
 
 <img width="732" height="131" alt="image" src="https://github.com/user-attachments/assets/4b26f4cd-ba8f-4307-961b-3c6873e5514e" />
+
+Step 11: Now run these steps again to generate SQL Tuning task again.
+
+code:
+```
+declare
+task_nm varchar2(100);
+begin 
+task_nm := dbms_sqltune.create_tuning_task(SQL_ID=> 'fg0r96xyms1dc', TASK_NAME => 'SQL_TUNING_TASK_fg0r96xyms1dc');
+end; 
+```
+
+code:
+```
+select task_name, status from dba_advisor_log where task_name = 'SQL_TUNING_TASK_fg0r96xyms1dc';
+```
+
+code:
+```
+exec dbms_sqltune.execute_tuning_task (TASK_NAME => 'SQL_TUNING_TASK_fg0r96xyms1dc');
+```
+
+code:
+```
+select task_name, status from dba_advisor_log where task_name = 'SQL_TUNING_TASK_fg0r96xyms1dc';
+```
+
+<img width="1386" height="747" alt="image" src="https://github.com/user-attachments/assets/a62b203d-c599-4e06-b2f6-4ac298bcc452" />
+
+Step 12: Now we make the SQL report again.
+
+code:
+```
+select DBMS_SQLTUNE.report_tuning_task('SQL_TUNING_TASK_fg0r96xyms1dc') as recommendations from dual;
+```
+
+<img width="1092" height="568" alt="image" src="https://github.com/user-attachments/assets/d6adcc81-3482-48fa-ae98-8f73d679a693" />
+
+See now there are no recommendations to improve.
+
