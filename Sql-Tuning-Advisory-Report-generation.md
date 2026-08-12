@@ -174,9 +174,37 @@ exec dbms_sqltune.execute_tuning_task (TASK_NAME => 'SQL_TUNING_TASK_fg0r96xyms1
 
 Now if we check the status of the SQL Tuning task it will show completed.
 
-Step 8: Now we need to check the report for the task with SQL tuning task named as **"SQL_TUNING_TASK_fg0r96xyms1dc"**.
+Step 8: Now we need to generate the report for the SQL tuning task named as **"SQL_TUNING_TASK_fg0r96xyms1dc"**. We need to do it with the command below.
 
 code:
 ```
 select DBMS_SQLTUNE.report_tuning_task('SQL_TUNING_TASK_fg0r96xyms1dc') as recommendations from dual;
 ```
+
+<img width="1131" height="748" alt="image" src="https://github.com/user-attachments/assets/c706b29b-243f-47f5-9bd4-f2b94d00961b" />
+
+<img width="920" height="496" alt="image" src="https://github.com/user-attachments/assets/e6189146-aec4-49b0-898b-3359bed6a509" />
+
+So, according to the report, we don't have the stats gathered for whale users sha_table named table. 
+
+Step 9: So we will gather the statistics. Even the command we need to use to gather stats has been given in our report.
+
+<img width="880" height="391" alt="image" src="https://github.com/user-attachments/assets/b950b336-d20c-46c6-9444-47e722215fcd" />
+
+code:
+```
+execute dbms_stats.gather_table_stats(ownname => 'WHALE', tabname =>'SHA_TABLE', estimate_percent => DBMS_STATS.AUTO_SAMPLE_SIZE, method_opt => 'FOR ALL COLUMNS SIZE AUTO');
+```
+
+<img width="1636" height="123" alt="image" src="https://github.com/user-attachments/assets/231caba1-84e9-4dfa-9c7e-c6ebd7a008c7" />
+
+Step 10: Now if we need to check SQL Tuning Report after the query, then we need to generate the SQL Tuning task again. But first we need to drop it. **If not then it will continue to show the previous report.**
+
+Code for dropping the SQL Tuning Task.
+
+code:
+```
+execute dbms_sqltune.drop_tuning_task ('SQL_TUNING_TASK_fg0r96xyms1dc');
+```
+
+<img width="732" height="131" alt="image" src="https://github.com/user-attachments/assets/4b26f4cd-ba8f-4307-961b-3c6873e5514e" />
