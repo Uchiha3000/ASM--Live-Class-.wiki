@@ -248,3 +248,56 @@ select DBMS_SQLTUNE.report_tuning_task('SQL_TUNING_TASK_fg0r96xyms1dc') as recom
 
 See now there are no recommendations to improve.
 
+## What is SQL plan baseline?
+
+**Ans:** A SQL Plan Baseline is a mechanism in Oracle that helps ensure a SQL statement continues to use a known, accepted execution plan, even when the optimizer finds a different plan.
+
+## SQL Tuning Advisory report 2
+
+Step 1: Create a table named shatable in whale user which has 150000 rows.
+
+code:
+```
+create table shatable (id number(10), name varchar2(10));
+```
+
+code:
+```
+insert into whale.shatable (id, name) select level, dbms_random.string('A',10) from dual connect by level <= 150000;
+```
+
+code:`commit;`
+
+Step 2: Now we run a query.
+
+code:
+```
+select * from whale.shatable where rownum<10
+```
+
+code:
+```
+select * from whale.shatable where id=1103
+```
+
+Step 3: Now we find the SQL id of this query "select * from whale.shatable where id=1103".
+
+code:
+```
+select sql_id, sql_text from v$sql where sql_text like 'select * from whale.shatable where %';
+```
+
+<img width="923" height="136" alt="image" src="https://github.com/user-attachments/assets/f99ba05d-8083-4019-a155-d3b237cedae3" />
+
+Step 4: Now we generate a SQL tuning plan, execute it and generate a report of SQL tuning advisory plan.
+
+code:
+```
+declare
+    task_nm varchar2(100); 
+    begin 
+    task_nm := dbms_sqltune.create_tuning_task(SQL_ID=> '5u8x37atuyp1g', TASK_NAME => 'SQL_TUNING_TASK_5u8x37atuyp1g');
+    end;
+    /
+```
+
