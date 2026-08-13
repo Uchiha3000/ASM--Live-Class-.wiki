@@ -301,3 +301,25 @@ declare
     /
 ```
 
+<img width="1140" height="161" alt="image" src="https://github.com/user-attachments/assets/857e7070-1ffc-45dc-ba9f-30281b7bd9de" />
+
+code:
+```
+exec dbms_sqltune.execute_tuning_task (TASK_NAME => 'SQL_TUNING_TASK_5u8x37atuyp1g');
+```
+
+code:
+```
+select task_name, status from dba_advisor_log where task_name = 'SQL_TUNING_TASK_5u8x37atuyp1g';
+```
+
+<img width="1322" height="406" alt="image" src="https://github.com/user-attachments/assets/b19a2633-41fd-4490-a6ac-ec87bc3b34be" />
+
+code:
+```
+select DBMS_SQLTUNE.report_tuning_task('SQL_TUNING_TASK_5u8x37atuyp1g') as recommendations from dual;
+```
+
+<img width="1128" height="362" alt="image" src="https://github.com/user-attachments/assets/d7589d26-0213-4c9e-b9b7-2bd290119669" />
+
+There are two recommendation for us to improve our SQL query execution according to the Sql Tuning Advisory Report.
