@@ -323,3 +323,75 @@ select DBMS_SQLTUNE.report_tuning_task('SQL_TUNING_TASK_5u8x37atuyp1g') as recom
 <img width="1128" height="362" alt="image" src="https://github.com/user-attachments/assets/d7589d26-0213-4c9e-b9b7-2bd290119669" />
 
 There are two recommendation for us to improve our SQL query execution according to the Sql Tuning Advisory Report.
+
+<img width="941" height="767" alt="image" src="https://github.com/user-attachments/assets/ef321c0e-fda5-40a3-97bd-ee49548ae11f" />
+
+One is gather statistics and index creation. So I perform them and do it.
+
+<img width="1659" height="197" alt="image" src="https://github.com/user-attachments/assets/50ac2829-5d3c-4679-99bc-826a4ff60dbe" />
+
+Step 5: Then I repeat the process again, delete the SQL Tuning plan, make a new plan, execute the plan and generate a report.
+
+code:
+```
+execute dbms_sqltune.drop_tuning_task ('SQL_TUNING_TASK_5u8x37atuyp1g');
+```
+
+code:
+```
+DECLARE
+    task_nm VARCHAR2(100);
+BEGIN
+    task_nm := DBMS_SQLTUNE.CREATE_TUNING_TASK(
+        SQL_ID    => '5u8x37atuyp1g',
+        TASK_NAME => 'SQL_TUNING_TASK_5u8x37atuyp1g'
+    );
+    DBMS_OUTPUT.PUT_LINE('Task Name: ' || task_nm);
+END;
+```
+
+code:
+```
+exec dbms_sqltune.execute_tuning_task (TASK_NAME => 'SQL_TUNING_TASK_5u8x37atuyp1g');
+```
+
+code:
+```
+select DBMS_SQLTUNE.report_tuning_task('SQL_TUNING_TASK_5u8x37atuyp1g') as recommendations from dual;
+```
+
+<img width="725" height="99" alt="image" src="https://github.com/user-attachments/assets/f8b3022c-199a-46f8-b12c-7e8ae2e875d4" />
+
+<img width="485" height="277" alt="image" src="https://github.com/user-attachments/assets/d868028f-0d56-47ff-9bd6-14cc9e6eebd5" />
+
+<img width="1532" height="659" alt="image" src="https://github.com/user-attachments/assets/f6ba39a0-f398-4249-8b3a-4ed01c6beb51" />
+
+This time it is asking for creating a SQL baseline.
+
+<img width="976" height="677" alt="image" src="https://github.com/user-attachments/assets/60415cbb-9fd4-47cd-9241-a81484be34ed" />
+
+Step 6: Creating SQL baseline using the recommended query.
+
+<img width="976" height="677" alt="image" src="https://github.com/user-attachments/assets/db47c5d5-3527-4bbd-9c31-d7d084771857" />
+
+code:
+```
+execute dbms_sqltune.create_sql_plan_baseline(task_name =>'SQL_TUNING_TASK_5u8x37atuyp1g', owner_name => 'WHALE',plan_hash_value => 2499017341);
+```
+
+<img width="1384" height="103" alt="image" src="https://github.com/user-attachments/assets/a71e0834-760d-482f-aac2-6a43b766af05" />
+
+Step 7: The process of dropping the SQL tuning task, then creating it, declaring it and showing the result is done again. This time we need to accept a SQL profile.
+
+<img width="752" height="651" alt="image" src="https://github.com/user-attachments/assets/1638047c-a8c3-4e1f-82b6-520501d95088" />
+
+code:
+```
+execute dbms_sqltune.accept_sql_profile(task_name =>'SQL_TUNING_TASK_5u8x37atuyp1g', task_owner => 'WHALE', replace=> TRUE);
+```
+
+<img width="1200" height="115" alt="image" src="https://github.com/user-attachments/assets/40e6b466-505b-4d84-829d-d705d9555da7" />
+
+Step 8: Now we repeat the process again, and this time we see we are needed to create SQL baseline again. This will repeat.
+
+<img width="1012" height="912" alt="image" src="https://github.com/user-attachments/assets/7b5f9e10-bc41-4129-89eb-e8c4be65c742" />
