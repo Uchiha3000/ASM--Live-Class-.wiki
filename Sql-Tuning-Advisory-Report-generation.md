@@ -436,3 +436,5 @@ select DBMS_SQLTUNE.report_tuning_task('SQL_TUNING_TASK_5u8x37atuyp1g') as recom
 <img width="1228" height="894" alt="image" src="https://github.com/user-attachments/assets/7ea57573-8d97-458e-9a31-51e572f0d379" />
 
 <img width="893" height="217" alt="image" src="https://github.com/user-attachments/assets/db70ac02-f7db-41e7-aaeb-76a990fda924" />
+
+See this time there is no recommendations.
