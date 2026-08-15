@@ -392,6 +392,47 @@ execute dbms_sqltune.accept_sql_profile(task_name =>'SQL_TUNING_TASK_5u8x37atuyp
 
 <img width="1200" height="115" alt="image" src="https://github.com/user-attachments/assets/40e6b466-505b-4d84-829d-d705d9555da7" />
 
-Step 8: Now we repeat the process again, and this time we see we are needed to create SQL baseline again. This will repeat.
+Step 8: Now we repeat the process again, and this time we see we are needed to create SQL baseline again. This will repeat because we haven't executed the query again after all the changes we did.
 
 <img width="1012" height="912" alt="image" src="https://github.com/user-attachments/assets/7b5f9e10-bc41-4129-89eb-e8c4be65c742" />
+
+So we drop the task and execute the query again. Then we create the SQL tuning task, execute it and generate its report.
+
+code:
+```
+execute dbms_sqltune.drop_tuning_task ('SQL_TUNING_TASK_5u8x37atuyp1g');
+```
+
+code:
+```
+select * from whale.shatable where id=1103;
+```
+
+code:
+```
+ DECLARE
+    task_nm VARCHAR2(100);
+BEGIN
+    task_nm := DBMS_SQLTUNE.CREATE_TUNING_TASK(
+        SQL_ID    => '5u8x37atuyp1g',
+        TASK_NAME => 'SQL_TUNING_TASK_5u8x37atuyp1g'
+    );
+    DBMS_OUTPUT.PUT_LINE('Task Name: ' || task_nm);
+END; 
+```
+
+code:
+```
+exec dbms_sqltune.execute_tuning_task (TASK_NAME => 'SQL_TUNING_TASK_5u8x37atuyp1g');
+```
+
+<img width="968" height="617" alt="image" src="https://github.com/user-attachments/assets/973f2f2c-e3db-4e26-81d5-ba5902ba3dcc" />
+
+code:
+```
+select DBMS_SQLTUNE.report_tuning_task('SQL_TUNING_TASK_5u8x37atuyp1g') as recommendations from dual;
+```
+
+<img width="1228" height="894" alt="image" src="https://github.com/user-attachments/assets/7ea57573-8d97-458e-9a31-51e572f0d379" />
+
+<img width="893" height="217" alt="image" src="https://github.com/user-attachments/assets/db70ac02-f7db-41e7-aaeb-76a990fda924" />
