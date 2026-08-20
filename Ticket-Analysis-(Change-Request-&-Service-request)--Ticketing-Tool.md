@@ -32,3 +32,16 @@ Commonly used Monitoring tools are:-
 
 Based on priority level there are 4 types of tickets **P1, P2, P3 and P4**.
 
+## What is SLA (Service Level Agreement)?
+
+**Ans:** SLA is an agreement that defines the expected service level, including how quickly an issue should be responded to and resolved. It means we have certain time frame within which we have to resolve the issue. The time frame is decided by P1, P2, P3 and P4. 
+
+## Examples of Priority Tickets
+
+**P1:** _Requires immediate attention; within 15-30 minutes we have to start working on the issue, and within 1-2 hours we have to resolve it. **e.g.-** DB is unresponsive or down._
+
+**P2:** _These are problems that, if not acted on and resolved, would be moved up to a P1 ticket. **e.g.-** Account lock and slowness in DB._
+
+**P3 & P4:** It is a low-priority task. The issues at this level give us a time frame of 3-5 business days to resolve. **e.g. Table expdp, Read user (Create  a user and give it select privilege), creation of user, giving privilege to user on a speciic table, Upgradation, Patching, ASM installation**
+
+ 
