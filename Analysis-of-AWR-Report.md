@@ -67,3 +67,13 @@ BEGIN
 <img width="632" height="345" alt="image" src="https://github.com/user-attachments/assets/e9d1512b-5c08-4520-8c87-ed918815543a" />
 
 Here everything is set in minutes so for snap interval it's 15 and retention it's 11520.
+
+## What is the difference between Elapsed time and DB Time?
+
+<img width="892" height="352" alt="image" src="https://github.com/user-attachments/assets/b7c69929-e5a5-42b6-9528-57b959a0cb20" />
+
+**Ans:** 
+
+Elapsed time: It is the time duration within which the AWR report has been generated. 
+
+DB Time: The time spent in the Database during te Elapsed time is called the DB Time.
