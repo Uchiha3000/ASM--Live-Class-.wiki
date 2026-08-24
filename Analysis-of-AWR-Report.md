@@ -76,4 +76,26 @@ Here everything is set in minutes so for snap interval it's 15 and retention it'
 
 Elapsed time: It is the time duration within which the AWR report has been generated. 
 
-DB Time: The time spent in the Database during te Elapsed time is called the DB Time.
+DB Time: The total time spent by all the sessions in the Database during the elapsed time is called the DB Time. The Background process are not incuded in the DB time, it includes only the sessions that is executing the transactonal data.
+
+<img width="1031" height="426" alt="image" src="https://github.com/user-attachments/assets/0afbf0cd-893b-46a3-922b-a4c09100132b" />
+
+## How to determine if a DB time is good or bad?
+
+**Ans:** 
+
+## When can we consider if a session is active?
+
+**Ans:** A session is considered active when it is either using CPU or waiting for other resources like fetching data from disk, using memory, I/O, locking, etc.
+
+## What do you mean by average active session?
+
+**Ans:** It is the total active session time by elapsed time, or Database time (i.e. DB time) by elapsed time 
+
+<img width="606" height="266" alt="image" src="https://github.com/user-attachments/assets/c70efa13-133c-4ef7-8e3f-707c88d01496" />
+
+If our Db time is 466, and Elapsed time is 60.
+
+<img width="892" height="352" alt="image" src="https://github.com/user-attachments/assets/2af26cb4-5eb6-4be7-8e04-5263ccdb6586" />
+
+Then our average active session is 7.76, so we can interpret it as this within each second there is 7 active sessions being created.
