@@ -98,4 +98,99 @@ If our Db time is 466, and Elapsed time is 60.
 
 <img width="892" height="352" alt="image" src="https://github.com/user-attachments/assets/2af26cb4-5eb6-4be7-8e04-5263ccdb6586" />
 
-Then our average active session is 7.76, so we can interpret it as this within each second there is 7 active sessions being created.
+Then our average active session is 7.76, so we can interpret it as this within each second there is 7 active sessions being created. We have CPU count as 40
+
+**Remember, Average Active Sessions (AAS) should never be more than the CPU count. If it happens, then CPU condition will worsen and outage will happen**
+
+1. AAS<CPU => GOOD
+2. AAS=CPU => CPU is exhausted, slowness observed, DB hang, and outage.
+
+## Which situation requires AWR, ASH, and ADDM reports?
+
+**Ans:** 
+
+ASH (Active Session History): We want to identify a query and why it is executing so slowly. 
+
+ADDM (Automatic Database Diagnostic Monitor): Whenever we generate AWR report, ADDM report is generated and attached at the bottom of AWR report automatically from 12c onwards.
+
+AWR (Automatic Workload Repository): We generate an AWR report when we need to investigate database performance over a specific period, especially when users report slowness or you notice a performance issue.
+
+## Analysing AWR reports:-
+
+### Top ADDM findings
+
+<img width="547" height="192" alt="image" src="https://github.com/user-attachments/assets/c198d697-8b8f-4033-9d9f-d1884eb8067e" />
+
+It shows the actual stats and the root cause of the issue. If we want the  SQL statement, we can generate an SQL tuning advisory report. This finding shows:-
+
+**Top SQL statements:** This means ADDM determined that Top SQL statements accounted for about 59.07% of the active-session activity during the analyzed period. In other words, SQL statements were the biggest contributor to the workload/performance problem. 
+
+**Commits and Rollbacks:** About 12.04% of the active-session activity was associated with commits and rollbacks. This can indicate that transaction processing is contributing significantly to database activity.
+
+**Top Segments by "User I/O" and "Cluster":** About 4.65% of the activity was associated with particular database segments experiencing User I/O or Cluster-related activity. ADDM is pointing toward specific tables, indexes, or other segments that may deserve investigation.
+
+**Undersized SGA:** ADDM estimates that an undersized SGA contributed around 4.20% of the active-session activity. This means ADDM believes the SGA configuration may be too small for the workload, potentially causing additional physical I/O or other memory-related inefficiencies.
+
+### **Active Session History**
+
+<img width="663" height="245" alt="image" src="https://github.com/user-attachments/assets/32ed3fe6-fa6d-4a25-b501-63284d303a4e" />
+
+We have found even ASH report in AWR report. So we don't even need to separately generate ASH report.
+
+### **ASH: Top SQL with top events**
+
+<img width="1160" height="357" alt="image" src="https://github.com/user-attachments/assets/d91ce8c5-1c31-4ab8-8bf2-a2ce04697f1c" />
+
+It just shows that in the DB 31% of the activity was done by this query. 
+
+### **ASH: Top SQL with Top source**
+
+<img width="1256" height="355" alt="image" src="https://github.com/user-attachments/assets/3649b3d9-6b90-4890-8140-54b2a61d99c0" />
+
+It shows which query is taking more rows to execute at the DB layer.
+
+### **ASH: Top Sessions**
+
+<img width="1512" height="295" alt="image" src="https://github.com/user-attachments/assets/39581852-89ab-43de-8366-11610d3217ef" />
+
+It shows the top sessions which were running.
+
+### **ASH: Top Blocking Sessions**
+
+<img width="900" height="272" alt="image" src="https://github.com/user-attachments/assets/32e4fc95-b9e0-46ad-80cd-82352aced0d1" />
+
+It shows that which session is blocking and if we can kill it or not, after contacting the application team.
+
+### **Top DB objects**
+
+<img width="837" height="232" alt="image" src="https://github.com/user-attachments/assets/b117c593-bc90-435c-b8d2-50ac7d610b53" />
+
+It shows which DB objects were used or hit during 1 hour.
+
+## ADDM report
+
+<img width="533" height="383" alt="image" src="https://github.com/user-attachments/assets/f613eb25-0c9e-474d-a202-a16638b78c65" />
+
+It will give me more details in a more advanced way than the ASH report could.
+
+## Wait Events Analysis
+
+### 1. Log File Sync
+
+Meaning: Occurs when a user session commits a transaction and waits for redo to be written to disk.
+
+Causes:
+
+* Small redo log file size
+* High commit frequency
+* Slow disk I/O
+
+Resolution:
+
+1. Increase redo log file size
+1. Add more redo log groups
+
+Check log switch frequency: ``select * from v$log_history;``
+
+_**If log switches are frequent (more than 10–15 per hour), resizing is recommended.**_
+
