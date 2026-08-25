@@ -194,3 +194,37 @@ Check log switch frequency: ``select * from v$log_history;``
 
 _**If log switches are frequent (more than 10–15 per hour), resizing is recommended.**_
 
+### 2. DB File Sequential Read
+
+Meaning: Single block read operation.
+
+Occurs during:
+
+* Index access
+* Row retrieval using index
+
+Indicates:
+
+* Index usage
+* Potential disk latency if wait time is high
+
+### 3. DB File Scattered Read
+
+Meaning: Multi-block read operation.
+
+Occurs during:
+
+* Full table scans
+
+Indicates:
+
+* Large table scans
+* Missing or inefficient indexing
+
+### 4. Log File Parallel Write
+
+Meaning: Redo is being written to disk by background processes.
+
+Indicates:
+
+* Disk I/O bottleneck if wait time is high.
