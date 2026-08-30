@@ -14,6 +14,8 @@ Step 2: We make an audit table.
 
 Step 3: Now we will create a trigger.
 
+<img width="447" height="65" alt="image" src="https://github.com/user-attachments/assets/2628c755-0016-4b6a-bb81-104f36553d85" />
+
 <img width="1407" height="603" alt="image" src="https://github.com/user-attachments/assets/57ebe548-6fca-40f4-84f3-7755af47a010" />
 
 Step 4: Now we will check the trigger.
