@@ -2,15 +2,21 @@
 
 ## Define the following:-
 
-**ROWNUM-** ROWNUM is a pseudocolumn that gives a number to rows as Oracle returns them from a query. It is automatically generated; think of it as serial numbers for the rows in a table.
+### **ROWNUM** 
 
-**ROWID-** ROWID is a pseudocolumn that represents the physical address of a row in an Oracle database. It is a unique string column for each row; it is used for deleting duplicate data. For example, in a table there are two rows with exactly the same data; we need to clear the duplication. If we use the DELETE query normally, then both rows will be deleted, so we use ROWID, for this kind of deletion. It can also be used for select statements along with WHERE clause. **Remember we can't perform insert, update, delete on the ROWID column.**
+ROWNUM is a pseudocolumn that gives a number to rows as Oracle returns them from a query. It is automatically generated; think of it as serial numbers for the rows in a table.
+
+### **ROWID** 
+
+ROWID is a pseudocolumn that represents the physical address of a row in an Oracle database. It is a unique string column for each row; it is used for deleting duplicate data. For example, in a table there are two rows with exactly the same data; we need to clear the duplication. If we use the DELETE query normally, then both rows will be deleted, so we use ROWID, for this kind of deletion. It can also be used for select statements along with WHERE clause. **Remember we can't perform insert, update, delete on the ROWID column.**
 
 Below you can see how ROWID and ROWNUM are used. Also remember to check them we need to mention them in the query, or else it won't show because they are hidden.
 
 <img width="807" height="232" alt="image" src="https://github.com/user-attachments/assets/e53ae4c8-f678-4da2-b6d3-97f12aeddfa8" />
 
-**ROWCHAINING-** In row chaining, Oracle Database stores the data for the row in a chain of one or more data blocks reserved for the segment. Row chaining most often occurs with large rows. 
+### **ROWCHAINING** 
+
+In row chaining, Oracle Database stores the data for the row in a chain of one or more data blocks reserved for the segment. Row chaining most often occurs with large rows. 
 
 <img width="470" height="315" alt="image" src="https://github.com/user-attachments/assets/f8017dac-9559-43db-b7e6-7aea1a0a0a92" />
 
@@ -18,6 +24,6 @@ It will get executed like this, since every row has a single rowid, then both th
 
 Rowchaining is not limited to 2 blocks, it will take as many blocks as it takes to fully store the data of the row.
 
-**ROWMIGRATION**
+### **ROWMIGRATION**
 
 
