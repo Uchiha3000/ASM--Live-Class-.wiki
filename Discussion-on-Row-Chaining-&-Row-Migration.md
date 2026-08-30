@@ -26,4 +26,42 @@ Rowchaining is not limited to 2 blocks, it will take as many blocks as it takes 
 
 ### **ROWMIGRATION**
 
+Row migration occurs when a row initially fits inside a data block, but later an UPDATE makes the row too large to fit in its original block.
 
+Instead of splitting the row across blocks, Oracle moves the entire row to another data block where there is enough free space.
+
+The original block keeps a pointer (forwarding address) to the row's new location.
+
+Example
+
+Suppose the database block size is 8 KB.
+
+Initially:
+
+<img width="382" height="195" alt="image" src="https://github.com/user-attachments/assets/5380c736-6719-4f8a-a721-14e9760ae879" />
+
+The row fits comfortably in Block 10.
+
+Now the application performs an update:
+
+```
+UPDATE employees
+SET description = 'A very large amount of additional information...'
+WHERE emp_id = 101;
+```
+
+The row becomes too large for the remaining space in Block 10.
+
+Oracle moves the entire row:
+
+<img width="607" height="248" alt="image" src="https://github.com/user-attachments/assets/90041a9c-aafe-4cf0-a788-a1618d12444d" />
+
+So the original block contains a forwarding pointer, while the actual row is now in Block 25.
+
+## Which situation calls for ROWCHAINING & ROWMIGRATION?
+
+**Ans:** 
+
+ROWCHAINING: Whenever a row is too large to fit in a single database block.
+
+ROWMIGRATION: If a row already exists in a data block, but during UPDATE, if the row doesn't fit in the data block then it will go for ROWMIGRATION.
