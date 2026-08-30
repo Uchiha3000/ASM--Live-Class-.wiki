@@ -65,3 +65,8 @@ So the original block contains a forwarding pointer, while the actual row is now
 ROWCHAINING: Whenever a row is too large to fit in a single database block.
 
 ROWMIGRATION: If a row already exists in a data block, but during UPDATE, if the row doesn't fit in the data block then it will go for ROWMIGRATION.
+
+## Why is ROWMIGRATION considered better than ROWCHAINING?
+
+**Ans:** Suppose there is a row of 12 KB; then it will take 3 data blocks of ROWCHAINING, but if the row is 6 KB, then it is better to perform ROWMIGRATION. The fewer blocks Oracle fetches, the better. 
+
